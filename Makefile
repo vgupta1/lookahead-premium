@@ -3,6 +3,7 @@
 #   make all        every figure and table  (~1 min; uses the cached premium)
 #   make test       the reproduction tests  (~40 s)
 #   make portfolio  re-run the portfolio Monte Carlo from scratch (~2 h serial)
+#   make pyepo      the PyEPO knapsack and TSP premium (~3 h on 4 cores; needs gurobipy)
 #   make clean      remove generated outputs, keep the caches
 #
 # LAP_ROOT and LAP_OUT override the repository root and the output directory,
@@ -14,7 +15,7 @@ CODE    := code
 OUT     ?= outputs
 export LAP_OUT = $(abspath $(OUT))
 
-.PHONY: all figures tables test test-fast portfolio paper clean help
+.PHONY: all figures tables test test-fast portfolio pyepo paper clean help
 
 all: figures tables
 
@@ -50,6 +51,16 @@ $(OUT)/tab_autopsy.tex: $(CODE)/make_autopsy_table.py $(CODE)/shortest_path_auto
 portfolio:
 	$(PY) $(CODE)/portfolio_autopsy.py --reps 50 --test 2000
 
+# The PyEPO knapsack and TSP premium, rebuilt from its cache.  Not yet in `tables`:
+# it joins once data/cache/pyepo_premium.csv is committed.
+$(OUT)/tab_pyepo.tex: $(CODE)/pyepo_premium.py data/cache/pyepo_premium.csv
+	$(PY) $(CODE)/pyepo_premium.py --from-cache
+
+# Resumable, like `portfolio`: completed cells are appended to the cache and
+# skipped on a re-run; --max-seconds bounds a single call.
+pyepo:
+	$(PY) $(CODE)/pyepo_premium.py --reps 200 --test 2000
+
 test:
 	$(PY) -m pytest -q
 
@@ -61,7 +72,7 @@ clean:
 	rm -rf $(CODE)/__pycache__ tests/__pycache__ .pytest_cache
 
 help:
-	@sed -n '2,12p' Makefile
+	@sed -n '2,13p' Makefile
 
 # Copy the regenerated exhibits into the paper tree: PDFs to figs/, tabulars to
 # tables/.  The floats, captions and labels live in the .tex files and are not

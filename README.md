@@ -46,6 +46,7 @@ Outputs land in `outputs/`. Nothing else is written, and no network access is ne
 | §C notes | Corrected vs their noiseless control | `python3 code/shortest_path_autopsy.py --report-control` | stdout | 5 s |
 | — | Mean-of-ratios reversal on the E&G shortest-path generator | `python3 code/aggregation_reversal.py --deg 8 --reps 8` | stdout | 3 min |
 | Table 4 | Re-run the portfolio Monte Carlo from scratch | `make portfolio` | `data/cache/portfolio_eta.csv` | ~2 h |
+| — | The premium on PyEPO's knapsack and TSP benchmarks (needs `gurobipy`) | `make pyepo` | `data/cache/pyepo_premium.csv`, `outputs/tab_pyepo.tex` | ~3 h on 4 cores |
 
 Table 5 (`tab:Claims`, which inferences are contaminated) is prose and has no computation
 behind it.
@@ -68,6 +69,7 @@ default to this repository.
 code/
   shortest_path_autopsy.py    Fig. 1, Fig. 2, Table 2; the shortest-path premium
   portfolio_autopsy.py        Table 4; the portfolio premium (the long computation)
+  pyepo_premium.py            the premium on PyEPO's knapsack and TSP benchmarks
   make_autopsy_table.py       Table 3, from the two autopsies above
   two_action_construction.py  Fig. 3; the construction of Appendix E
   literature_audit.py         Table 1, from data/audit_workshop/audit.csv
@@ -90,6 +92,7 @@ data/
   audit_journal/              the journal version's audit, in the same five steps;
                               every file is listed in data/audit_journal/README.md
   cache/portfolio_eta.csv     the portfolio premium, one row per replication
+  cache/pyepo_premium.csv     the PyEPO knapsack and TSP premium, one row per replication
 outputs/                      everything the paper prints
 tests/                        the reproduction tests
 ```
@@ -124,6 +127,45 @@ versions, solver, host and wall time. This is a cache, not a result to be truste
 `--selftest` recomputes sampled cells from their seeds and checks them against the cache. It
 exists because the computation takes about two hours and every other exhibit depends on it.
 
+## The PyEPO benchmarks
+
+`code/pyepo_premium.py` computes the premium on the knapsack and traveling-salesperson
+benchmarks of PyEPO (Tang & Khalil, arXiv:2206.14234), at the settings of that paper's own
+experiments: knapsack with 2 resources, 32 items and capacity 20; TSP with 20 nodes and 10
+features; polynomial degree 1, 2, 4 and 6; noise half-width 0.5. Shortest path is not
+recomputed: PyEPO's shortest-path generator is Elmachtoub & Grigas's divided by
+\(3.5^{\mathrm{deg}}\), the premium ratio is scale-invariant, and
+`shortest_path_autopsy.py` already gives it at PyEPO's settings.
+
+**The generators are copied, not imported.** The two data generators,
+`pyepo.data.knapsack.genData` and `pyepo.data.tsp.genData`, are copied into the script from
+**PyEPO 1.3.7**, draw for draw. We copy them because installing PyEPO pulls in PyTorch,
+which nothing else here needs. The one change is that each copy also returns the noise-free
+values that the conditional mean is built from; the costs it returns are PyEPO's.
+`tests/test_reproduction.py` checks the copies against PyEPO bit for bit whenever PyEPO
+1.3.7 is installed (`pip install pyepo==1.3.7`), and skips that check otherwise. A later
+PyEPO release may change its generators; these numbers describe 1.3.7. Where PyEPO's paper
+and code disagree (the paper gives knapsack weights one decimal place, the code two), we
+follow the code, which is what their experiments ran.
+
+**The knapsack conditional mean is not the zero-noise draw.** PyEPO rounds knapsack values
+up *after* applying the noise, and rounding up is not linear, so drawing the data again with
+the noise switched off does not give \(E[c \mid x]\). The script uses the exact expectation
+of the rounded-up value, which has a closed form, and a test checks it against simulation.
+
+**The optimal value, not the realized cost of a solution.** \(E[V(f^*(X))]\) is
+estimated by the optimal value of each \(f^*\) problem, never by the realized cost of the
+solution the solver returns. The two agree in expectation only if the solution depends on
+\(x\) alone, and when several solutions tie, a solver warm-started from the look-ahead
+solve chooses among them using the realized costs. Every integer program is solved to
+proven optimality (`MIPGap = 0`).
+
+The script needs `gurobipy`. A current pip release carries a free size-limited license
+that covers these problems; it expires with the release, so install a recent one or the
+version matching your own Gurobi license. The published run used an academic license, and
+the versions are recorded in `data/cache/pyepo_premium_meta.json`. The script started as Shammas Ahmed's benchmark code
+and was rewritten for the settings, estimator and conventions above.
+
 ## Determinism
 
 Every random quantity is drawn from a seed derived from the cell it belongs to —
@@ -134,7 +176,10 @@ whether an earlier run was interrupted. Any single cell can be recomputed on its
 The premium in the portfolio experiment is the expectation of the optimal value of a second
 -order cone program, solved with CLARABEL. Its values reproduce to about `1e-7` across solver
 builds rather than bit for bit; the self-test uses that tolerance and prints the observed
-difference. Everything else is exact arithmetic or plain Monte Carlo and reproduces bit for
+difference. The PyEPO premium is an average of
+integer-program optimal values solved to proven optimality, so it reproduces to solver
+tolerance; `pyepo_premium.py --selftest` recomputes sampled cells and checks them to `1e-8`.
+Everything else is exact arithmetic or plain Monte Carlo and reproduces bit for
 bit at a fixed NumPy version.
 
 Matplotlib stamps a creation date into every PDF it writes, so an unchanged figure would

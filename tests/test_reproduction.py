@@ -25,6 +25,7 @@ import aggregation_example as agg          # noqa: E402
 import literature_audit as audit           # noqa: E402
 import make_autopsy_table as autopsy       # noqa: E402
 import portfolio_autopsy as pf             # noqa: E402
+import pyepo_premium as pp                 # noqa: E402
 import shortest_path_autopsy as sp         # noqa: E402
 import two_action_construction as two      # noqa: E402
 
@@ -127,7 +128,96 @@ def test_portfolio_decomposition_is_an_identity():
 @pytest.mark.slow
 def test_portfolio_cells_recompute():
     """Two cached cells, recomputed from their seeds alone."""
-    pf.selftest(pf.read_cache(), k=2, tol=1e-7)
+    assert pf.selftest(pf.read_cache(), k=2, tol=1e-7)
+
+
+# --------------------------------------------------------------------------
+# The PyEPO benchmarks -- knapsack and TSP
+# --------------------------------------------------------------------------
+
+def test_pyepo_generators_are_pyepo_1_3_7():
+    """The copied generators reproduce PyEPO's own draws bit for bit.
+
+    Runs only where PyEPO is installed (it pulls in PyTorch, so the repository does
+    not require it).  The pinned version is the one the copies were taken from.
+    """
+    pyepo = pytest.importorskip("pyepo")
+    from importlib.metadata import version
+    if version("pyepo") != pp.PYEPO_VERSION:
+        pytest.skip(f"PyEPO {version('pyepo')} installed; the copies are of {pp.PYEPO_VERSION}")
+    import pyepo.data.knapsack as K
+    import pyepo.data.tsp as T
+    for seed in (0, pp.BASE_SEED):
+        for deg in pp.DEGREES:
+            for w in (0.0, pp.NOISE):
+                k = pp.KNAPSACK
+                theirs = K.genData(300, k["num_features"], k["num_items"], k["dim"], deg, w, seed)
+                ours = pp.knapsack_genData(300, k["num_features"], k["num_items"], k["dim"], deg, w, seed)
+                assert all(np.array_equal(a, b) for a, b in zip(theirs, ours[:3])), (deg, w, seed)
+                t = pp.TSP
+                theirs = T.genData(300, t["num_features"], t["num_nodes"], deg, w, seed)
+                ours = pp.tsp_genData(300, t["num_features"], t["num_nodes"], deg, w, seed)
+                assert all(np.array_equal(a, b) for a, b in zip(theirs, ours[:2])), (deg, w, seed)
+
+
+def test_pyepo_knapsack_conditional_mean_is_not_the_zero_noise_draw():
+    """E[ceil(v eps)] in closed form, against simulation, and against ceil(v).
+
+    The ceiling comes after the noise, so the zero-noise draw is not E[c | x]; the
+    closed form is.  Checked at fixed v against 400,000 draws of eps.
+    """
+    rng = np.random.default_rng(0)
+    v = rng.uniform(0.05, 12.0, 200)
+    for w in (0.25, 0.5):
+        eps = rng.uniform(1 - w, 1 + w, (1, 400_000))
+        sim = np.ceil(v[:, None] * eps)
+        exact = pp.expected_ceiling_uniform(v * (1 - w), v * (1 + w))
+        se = sim.std(axis=1) / np.sqrt(eps.shape[1])
+        assert np.all(np.abs(exact - sim.mean(axis=1)) < 5 * se + 1e-12), w
+        assert np.abs(exact - np.ceil(v)).max() > 0.1, w     # the trap is real
+    assert np.array_equal(pp.expected_ceiling_uniform(v, v), np.ceil(v))
+
+
+def test_pyepo_premium_vanishes_without_noise():
+    """LAP = 0 when Y is a deterministic function of X: validates the f* path end to end.
+
+    TSP's is zero only to PyEPO's four-decimal rounding of the costs.
+    """
+    pytest.importorskip("gurobipy")
+    for problem in pp.PROBLEMS:
+        for deg in (1, 6):
+            row = pp.one_cell((problem, deg, 0.0, 0, 200))
+            assert abs(row["eta"]) < 1e-6, (problem, deg, row["eta"])
+
+
+def test_pyepo_cache_is_the_published_run():
+    """Every cell has the same number of replications, and the inequalities hold.
+
+    LAP > 0 in every replication.  LAP <= neg_cov_bound and VoC >= 0 hold in
+    expectation but are not finite-sample identities, so they are checked on each
+    cell's mean; the script's report counts replication-level exceptions.
+    """
+    cache = pp.read_cache()
+    if len(cache) == 0:
+        pytest.skip("no PyEPO cache yet; run `make pyepo`")
+    eta = pp.eta_table(cache)
+    assert set(eta) == {(p, d) for p in pp.PROBLEMS for d in pp.DEGREES}
+    assert len({n for (_, _, _, n) in eta.values()}) == 1
+    assert (cache.LAP > 0).all()
+    assert (cache.eta_se > 0).all() and (cache.eta_se < cache.eta).all()
+    means = cache.groupby(["problem", "deg", "n_test"])[["LAP", "neg_cov_bound", "VoC"]].mean()
+    assert (means.LAP <= means.neg_cov_bound).all()
+    assert (means.VoC > 0).all()
+
+
+@pytest.mark.slow
+def test_pyepo_cells_recompute():
+    """Two cached cells, recomputed from their seeds alone."""
+    pytest.importorskip("gurobipy")
+    cache = pp.read_cache()
+    if len(cache) == 0:
+        pytest.skip("no PyEPO cache yet; run `make pyepo`")
+    assert pp.selftest(cache, k=2)
 
 
 # --------------------------------------------------------------------------
