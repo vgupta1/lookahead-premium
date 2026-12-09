@@ -21,7 +21,7 @@ all: figures tables
 
 figures: $(OUT)/fig_shortest_path.pdf $(OUT)/fig_saa_normalized.pdf $(OUT)/fig_two_action.pdf
 tables:  $(OUT)/tab_shift.tex $(OUT)/tab_portfolio.tex $(OUT)/tab_litaudit.tex \
-         $(OUT)/tab_autopsy.tex
+         $(OUT)/tab_autopsy.tex $(OUT)/tab_pyepo.tex
 
 # Figure 1 and Figure 3, and the cost-shift table: one script, one pass over
 # the Elmachtoub-Grigas shortest-path CSV.
@@ -51,8 +51,8 @@ $(OUT)/tab_autopsy.tex: $(CODE)/make_autopsy_table.py $(CODE)/shortest_path_auto
 portfolio:
 	$(PY) $(CODE)/portfolio_autopsy.py --reps 50 --test 2000
 
-# The PyEPO knapsack and TSP premium, rebuilt from its cache.  Not yet in `tables`:
-# it joins once data/cache/pyepo_premium.csv is committed.
+# The PyEPO knapsack and TSP premium, rebuilt from its cache.  `make pyepo`
+# recomputes it.
 $(OUT)/tab_pyepo.tex: $(CODE)/pyepo_premium.py data/cache/pyepo_premium.csv
 	$(PY) $(CODE)/pyepo_premium.py --from-cache
 
