@@ -4,6 +4,7 @@
 #   make test       the reproduction tests  (~40 s)
 #   make portfolio  re-run the portfolio Monte Carlo from scratch (~2 h serial)
 #   make pyepo      the PyEPO knapsack and TSP premium (~3 h on 4 cores; needs gurobipy)
+#   make talk       the slide figures for the MLxOR talk, in outputs/talk/ (~10 s)
 #   make clean      remove generated outputs, keep the caches
 #
 # LAP_ROOT and LAP_OUT override the repository root and the output directory,
@@ -15,7 +16,7 @@ CODE    := code
 OUT     ?= outputs
 export LAP_OUT = $(abspath $(OUT))
 
-.PHONY: all figures tables test test-fast portfolio pyepo paper clean help
+.PHONY: all figures tables talk test test-fast portfolio pyepo paper clean help
 
 all: figures tables
 
@@ -61,6 +62,26 @@ $(OUT)/tab_pyepo.tex: $(CODE)/pyepo_premium.py data/cache/pyepo_premium.csv
 pyepo:
 	$(PY) $(CODE)/pyepo_premium.py --reps 200 --test 2000
 
+# Slide versions for the MLxOR Best Paper talk (13 Dec 2026): PDFs plus PNG
+# previews in outputs/talk/.  Deliberately not part of `all`, so `make paper`
+# never copies them (its glob is outputs/*.pdf, which does not reach talk/).
+# Each script checks the values it plots against the table drawn from the same
+# data.  Those tables are order-only prerequisites (after the |): built if
+# missing, but `make talk` never rebuilds a paper exhibit just because a script
+# changed.  Never runs the portfolio Monte Carlo.
+TALK := $(OUT)/talk
+talk: $(TALK)/fig_talk_sp_before.pdf $(TALK)/fig_talk_sp_after.pdf \
+      $(TALK)/fig_talk_shift.pdf $(TALK)/fig_talk_portfolio.pdf
+
+$(TALK)/fig_talk_sp_before.pdf $(TALK)/fig_talk_sp_after.pdf $(TALK)/fig_talk_shift.pdf: \
+		$(CODE)/shortest_path_autopsy.py $(CODE)/talk_style.py data/eg/shortest_path.csv \
+		| $(OUT)/tab_shift.tex
+	$(PY) $(CODE)/shortest_path_autopsy.py --talk
+
+$(TALK)/fig_talk_portfolio.pdf: $(CODE)/portfolio_autopsy.py $(CODE)/talk_style.py \
+		data/cache/portfolio_eta.csv data/eg/portfolio.csv | $(OUT)/tab_portfolio.tex
+	$(PY) $(CODE)/portfolio_autopsy.py --talk
+
 test:
 	$(PY) -m pytest -q
 
@@ -69,10 +90,11 @@ test-fast:
 
 clean:
 	rm -f $(OUT)/*.pdf $(OUT)/*.tex $(OUT)/*.log
+	rm -rf $(OUT)/talk
 	rm -rf $(CODE)/__pycache__ tests/__pycache__ .pytest_cache
 
 help:
-	@sed -n '2,13p' Makefile
+	@sed -n '2,14p' Makefile
 
 # Copy the regenerated exhibits into the paper tree: PDFs to figs/, tabulars to
 # tables/.  The floats, captions and labels live in the .tex files and are not

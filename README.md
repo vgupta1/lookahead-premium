@@ -47,6 +47,7 @@ Outputs land in `outputs/`. Nothing else is written, and no network access is ne
 | — | Mean-of-ratios reversal on the E&G shortest-path generator | `python3 code/aggregation_reversal.py --deg 8 --reps 8` | stdout | 3 min |
 | Table 4 | Re-run the portfolio Monte Carlo from scratch | `make portfolio` | `data/cache/portfolio_eta.csv` | ~2 h |
 | — | The premium on PyEPO's knapsack and TSP benchmarks (needs `gurobipy`) | `make pyepo` | `data/cache/pyepo_premium.csv`, `outputs/tab_pyepo.tex` | ~3 h on 4 cores |
+| Talk | Slide versions of Fig. 1 (before and after), the cost shift and the portfolio hump, for the MLxOR talk; not part of `make all` or `make paper` | `make talk` | `outputs/talk/fig_talk_*.pdf` (+ `.png` previews) | 10 s |
 
 Table 5 (`tab:Claims`, which inferences are contaminated) is prose and has no computation
 behind it.
@@ -94,6 +95,7 @@ data/
   cache/portfolio_eta.csv     the portfolio premium, one row per replication
   cache/pyepo_premium.csv     the PyEPO knapsack and TSP premium, one row per replication
 outputs/                      everything the paper prints
+  talk/                       slide versions for the MLxOR talk (`make talk`)
 tests/                        the reproduction tests
 ```
 

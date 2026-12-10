@@ -74,6 +74,8 @@ USAGE
     python figs/shortest_path_autopsy.py                 # build the figure
     python figs/shortest_path_autopsy.py --recompute-eta # + redo the premium
     python figs/shortest_path_autopsy.py --with-rf       # add random forest
+    python code/shortest_path_autopsy.py --talk          # only the talk figures,
+                                                         # in outputs/talk/
 
 Writes figs/fig_shortest_path.pdf.
 """
@@ -525,6 +527,155 @@ def build(path=OUT, with_rf=False, recompute_eta=False):
               f"{correct(rep[m][1], ETA[1]):5.2f} -> {correct(rep[m][8], ETA[8]):5.2f}")
 
 
+# ----------------------------------------------------------------------------
+# Talk figures (MLxOR Best Paper talk, 13 Dec 2026) -- outputs/talk/
+# ----------------------------------------------------------------------------
+
+def _talk_axes(plt):
+    """Fig. 1's axes on the slide canvas.  Shared by every shortest-path slide so
+    the before/after pair and the shift slide have identical limits and ticks."""
+    import talk_style as ts
+    fig, ax = ts.new_axes(plt)
+    x = np.arange(len(DEGREES))
+    ax.set_xticks(x)
+    ax.set_xticklabels([str(d) for d in DEGREES])
+    ax.set_xlabel("Polynomial Degree (Misspecification)")
+    ax.set_ylabel("Normalized Regret (%)")
+    ax.set_xlim(-0.10, len(DEGREES) - 1 + 0.10)       # Fig. 1's limits and ticks
+    ax.set_ylim(-1.2, 26.5)
+    ax.set_yticks([0, 5, 10, 15, 20])
+    ts.finish_ticks(ax)
+    return fig, ax, x
+
+
+def build_talk_fig1(rep, after):
+    """Fig. 1 on a slide.  after=False: reported curves only (the "before").
+    after=True: Fig. 1 itself -- the same reported curves, plus the true-model
+    curves, the shaded SPO+ gap and its label.  Everything the "before" draws is
+    drawn identically in the "after", so the two flip cleanly."""
+    import talk_style as ts
+    from matplotlib.lines import Line2D
+    plt = ts.style()
+    fig, ax, x = _talk_axes(plt)
+    methods = ["LS", "SPOplus", "RF"]                 # Fig. 1's methods and order
+    for m in methods:
+        reported = np.array([rep[m][d] for d in DEGREES])
+        ax.plot(x, reported, color=ts.COLOR[m], zorder=4)
+        if after:
+            corrected = np.array([correct(rep[m][d], ETA[d]) for d in DEGREES])
+            if m == "SPOplus":
+                ax.fill_between(x, corrected, reported, color=ts.COLOR[m],
+                                alpha=0.15, linewidth=0, zorder=1)
+            ax.plot(x, corrected, color=ts.COLOR[m], linestyle=ts.DASH, zorder=4)
+
+    methods_legend = ax.legend(
+        handles=[Line2D([], [], color=ts.COLOR[m], lw=ts.LW, label=ts.NAME[m])
+                 for m in methods],
+        loc="upper left", frameon=False, handlelength=1.8, borderaxespad=0.3)
+    if after:
+        ax.add_artist(methods_legend)
+        ax.legend(handles=[Line2D([], [], color=ts.MUTED, lw=ts.LW, label="Reported"),
+                           Line2D([], [], color=ts.MUTED, lw=ts.LW, linestyle=ts.DASH,
+                                  label="True-model")],
+                  loc="upper center", bbox_to_anchor=(0.50, 1.0), frameon=False,
+                  handlelength=1.8, borderaxespad=0.3)
+        ax.text(1.55, 5.2, "Irreducible Gap", color=ts.COLOR["SPOplus"],
+                fontsize=19, ha="center", va="center", zorder=6)
+    return ts.save(fig, "fig_talk_sp_after" if after else "fig_talk_sp_before")
+
+
+TALK_SHIFTS = (0.0, 4.0, 32.0)          # a = 0 is the experiment as published
+
+
+def talk_shift_values(rep, zstar):
+    """Reported SPO+ normalized look-ahead regret (%) under Y -> Y + a*1, per shift
+    and degree -- the numbers --shift-table prints, from the same functions."""
+    return {a: [rep["SPOplus"][d] * shift_factor(d, a, zstar) for d in DEGREES]
+            for a in TALK_SHIFTS}
+
+
+def check_talk_shift(vals, path=os.path.join(OUTDIR, "tab_shift.tex")):
+    """Every plotted value, to the two decimals printed, equals tab_shift.tex."""
+    import talk_style as ts
+    rows = ts.read_tabular_rows(path)
+    assert len(rows) == len(DEGREES), f"{path}: expected {len(DEGREES)} rows"
+    for k, (d, row) in enumerate(zip(DEGREES, rows)):
+        assert row[0] == f"\\(\\mathrm{{deg}} = {d}\\)", row[0]
+        for j, a in enumerate(TALK_SHIFTS):
+            got = f"{vals[a][k]:.2f}"
+            assert got == row[1 + j], f"deg {d}, a = {a:g}: plotted {got}, table {row[1 + j]}"
+    print(f"   shift self-check OK: {len(DEGREES) * len(TALK_SHIFTS)} values equal {os.path.basename(path)}")
+
+
+TALK_SHIFT_DEG = 4                      # the reported minimum: SPO+'s best number
+
+
+def build_talk_shift(rep, a_max=600.0, n_grid=601):
+    """The cost-shift exhibit on a slide (VG, 2026-12-09): ONE curve, SPO+ at
+    degree 4, reported normalized regret against the constant a added to every
+    arc cost.  The message is the level: decisions, regret and premium are all
+    unchanged, only the denominator E[V(Y)] + K*a grows, so the number goes to 0.
+
+    The curve is exact, not interpolated: every reported number is multiplied by
+    shift_factor = E[V(Y)] / (E[V(Y)] + K*a), with E[V(Y)] from their CSV.  Checks:
+    all 15 values of tab_shift.tex (check_talk_shift), and the plotted curve itself
+    at the table's shifts a = 0, 4, 32 against the degree-4 row."""
+    import talk_style as ts
+    zstar = load_zstar()
+    check_talk_shift(talk_shift_values(rep, zstar))
+    d = TALK_SHIFT_DEG
+    grid = np.linspace(0.0, a_max, n_grid)
+    curve = rep["SPOplus"][d] * zstar[d] / (zstar[d] + K_ARCS * grid)
+    row = ts.read_tabular_rows(os.path.join(OUTDIR, "tab_shift.tex"))[DEGREES.index(d)]
+    for j, a in enumerate(TALK_SHIFTS):
+        k = int(np.flatnonzero(grid == a)[0])          # a = 0, 4, 32 are grid points
+        assert f"{curve[k]:.2f}" == row[1 + j], f"deg {d}, a = {a:g}: curve {curve[k]:.2f}, table {row[1 + j]}"
+
+    plt = ts.style()
+    fig, ax = ts.new_axes(plt)
+    ax.plot(grid, curve, color=ts.COLOR["SPOplus"], zorder=4)
+    ax.set_xlabel(r"Constant $a$ added to every arc cost")
+    ax.set_ylabel("Normalized Regret (%)")
+    ax.set_xlim(-10, a_max + 10)
+    ax.set_ylim(-0.4, 9.0)
+    ax.set_yticks([0, 2, 4, 6, 8])
+    ts.finish_ticks(ax)
+    ax.text(5, 8.6, f"SPO+, degree {d}, reported", color=ts.MUTED, fontsize=19, va="top")
+    ax.text(0.5 * a_max, 6.2, "Same decisions.\nSame regret.\nOnly the denominator grows.",
+            fontsize=21, color=ts.INK, va="top")
+    return ts.save(fig, "fig_talk_shift")
+
+
+def build_talk_fig1_saa(rep):
+    """Exploratory variant of the "after" slide (VG, 2026-12-09): the true-model
+    curves re-expressed as SAA-Relative Regret, Reg^TM(pi) / Reg^TM(pi^SAA), on Fig.
+    1's canvas, ticks and limits.  No reported curves and no gap: the premium does
+    not enter this metric.  Drawn solid because it is the only metric on the slide.
+    Written only by --talk-saa; not part of `make talk`."""
+    import talk_style as ts
+    from matplotlib.lines import Line2D
+    plt = ts.style()
+    fig, ax, x = _talk_axes(plt)
+    ax.set_ylabel("SAA-Relative Regret (%)")
+    methods = ["LS", "SPOplus", "RF"]
+    for m in methods:
+        ax.plot(x, [saa_normalized(rep, m, d) for d in DEGREES], color=ts.COLOR[m], zorder=4)
+    ax.legend(handles=[Line2D([], [], color=ts.COLOR[m], lw=ts.LW, label=ts.NAME[m])
+                       for m in methods],
+              loc="upper left", frameon=False, handlelength=1.8, borderaxespad=0.3)
+    for m in methods:
+        print(f"   {PLAIN[m]:<14}" + "".join(f"{saa_normalized(rep, m, d):8.2f}" for d in DEGREES))
+    return ts.save(fig, "fig_talk_sp_saa")
+
+
+def build_talk():
+    """All three shortest-path slides.  Checks first, as build() does."""
+    rep, _ = selftest(verbose=False)
+    build_talk_fig1(rep, after=False)
+    build_talk_fig1(rep, after=True)
+    build_talk_shift(rep)
+
+
 def report_control():
     """Print the corrected-vs-control comparison quoted in the implementation notes.
 
@@ -551,10 +702,23 @@ if __name__ == "__main__":
                     help="write tables/tab_shift.tex, the cost-shift exhibit")
     ap.add_argument("--report-control", action="store_true",
                     help="print corrected vs their noiseless control (for the implementation notes)")
+    ap.add_argument("--talk", action="store_true",
+                    help="write ONLY the talk figures to outputs/talk/ (Fig. 1 before and "
+                         "after, the cost shift); the paper's exhibits are not touched")
+    ap.add_argument("--talk-saa", action="store_true",
+                    help="write ONLY outputs/talk/fig_talk_sp_saa, an exploratory variant of "
+                         "the after slide on SAA-Relative Regret")
     a = ap.parse_args()
     if not os.path.exists(CSV):
         sys.exit(f"cannot find {CSV}\n"
                  "Expected the Elmachtoub-Grigas replication repo beside this project.")
+    if a.talk or a.talk_saa:
+        sys.path.insert(0, HERE)
+        if a.talk:
+            build_talk()
+        if a.talk_saa:
+            build_talk_fig1_saa(selftest(verbose=False)[0])
+        sys.exit(0)
     build(with_rf=a.with_rf, recompute_eta=a.recompute_eta)
     if a.saa_figure:
         build_saa()

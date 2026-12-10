@@ -9,6 +9,7 @@ USAGE
     python3 portfolio_autopsy.py --reps 50 --test 2000     # the real run (resumable)
     python3 portfolio_autopsy.py --from-cache              # rebuild the table only
     python3 portfolio_autopsy.py --selftest                # verify the cache is reproducible
+    python3 portfolio_autopsy.py --talk                    # the talk figure, from the cache
 
 Every (tau, deg, replication) cell is seeded from (BASE_SEED, tau, deg, rep), so a
 cell's value does not depend on how many workers ran or in what order, and any
@@ -58,6 +59,9 @@ from multiprocessing import Pool
 
 import numpy as np
 import pandas as pd
+
+# Byte-reproducible talk figures (see talk_style.py); no effect on the table.
+os.environ.setdefault("SOURCE_DATE_EPOCH", "1000000000")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("LAP_ROOT", os.path.join(HERE, ".."))
@@ -276,6 +280,97 @@ def selftest(cache, k=2, tol=1e-7):
     return ok
 
 
+# ---------------------------------------------------------------- talk figure
+
+TALK_TAU = 2
+TALK_METHODS = ["SPOplus", "LS"]
+
+
+def talk_values(eta, med):
+    """Percent, per degree at tau = 2, n = 1000: the premium and, per method, the
+    reported and corrected medians -- exactly the quantities write_table prints."""
+    out = {"eta": [100 * eta[(TALK_TAU, d)][0] for d in DEGREES]}
+    for m in TALK_METHODS:
+        out[m] = ([100 * med[(TALK_TAU, d)][m] for d in DEGREES],
+                  [100 * correct(med[(TALK_TAU, d)][m], eta[(TALK_TAU, d)][0])
+                   for d in DEGREES])
+    return out
+
+
+def check_talk(vals, path=OUT):
+    """Every plotted value, to the two decimals printed, equals tab_portfolio.tex."""
+    import talk_style as ts
+    rows = ts.read_tabular_rows(path)
+    assert len(rows) == len(TAUS) * len(DEGREES), f"{path}: unexpected row count"
+    col = {key: 3 + 2 * k for k, (key, _) in enumerate(METHODS)}
+    n = 0
+    for k, d in enumerate(DEGREES):
+        row = rows[TAUS.index(TALK_TAU) * len(DEGREES) + k]
+        assert row[1] == f"\\({d}\\)", row[1]
+        pairs = [(f"{vals['eta'][k]:.2f}", row[2].split()[0], "eta")]
+        for m in TALK_METHODS:
+            rep, corr = vals[m]
+            pairs += [(f"{rep[k]:.2f}", row[col[m]], f"{m} reported"),
+                      (f"{corr[k]:.2f}", row[col[m] + 1], f"{m} corrected")]
+        for got, want, what in pairs:
+            assert got == want, f"tau {TALK_TAU}, deg {d}, {what}: plotted {got}, table {want}"
+            n += 1
+    print(f"   portfolio self-check OK: {n} values equal {os.path.basename(path)}", flush=True)
+
+
+def build_talk():
+    """outputs/talk/fig_talk_portfolio: tau = 2, n = 1000, from the cached premium.
+
+    Drawn in the grammar of the Fig. 1 "after" slide: solid = reported, dashed =
+    true-model, colour = method, and the gap between SPO+'s two curves shaded and
+    labelled.  That gap is the premium's share of the reported number (here
+    eta * (1 - NReg^TM), since V <= 0); true-model regret sits near zero, so the
+    reported hump is seen to be the hump of the shaded gap.  Never runs the Monte
+    Carlo.  n = 100 is deliberately absent (unvetted).
+    """
+    sys.path.insert(0, HERE)
+    import talk_style as ts
+    from matplotlib.lines import Line2D
+    eta = eta_table(read_cache())
+    vals = talk_values(eta, reported_medians())
+    check_talk(vals)
+
+    plt = ts.style()
+    fig, ax = ts.new_axes(plt)
+    x = np.arange(len(DEGREES))          # equally spaced with true labels, as E&G plot
+    methods = ["LS", "SPOplus"]          # Fig. 1's order
+    for m in methods:
+        rep, corr = vals[m]
+        if m == "SPOplus":
+            ax.fill_between(x, corr, rep, color=ts.COLOR[m], alpha=0.15,
+                            linewidth=0, zorder=1)
+        ax.plot(x, rep, color=ts.COLOR[m], zorder=4)
+        ax.plot(x, corr, color=ts.COLOR[m], linestyle=ts.DASH, zorder=4)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([str(d) for d in DEGREES])
+    ax.set_xlabel("Polynomial Degree (Misspecification)")
+    ax.set_ylabel("Normalized Regret (%)")
+    ax.set_xlim(-0.10, len(DEGREES) - 1 + 0.10)
+    ax.set_ylim(-0.4, 11.5)
+    ax.set_yticks([0, 2, 4, 6, 8, 10])
+    ts.finish_ticks(ax)
+
+    methods_legend = ax.legend(
+        handles=[Line2D([], [], color=ts.COLOR[m], lw=ts.LW, label=ts.NAME[m])
+                 for m in methods],
+        loc="upper left", frameon=False, handlelength=1.8, borderaxespad=0.3)
+    ax.add_artist(methods_legend)
+    ax.legend(handles=[Line2D([], [], color=ts.MUTED, lw=ts.LW, label="Reported"),
+                       Line2D([], [], color=ts.MUTED, lw=ts.LW, linestyle=ts.DASH,
+                              label="True-model")],
+              loc="upper center", bbox_to_anchor=(0.50, 1.0), frameon=False,
+              handlelength=1.8, borderaxespad=0.3)
+    ax.text(1.5, 3.0, "Irreducible Gap", color=ts.COLOR["SPOplus"],
+            fontsize=19, ha="center", va="center", zorder=6)
+    return ts.save(fig, "fig_talk_portfolio")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -285,6 +380,9 @@ def main():
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--from-cache", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--talk", action="store_true",
+                    help="write ONLY the talk figure outputs/talk/fig_talk_portfolio, "
+                         "from the cache; never runs the Monte Carlo")
     ap.add_argument("--csv", default=CSV_IN, help="their published portfolio.csv")
     ap.add_argument("--max-seconds", type=float, default=0.0,
                     help="stop dispatching new cells after this long and exit cleanly; "
@@ -292,6 +390,9 @@ def main():
     a = ap.parse_args()
 
     globals()["CSV_IN"] = a.csv
+    if a.talk:
+        build_talk()
+        return
     if a.selftest:
         sys.exit(0 if selftest(read_cache()) else 1)
 

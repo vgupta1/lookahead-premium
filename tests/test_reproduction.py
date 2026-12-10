@@ -260,5 +260,29 @@ def test_autopsy_table_generates():
         assert min(p[key]["corr"].values()) > -0.05, key
 
 
+# --------------------------------------------------------------------------
+# Talk figures (outputs/talk/) -- the numbers they draw are the tables' numbers
+# --------------------------------------------------------------------------
+
+def test_talk_shift_figure_draws_tab_shift():
+    rep = sp.load_medians(sp.EBAR)
+    sp.check_talk_shift(sp.talk_shift_values(rep, sp.load_zstar()))
+
+
+def test_talk_portfolio_figure_draws_tab_portfolio():
+    pf.check_talk(pf.talk_values(pf.eta_table(pf.read_cache()), pf.reported_medians()))
+
+
+def test_talk_figures_are_byte_reproducible(tmp_path, monkeypatch):
+    """Two builds of the same slide are the same bytes, PDF and PNG."""
+    import talk_style
+    rep = sp.load_medians(sp.EBAR)
+    built = []
+    for k in range(2):
+        monkeypatch.setattr(talk_style, "TALKDIR", str(tmp_path / str(k)))
+        built.append([open(f, "rb").read() for f in sp.build_talk_fig1(rep, after=True)])
+    assert built[0] == built[1]
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-q"]))
