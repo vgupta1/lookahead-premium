@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Validate a pass-2 extraction record against the frozen pass-1 record, and verify quotes.
+
+Usage:
+    python3 validate_pass2.py <pass2.json> --pass1 <pass1.json> --pdf NAME=PATH [...]
+
+Checks: experiments match the frozen IDs exactly; closed vocabularies per field
+(protocol §1.2, §1.4, §2, §4-§7, as ruled 2026-12-10); conditional rules (ref_policy,
+reference_solution, generator_block, deterministic-needs-quote, authors_describe_as);
+sweeps and claim links reference frozen IDs; every quote/equation fragment appears on its
+cited page (quotecheck.py engine). Writes <pass2>.verify.csv; exit 0 only if fully clean.
+"""
+import argparse, json, sys
+from pathlib import Path
+
+from quotecheck import QuoteChecker, parse_pdf_args
+
+INSUF = "insufficient_information"
+EV_TYPES = {"quote", "equation", "absence", "inference", "adjudication", INSUF}
+EV_KEYS = {"value", "evidence_type", "evidence", "pdf_file", "page", "section"}
+
+VOCAB = {
+    "prediction_role": ({"objective coefficients", "constraint parameters", "both", "none"}, ()),
+    "objective_in_prediction": ({"affine", "not affine", "unclear"}, ()),
+    "setting": ({"offline", "online or bandit", "sequential"}, ()),
+    "data_provenance": ({"synthetic", "real", "semi-synthetic"}, ()),
+    "y_given_x": ({"stochastic", "deterministic", "mixed arms", "unknown"}, ()),
+    "metric_type": ({"regret-style", "solution-distance"}, ()),
+    "oracle": ({"look-ahead", "true-model", "none", "unknown", "not applicable"}, ()),
+    "denominator": ({"raw", "oracle's cost", "per-instance oracle cost",
+                     "reference policy's regret", "achieved objective", "not stated",
+                     "none", "unknown", "not applicable"}, ()),
+    "ref_policy": ({"SAA (non-contextual training mean)", "random", "worst case",
+                    "prediction-focused (two-stage MSE)"}, ("other",)),
+    "aggregation": ({"ratio of sums", "mean of ratios", "mean", "sum", "cumulative",
+                     "indicators", "population expectations", "unknown"}, ()),
+    "metric_definition": ({"formula", "words only, exact", "partial", "none"}, ()),
+    "optimization_sense": ({"minimize", "maximize"}, ()),
+    "summary_over_replications": ({"mean", "median", "distribution plot", "single run",
+                                   "unknown"}, ()),
+    "optimal_value_can_change_sign": ({"yes", "no", "unknown"}, ()),
+    "generator": ({"E&G shortest path", "E&G portfolio", "PyEPO shortest path",
+                   "PyEPO knapsack", "PyEPO TSP", "PyEPO portfolio", "authors' own",
+                   "unknown"}, ("other named generator",)),
+    "generator_change": ({"unchanged", "parameters only", "functional form changed",
+                          "unclear"}, ()),
+    "generator_specified": ({"fully", "no"}, ("partially",)),
+    "results_reported_as": ({"table", "plot only", "both"}, ()),
+    "library": ({"PyEPO", "predopt-benchmarks", "none stated"}, ("other named",)),
+    "problem_type": ({"shortest path", "knapsack (incl. multi-dimensional)",
+                      "TSP or routing", "matching or assignment", "portfolio",
+                      "scheduling", "top-k or subset selection"}, ("other",)),
+    "problem_origin": ({"real instance", "benchmark instance", "generated", "unclear"}, ()),
+    "axis": ({"training-set size", "method or hyperparameter", "DGP parameter",
+              "problem instance or size"}, ("other",)),
+    "authors_describe_as": ({"conditional mean", "noise", "both", "unclear"}, ()),
+}
+BLOCKS = {
+    "scope_and_data": ["predicted_quantity", "prediction_role", "objective_in_prediction",
+                       "setting", "data_provenance", "y_given_x"],
+    "metric": ["metric_type", "metric_name", "oracle", "denominator", "ref_policy",
+               "aggregation", "metric_definition", "definition_cited_source",
+               "reference_solution", "optimization_sense", "summary_over_replications",
+               "optimal_value_can_change_sign"],
+    "correction_feasibility": ["generator_specified", "results_reported_as",
+                               "reported_precision"],
+    "extras": ["library", "problem_type", "problem_origin"],
+}
+NULLABLE = {"ref_policy", "definition_cited_source", "reference_solution", "inspired_by",
+            "reported_precision"}
+CLAIM_TYPES = {"a", "b", "c", "d1", "d2", "e", "f"}
+
+
+def vocab_ok(field, value):
+    if field not in VOCAB or value == INSUF:
+        return True
+    vals, prefixes = VOCAB[field]
+    return value in vals or any(str(value).startswith(p) for p in prefixes)
+
+
+class V:
+    def __init__(self):
+        self.errors = []
+        self.evidence = []   # (location, evidence_object)
+
+    def err(self, msg):
+        self.errors.append(msg)
+
+    def field(self, loc, field, ev, nullable=False):
+        """Check one field's evidence object; register it for quote checking."""
+        if ev is None:
+            if not (nullable or field in NULLABLE):
+                self.err(f"{loc}.{field}: null but not nullable")
+            return
+        if not isinstance(ev, dict):
+            self.err(f"{loc}.{field}: not an evidence object")
+            return
+        missing = EV_KEYS - ev.keys()
+        if missing:
+            self.err(f"{loc}.{field}: evidence missing {sorted(missing)}")
+        et = ev.get("evidence_type")
+        if et not in EV_TYPES:
+            self.err(f"{loc}.{field}: evidence_type {et!r} invalid (note: 'repository' is reserved)")
+        if et in ("quote", "equation") and (not isinstance(ev.get("page"), int) or ev["page"] < 1):
+            self.err(f"{loc}.{field}: page must be a positive int for {et!r}")
+        if not vocab_ok(field, ev.get("value")):
+            self.err(f"{loc}.{field}: value {ev.get('value')!r} not in vocabulary")
+        self.evidence.append((f"{loc}.{field}", ev))
+
+
+def validate(rec, frozen_ids):
+    v = V()
+    got = [e.get("experiment_id") for e in rec.get("experiments", [])]
+    if got != frozen_ids:
+        v.err(f"experiment IDs {got} != frozen {frozen_ids}")
+
+    for exp in rec.get("experiments", []):
+        eid = exp.get("experiment_id", "?")
+        for block, fields in BLOCKS.items():
+            b = exp.get(block)
+            if not isinstance(b, dict):
+                v.err(f"{eid}: missing block {block}")
+                continue
+            for f in fields:
+                v.field(f"{eid}.{block}", f, b.get(f))
+        sd = exp.get("scope_and_data") or {}
+        met = exp.get("metric") or {}
+        gen = exp.get("generator_block")
+        val = lambda blk, f: (blk.get(f) or {}).get("value") if isinstance(blk.get(f), dict) else None
+
+        prov = val(sd, "data_provenance")
+        if prov == "real":
+            if gen not in (None, {}):
+                v.err(f"{eid}: generator_block must be null for real data")
+        elif prov in ("synthetic", "semi-synthetic"):
+            if not isinstance(gen, dict):
+                v.err(f"{eid}: generator_block required for {prov}")
+            else:
+                for f in ("generator", "generator_change", "inspired_by"):
+                    v.field(f"{eid}.generator_block", f, gen.get(f))
+        if val(sd, "y_given_x") == "deterministic" and prov in ("real", "semi-synthetic"):
+            ev = sd.get("y_given_x") or {}
+            if ev.get("evidence_type") != "quote":
+                v.err(f"{eid}: y_given_x=deterministic on {prov} data requires quote evidence")
+        mt = val(met, "metric_type")
+        if mt == "solution-distance":
+            if (met.get("reference_solution") or {}) in (None, {}):
+                v.err(f"{eid}: reference_solution required for solution-distance")
+            for f in ("oracle", "denominator"):
+                if val(met, f) != "not applicable":
+                    v.err(f"{eid}.metric.{f}: must be 'not applicable' for solution-distance")
+        elif mt == "regret-style":
+            if val(met, "denominator") == "reference policy's regret" and met.get("ref_policy") is None:
+                v.err(f"{eid}: ref_policy required when denominator is a reference policy's regret")
+
+    for i, sw in enumerate(rec.get("sweeps", [])):
+        loc = f"sweeps[{i}]"
+        if sw.get("experiment_id") not in frozen_ids:
+            v.err(f"{loc}: experiment_id {sw.get('experiment_id')!r} not frozen")
+        if not vocab_ok("axis", sw.get("axis")):
+            v.err(f"{loc}: axis {sw.get('axis')!r} not in vocabulary")
+        v.field(loc, "parameter_quote", sw.get("parameter_quote"))
+        ada = sw.get("authors_describe_as")
+        if sw.get("axis") == "DGP parameter":
+            if ada is not None and isinstance(ada, dict):
+                v.field(loc, "authors_describe_as", ada)
+        elif ada is not None:
+            v.err(f"{loc}: authors_describe_as only for DGP-parameter sweeps")
+        if sw.get("presented") not in ("yes", "no"):
+            v.err(f"{loc}: presented must be yes/no")
+
+    for i, cl in enumerate(rec.get("claims", [])):
+        loc = f"claims[{i}]"
+        if cl.get("claim_type") not in CLAIM_TYPES:
+            v.err(f"{loc}: claim_type {cl.get('claim_type')!r} invalid")
+        if (cl.get("interpreted") is not None) != (cl.get("claim_type") == "c"):
+            v.err(f"{loc}: interpreted set iff claim_type is c")
+        locn = cl.get("location")
+        if locn not in ("proximal", "distal"):
+            v.err(f"{loc}: location {locn!r} invalid")
+        links = cl.get("links") or []
+        if locn == "proximal":
+            if not links:
+                v.err(f"{loc}: proximal claim needs links")
+            for lid in links:
+                if lid not in frozen_ids:
+                    v.err(f"{loc}: link {lid!r} not frozen")
+            if cl.get("pointer") is not None:
+                v.err(f"{loc}: pointer is distal-only")
+        else:
+            if links:
+                v.err(f"{loc}: distal claims are linked in code, not here")
+        if cl.get("claim_type") in ("a", "b"):
+            if not cl.get("axis"):
+                v.err(f"{loc}: axis required for claim types a and b")
+        elif cl.get("axis") is not None:
+            v.err(f"{loc}: axis is for claim types a and b only")
+        v.evidence.append((loc, {"value": "", "evidence_type": "quote",
+                                 "evidence": cl.get("quote", ""),
+                                 "pdf_file": cl.get("pdf_file", ""),
+                                 "page": cl.get("page"), "section": cl.get("section", "")}))
+    return v
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("record")
+    ap.add_argument("--pass1", required=True)
+    ap.add_argument("--pdf", action="append", default=[], metavar="NAME=PATH")
+    args = ap.parse_args()
+
+    rec = json.loads(Path(args.record).read_text())
+    p1 = json.loads(Path(args.pass1).read_text())
+    frozen = [e["experiment_id"] for e in p1["experiments"]]
+
+    v = validate(rec, frozen)
+    for e in v.errors:
+        print(f"STRUCTURE: {e}")
+
+    checker = QuoteChecker(parse_pdf_args(args.pdf))
+    for loc, ev in v.evidence:
+        checker.check(loc, ev)
+
+    out = Path(args.record).with_suffix(".verify.csv")
+    checker.write_report(out)
+    checked = [r for r in checker.rows if r["variant"] != "unchecked"]
+    print(f"\n{Path(args.record).name}: {len(v.errors)} structure errors; "
+          f"{len(checked) - checker.failures}/{len(checked)} fragments verified; report: {out.name}")
+    sys.exit(1 if (v.errors or checker.failures) else 0)
+
+
+if __name__ == "__main__":
+    main()

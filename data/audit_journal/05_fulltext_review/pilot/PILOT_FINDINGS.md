@@ -108,3 +108,53 @@ Ordered by how much they affect the counts.
   each record; pilot-only text goes to `papers/journal/_text_cache_pilot/`, keeping the corpus
   cache clean.
 - Three records + three `*.verify.csv` in this folder.
+
+---
+
+## Pass 2 (2026-12-10, late) — hand run on all three papers
+
+Prompt: `pass2_prompt.md`; validator: `validate_pass2.py` (+ shared `quotecheck.py`). Records:
+
+| paper | record | fragments verified |
+|---|---|---|
+| E&G | `pass2_SF0089_claude_2026-12-10.json` — 2 experiments, 8 sweeps, 11 claims | 63/63 |
+| PyEPO | `pass2_SF0270_claude_2026-12-10.json` — 5 experiments, 18 sweeps, 16 claims | 137/137 |
+| PredOpt survey | `pass2_SEED-JAIR_claude_2026-12-10.json` — 7 experiments, 14 sweeps, 19 claims | 172/172 |
+
+The validator caught two real errors during the run (a claim quoted from the wrong page; a
+quote spanning a control glyph), which is the verify-loop doing its job.
+
+## New protocol questions from pass 2 (9-11)
+
+9. **Multi-typed sentences.** "Significant improvement … in particular, when … misspecified"
+   is a sized difference (d1) and a trend (a) in one sentence; Findings boxes mix a level
+   reading with a ranking. Recorded once under the leaned type with the other reading in a
+   note. Ruling needed: one record per sentence (primary type + note), or one record per type
+   (breaking claim alignment on the verified quote)?
+10. **A known-benchmarks override table for `y_given_x`.** PyEPO's paper never states the
+   Warcraft costs are fixed, so the presumption rule records `stochastic` — known false; the
+   JAIR survey states it outright and gets `deterministic`. Same physical benchmark, opposite
+   Gate B outcomes. Proposed: the model records provenance and the named dataset; a small
+   known-benchmarks table in the classification code (like §5's generator list) overrides
+   `y_given_x` for named external benchmarks, as an `adjudication`.
+11. **Type (f) on mean-of-ratios metrics — materially moves claim counts.** The JAIR survey's
+   Eq. (50) is a mean of per-instance ratios, and §2 as written makes *every* within-problem
+   ranking sentence there a type (f) claim — dozens per survey-style paper; the pass-2 record
+   typed only sized sentences (d1/a/c) and left plain rankings out, under-counting (f).
+   Observation: §3's draft table already derives the (f) flag from the metric's `aggregation`,
+   so (f) need not be an extracted type at all — the rule could become "when the linked
+   metric's aggregation is mean of ratios, ranking sentences are recorded (and flagged in
+   code)". Ruling needed on which way, and on how many ranking sentences to record.
+
+## Pass-2 mechanical findings
+
+- **Control glyphs in math-adjacent prose.** pdftotext renders some '=', '≤', 'ε' as control
+  bytes; several natural quotes had to stop short of them, with a note. The prompt warns
+  about this implicitly ("a quote that is not on its page is worse than no quote"); the model
+  run will hit it often, and trimmed-with-note is the right behaviour to teach.
+- **Claims spanning page breaks** (JAIR p. 51→52: "very high (higher than | 80%)"). The
+  one-page rule forces truncation; the prompt should bless a truncated quote plus a
+  continuation note, and the verifier could optionally check a two-page window.
+- **Shared metric definitions** (one §4.7/Eq. (50) definition serving 3-5 experiments) make
+  pass-2 metric blocks near-duplicates; harmless, but the voting can exploit it (identical
+  evidence should vote identically).

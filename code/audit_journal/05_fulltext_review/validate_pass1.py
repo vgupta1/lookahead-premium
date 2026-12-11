@@ -24,14 +24,10 @@ _text_cache_pilot/ beside it, so the corpus cache holds only corpus papers.
 Output: a verification report CSV beside the record (<record>.verify.csv) and a summary
 on stdout. Exit code 0 only if the structure is valid and every checked fragment verified.
 """
-import argparse, csv, hashlib, json, re, subprocess, sys, unicodedata
+import argparse, json, sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve()
-REPO = HERE.parents[3]                      # lookahead-premium-code/
-ROOT = REPO.parent                          # Look Ahead Premium/
-CACHE = ROOT / "papers" / "journal" / "_text_cache"
-PILOT_CACHE = ROOT / "papers" / "journal" / "_text_cache_pilot"
+from quotecheck import QuoteChecker, parse_pdf_args
 
 EVIDENCE_TYPES = {"quote", "equation", "absence", "insufficient_information"}
 EVIDENCE_KEYS = {"value", "evidence_type", "evidence", "pdf_file", "page", "section"}
@@ -45,55 +41,6 @@ LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi",
              "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st",
              "’": "'", "‘": "'", "“": '"', "”": '"',
              "–": "-", "—": "-", "­": "-"}
-
-
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def pages_text(path):
-    """List of page texts, cached by the file's sha256 (same extraction as check_arrivals.py)."""
-    h = sha256(path)
-    for cache in (CACHE, PILOT_CACHE):
-        cf = cache / f"{h}.txt"
-        if cf.exists():
-            return cf.read_text().split("\f")
-    PILOT_CACHE.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True, errors="replace")
-    cf = PILOT_CACHE / f"{h}.txt"
-    cf.write_text(r.stdout)
-    return cf.read_text().split("\f")
-
-
-def normalize(s):
-    s = unicodedata.normalize("NFC", s)  # pdftotext may emit combining accents (e.g. c + hacek)
-    for k, v in LIGATURES.items():
-        s = s.replace(k, v)
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def dehyphenate(s):
-    # join words broken across lines: "opti- mization" -> "optimization" (after normalize)
-    return re.sub(r"(\w)- (\w)", r"\1\2", s)
-
-
-def check_fragment(fragment, page_text):
-    """Return (ok, offset, variant). Offset is into the normalized page text."""
-    frag, page = normalize(fragment), normalize(page_text)
-    if not frag:
-        return False, -1, "empty"
-    i = page.find(frag)
-    if i >= 0:
-        return True, i, "exact"
-    frag2, page2 = dehyphenate(frag), dehyphenate(page)
-    i = page2.find(frag2)
-    if i >= 0:
-        return True, i, "dehyphenated"
-    return False, -1, "not_found"
 
 
 def iter_evidence(rec):
@@ -183,56 +130,18 @@ def main():
     args = ap.parse_args()
 
     rec = json.loads(Path(args.record).read_text())
-    pdf_map = {}
-    for spec in args.pdf:
-        name, _, path = spec.partition("=")
-        pdf_map[name] = Path(path)
+    checker = QuoteChecker(parse_pdf_args(args.pdf))
 
     errors = validate_structure(rec)
     for e in errors:
         print(f"STRUCTURE: {e}")
 
-    rows, failures = [], 0
-    pages_cache = {}
     for loc, ev in iter_evidence(rec):
-        et = ev.get("evidence_type")
-        if et not in ("quote", "equation"):
-            rows.append({"location": loc, "evidence_type": et, "pdf_file": "", "page": "",
-                         "ok": "", "offset": "", "variant": "unchecked"})
-            continue
-        fragment = ev.get("evidence", "")
-        if et == "equation":
-            fragment = fragment.split(" :: ")[0]
-        name = ev.get("pdf_file", "")
-        page_no = ev.get("page")
-        if name not in pdf_map:
-            print(f"VERIFY: {loc}: no --pdf mapping for {name!r}")
-            failures += 1
-            rows.append({"location": loc, "evidence_type": et, "pdf_file": name, "page": page_no,
-                         "ok": False, "offset": -1, "variant": "no_pdf_mapping"})
-            continue
-        if name not in pages_cache:
-            pages_cache[name] = pages_text(pdf_map[name])
-        pages = pages_cache[name]
-        if not isinstance(page_no, int) or not (1 <= page_no <= len(pages)):
-            print(f"VERIFY: {loc}: page {page_no} out of range 1..{len(pages)} for {name}")
-            failures += 1
-            rows.append({"location": loc, "evidence_type": et, "pdf_file": name, "page": page_no,
-                         "ok": False, "offset": -1, "variant": "page_out_of_range"})
-            continue
-        ok, offset, variant = check_fragment(fragment, pages[page_no - 1])
-        if not ok:
-            print(f"VERIFY: {loc}: fragment not found on {name} page {page_no}")
-            failures += 1
-        rows.append({"location": loc, "evidence_type": et, "pdf_file": name, "page": page_no,
-                     "ok": ok, "offset": offset, "variant": variant})
+        checker.check(loc, ev)
+    rows, failures = checker.rows, checker.failures
 
     out = Path(args.record).with_suffix(".verify.csv")
-    with open(out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["location", "evidence_type", "pdf_file", "page",
-                                          "ok", "offset", "variant"])
-        w.writeheader()
-        w.writerows(rows)
+    checker.write_report(out)
 
     checked = [r for r in rows if r["variant"] != "unchecked"]
     print(f"\n{Path(args.record).name}: {len(errors)} structure errors; "
