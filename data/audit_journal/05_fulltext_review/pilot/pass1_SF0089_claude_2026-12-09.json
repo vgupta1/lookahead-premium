@@ -1,0 +1,102 @@
+{
+  "row_id": "SF0089",
+  "pdf_files": [
+    "SF0089_main.pdf",
+    "SF0089_supp.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": true,
+    "artifact_urls": [
+      {
+        "value": "https://doi.org/10.1287/mnsc.2020.3922",
+        "evidence_type": "quote",
+        "evidence": "Supplemental Material: Data and the online appendix are available at https://doi.org/10.1287/mnsc.2020.3922",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 1,
+        "section": "front matter",
+        "note": "The URL is the journal's Supplemental Material DOI (data and the online appendix), not a code repository; no code-repository URL is printed anywhere in the paper. See judgment_calls.",
+        "artifact_kind": "journal supplement"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "6",
+        "6.1",
+        "6.1.1",
+        "6.1.2"
+      ],
+      "figures_tables": [
+        "Figure 4"
+      ],
+      "problem_name": {
+        "value": "shortest-path problem on a 5 × 5 grid network",
+        "evidence_type": "quote",
+        "evidence": "We consider a shortest-path problem on a 5 × 5 grid network, where the goal is to go from the northwest corner to the southeast corner, and the edges only go south or east.",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 14,
+        "section": "6.1"
+      },
+      "dataset_name": {
+        "value": "Synthetic Data-Generation Process (the paper's §6.1.1 heading; the generator itself is unnamed: polynomial kernel conditional mean with multiplicative uniform noise)",
+        "evidence_type": "quote",
+        "evidence": "Let us now describe the process used for generating the synthetic experimental data instances for both problem classes.",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 14,
+        "section": "6.1.1"
+      }
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "6",
+        "6.2",
+        "Online Appendix D"
+      ],
+      "figures_tables": [
+        "Figure 5"
+      ],
+      "problem_name": {
+        "value": "portfolio-selection problem based on the classical Markowitz model",
+        "evidence_type": "quote",
+        "evidence": "Here, we consider a simple portfolio-selection problem based on the classical Markowitz model (Markowitz 1952).",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 16,
+        "section": "6.2"
+      },
+      "dataset_name": {
+        "value": "a similar process as before (Online Appendix D variant of the synthetic generator: polynomial conditional mean returns with additive factor-plus-idiosyncratic Gaussian noise; unnamed)",
+        "evidence_type": "quote",
+        "evidence": "In this experiment, we set the number of assets d = 50 and the return vectors and features are synthetically generated according to a similar process as before.",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 9,
+        "section": "Appendix D"
+      }
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "E1: the noiseless arm of the noise sweep",
+      "readings": "The shortest-path experiment varies the noise half-width over {0, 0.5}. Reading (a): one experiment, since the noise half-width is a parameter of the same generating mechanism and changed parameter values are not a new data source; but then the experiment spans synthetic-noisy and synthetic-noiseless settings and the protocol's noise vocabulary (synthetic noisy / synthetic noiseless / real / semi-synthetic) has no value for that, which matters because Gate B keys on it. Reading (b): split the noiseless arm into its own experiment so the inclusion gate applies cleanly, at the cost of contradicting the parameters-only rule.",
+      "pages": "SF0089_main.pdf p. 15",
+      "lean": "(a), as the protocol is written; the noise field needs either a 'both' value or a per-sweep resolution."
+    },
+    {
+      "about": "header.repository",
+      "readings": "The only non-reference URL in the paper is the journal's Supplemental Material DOI (data and the online appendix), not a code repository. Reading (a): record it as quoted, noting what it is. Reading (b): 'none stated', since it is not a code repository.",
+      "pages": "SF0089_main.pdf p. 1",
+      "lean": "(a), with the note in value; the protocol says 'URL as quoted' without saying code-only."
+    },
+    {
+      "about": "Metric identity across E1 and E2",
+      "readings": "Both experiments report the same normalized test SPO loss defined once in the §6 preamble (p. 14), so the metric does not split them; they split on problem and data source. If a later reader judged the portfolio's reported quantity differently defined (it is not), E1/E2 would still stand.",
+      "pages": "SF0089_main.pdf p. 14",
+      "lean": "one metric definition shared by both experiments."
+    }
+  ],
+  "notes": "Figures 1-3 are illustrations of the loss functions (geometric illustration, residuals, illustrative example), not experiments; §3.1's illustrative example reports no trained-method decision metric. The supplement is the working-paper appendix with its own printed page numbers (45-46 on PDF pages 9-10); all page references here are PDF pages. The main file has no in-file appendix, so appendix_start_page is null and anything cited to SF0089_supp.pdf is appendix material.",
+  "non_experiment_exhibits": []
+}
