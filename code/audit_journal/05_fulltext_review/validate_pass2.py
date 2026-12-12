@@ -5,7 +5,7 @@ Usage:
     python3 validate_pass2.py <pass2.json> --pass1 <pass1.json> --pdf NAME=PATH [...]
 
 Checks: experiments match the frozen IDs exactly; closed vocabularies per field
-(protocol §1.2, §1.4, §2, §4-§7, as ruled 2026-12-10); conditional rules (ref_policy,
+(protocol §1.2, §1.4, §2, §4-§7, as ruled 2026-12-10 and 2026-12-12); conditional rules (ref_policy,
 reference_solution, generator_block, deterministic-needs-quote, authors_describe_as);
 sweeps and claim links reference frozen IDs; every quote/equation fragment appears on its
 cited page (quotecheck.py engine). Writes <pass2>.verify.csv; exit 0 only if fully clean.
@@ -16,6 +16,7 @@ from pathlib import Path
 from quotecheck import QuoteChecker, parse_pdf_args
 
 INSUF = "insufficient_information"
+PRESUMPTION = "real data presumed stochastic (protocol §1.4, 2026-12-10)"
 EV_TYPES = {"quote", "equation", "absence", "inference", "adjudication", INSUF}
 EV_KEYS = {"value", "evidence_type", "evidence", "pdf_file", "page", "section"}
 
@@ -27,8 +28,11 @@ VOCAB = {
     "y_given_x": ({"stochastic", "deterministic", "mixed arms", "unknown"}, ()),
     "metric_type": ({"regret-style", "solution-distance"}, ()),
     "oracle": ({"look-ahead", "true-model", "none", "unknown", "not applicable"}, ()),
-    "denominator": ({"raw", "oracle's cost", "per-instance oracle cost",
-                     "reference policy's regret", "achieved objective", "not stated",
+    "denominator": ({"look-ahead oracle cost", "true-model oracle cost",
+                     "per-instance realized cost", "per-instance true-model cost",
+                     "reference policy's look-ahead regret",
+                     "reference policy's true-model regret", "reference policy's cost",
+                     "evaluated policy's cost", "not stated",
                      "none", "unknown", "not applicable"}, ()),
     "ref_policy": ({"SAA (non-contextual training mean)", "random", "worst case",
                     "prediction-focused (two-stage MSE)"}, ("other",)),
@@ -68,7 +72,7 @@ BLOCKS = {
 }
 NULLABLE = {"ref_policy", "definition_cited_source", "reference_solution", "inspired_by",
             "reported_precision"}
-CLAIM_TYPES = {"a", "b", "c", "d1", "d2", "e", "f"}
+CLAIM_TYPES = {"a", "b", "c", "d1", "d2", "e"}
 
 
 def vocab_ok(field, value):
@@ -142,6 +146,10 @@ def validate(rec, frozen_ids):
             ev = sd.get("y_given_x") or {}
             if ev.get("evidence_type") != "quote":
                 v.err(f"{eid}: y_given_x=deterministic on {prov} data requires quote evidence")
+        yev = sd.get("y_given_x")
+        if isinstance(yev, dict) and yev.get("evidence_type") == "adjudication" and (
+                not str(yev.get("evidence", "")).startswith(PRESUMPTION)):
+            v.err(f"{eid}: adjudication on y_given_x must begin with the presumption string")
         mt = val(met, "metric_type")
         if mt == "solution-distance":
             if (met.get("reference_solution") or {}) in (None, {}):
@@ -150,8 +158,11 @@ def validate(rec, frozen_ids):
                 if val(met, f) != "not applicable":
                     v.err(f"{eid}.metric.{f}: must be 'not applicable' for solution-distance")
         elif mt == "regret-style":
-            if val(met, "denominator") == "reference policy's regret" and met.get("ref_policy") is None:
-                v.err(f"{eid}: ref_policy required when denominator is a reference policy's regret")
+            if (val(met, "denominator") in ("reference policy's look-ahead regret",
+                                            "reference policy's true-model regret",
+                                            "reference policy's cost")
+                    and met.get("ref_policy") is None):
+                v.err(f"{eid}: ref_policy required for a reference-policy denominator")
 
     for i, sw in enumerate(rec.get("sweeps", [])):
         loc = f"sweeps[{i}]"
@@ -169,8 +180,13 @@ def validate(rec, frozen_ids):
         if sw.get("presented") not in ("yes", "no"):
             v.err(f"{loc}: presented must be yes/no")
 
+    seen_claim_keys = set()
     for i, cl in enumerate(rec.get("claims", [])):
         loc = f"claims[{i}]"
+        key = (cl.get("quote"), cl.get("claim_type"))
+        if key in seen_claim_keys:
+            v.err(f"{loc}: duplicate (quote, claim_type) — one record per type, types distinct")
+        seen_claim_keys.add(key)
         if cl.get("claim_type") not in CLAIM_TYPES:
             v.err(f"{loc}: claim_type {cl.get('claim_type')!r} invalid")
         if (cl.get("interpreted") is not None) != (cl.get("claim_type") == "c"):

@@ -18,6 +18,14 @@ folded into either side (rules section 4).
 Tests: ``test_classify_claims.py`` beside this file (simulation of each
 transformation on a small exact world, the tab:Claims cross-check, and
 vocabulary completeness).
+
+Ruled 2026-12-12 (PILOT_FINDINGS.md, question 11): type (f) is no longer an
+extracted claim type — ranking sentences are not recorded. The aggregation mode
+rides on every claim uniformly (F7), and the paper-level mean-of-ratios count is
+derived from the metric fields by the reporting code. "f" stays in CLAIM_TYPES
+so the rules-file row and its tests remain executable, but extraction never
+produces it: pipeline code should accept only EXTRACTED_CLAIM_TYPES, and the
+e-companion lookup table prints those.
 """
 
 from dataclasses import dataclass, field as dc_field
@@ -56,6 +64,9 @@ AGGREGATIONS = (
 )
 
 CLAIM_TYPES = ("a", "b", "c", "d1", "d2", "e", "f")
+
+# What extraction can produce (ruled 2026-12-12): no "f".
+EXTRACTED_CLAIM_TYPES = ("a", "b", "c", "d1", "d2", "e")
 
 MODES = ("premium", "shift", "scale", "aggregation")
 
@@ -287,13 +298,14 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
 
 # ------------------------------------------------- the generated lookup table
 
-def lookup_rows():
+def lookup_rows(claim_types=EXTRACTED_CLAIM_TYPES):
     """Every coherent (type, oracle, denominator, aggregation) cell, for the
-    e-companion. dgp_varies is shown at both values for type (a); type (c) at
+    e-companion. Extracted claim types only by default (ruled 2026-12-12: no
+    type f). dgp_varies is shown at both values for type (a); type (c) at
     interpreted = yes (the bare-level variant differs only in headline
     treatment, J2)."""
     fmt = {True: "yes", False: "no", None: "unknown"}
-    for ct in CLAIM_TYPES:
+    for ct in claim_types:
         dv_options = (True, False) if ct == "a" else (None,)
         for o in ORACLES:
             for d in DENOMINATORS:

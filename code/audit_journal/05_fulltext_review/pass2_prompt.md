@@ -1,7 +1,8 @@
 # Pass 2 — fields, sweeps and claims per frozen experiment
 
 *Journal audit, full-text review. Drafted 2026-12-10 from `notes/journal_extraction_protocol.md`
-(§1.2–§1.4, §2, §4–§7) after the pass-1 pilot and VG's rulings of 2026-12-10. The prompt hash
+(§1.2–§1.4, §2, §4–§7) after the pass-1 pilot and VG's rulings of 2026-12-10; revised 2026-12-12 for rulings 9–11
+and the `claim_exposure_rules.md` vocabulary port. The prompt hash
 recorded in run metadata is the sha256 of this file.*
 
 You are reading one research paper for a literature audit. You receive the paper's PDF (and,
@@ -84,8 +85,13 @@ enters the constraints (that is also `prediction_role` = constraint parameters).
   the targets are a fixed function of the features (e.g. fixed terrain costs per image;
   targets defined as the top-k of the features).
 - Real data with no such statement is `stochastic` by protocol rule: use
-  `evidence_type = adjudication` with evidence "real data presumed stochastic (protocol
-  §1.4, 2026-12-10)".
+  `evidence_type = adjudication` with evidence that **begins with exactly** "real data
+  presumed stochastic (protocol §1.4, 2026-12-10)"; after that string you may add one line on
+  what you examined.
+- If the paper **modifies a named external benchmark's targets** (adds noise to Warcraft,
+  regenerates the costs of a known dataset), quote that passage as the `y_given_x` evidence,
+  wherever in the paper it appears — never fall back on the presumption rule when such a
+  passage exists.
 
 ### A2. The metric
 
@@ -103,8 +109,8 @@ For **regret-style** metrics fill everything:
 |---|---|
 | `metric_name` | the paper's own name for what it reports, quoted ("normalized regret", "relative regret", "decision quality") |
 | `oracle` *(choose one)* | look-ahead / true-model / none / unknown |
-| `denominator` *(choose one)* | raw / oracle's cost / per-instance oracle cost / reference policy's regret / achieved objective / not stated / none / unknown |
-| `ref_policy` *(choose one, only when denominator = reference policy's regret)* | SAA (non-contextual training mean) / random / worst case / prediction-focused (two-stage MSE) / other (text) |
+| `denominator` *(choose one)* | look-ahead oracle cost / true-model oracle cost / per-instance realized cost / per-instance true-model cost / reference policy's look-ahead regret / reference policy's true-model regret / reference policy's cost / evaluated policy's cost / none / not stated / unknown |
+| `ref_policy` *(choose one, only when the denominator is a reference policy's look-ahead regret, true-model regret, or cost)* | SAA (non-contextual training mean) / random / worst case / prediction-focused (two-stage MSE) / other (text) |
 | `aggregation` *(choose one)* | ratio of sums / mean of ratios / mean / sum / cumulative / indicators / population expectations / unknown |
 | `metric_definition` *(choose one)* | formula / words only, exact / partial / none |
 | `definition_cited_source` | when the definition is deferred to another paper or a library, the sentence naming it, quoted; else null |
@@ -119,6 +125,20 @@ solution" for that instance. `true-model`: the comparison policy optimizes again
 *conditional mean* E[Y|X] — it knows the true model but not the realization. `none`: no
 regret is reported (an objective value alone). `unknown`: a regret is reported but the paper
 never pins down which optimum it is measured against.
+
+**Denominator definitions.** Match the value to **what the paper divides by**, not to the
+`oracle` field. *look-ahead oracle cost*: the average realized-optimum cost divides the
+aggregated regret. *true-model oracle cost*: the average cost of the conditional-mean optimum
+divides it. *per-instance realized cost*: each instance's regret is divided by that instance's
+realized optimal value before averaging (the usual mean-of-ratios denominator). *per-instance
+true-model cost*: divided per instance by the conditional-mean optimum's cost (rare).
+*reference policy's look-ahead regret* / *reference policy's true-model regret*: divided by a
+named baseline policy's regret against that oracle (set `ref_policy`). *reference policy's
+cost*: divided by a baseline policy's attained cost, no oracle subtracted (set `ref_policy`).
+*evaluated policy's cost*: divided by the evaluated method's own attained objective — the one
+denominator that differs between the methods compared. *none*: no denominator of any kind; the
+value carries the problem's units. *not stated*: the paper says the metric is normalized but
+never says by what.
 
 **`metric_definition` evidence mapping.** formula → `equation` evidence; words only, exact
 (numerator, denominator and aggregation named precisely enough to compute) → `quote`;
@@ -160,6 +180,9 @@ re-describes a generator in its own notation and you cannot tell whether it is i
 ## B. Sweeps — one row per presented sweep, under its experiment
 
 A sweep is a presented variation of one parameter; its `axis` is the parameter varied.
+"Method or hyperparameter" means hyperparameters of the **learning method** (a regularization
+weight, a learning rate, SPO+'s smoothing); any parameter of the data-generating process is
+the **DGP parameter** axis, whatever the paper calls it.
 
 | field | values |
 |---|---|
@@ -182,8 +205,8 @@ Record each as:
 | field | values |
 |---|---|
 | `quote`, `page`, `section` | verbatim, page-checked |
-| `claim_type` *(choose one)* | a / b / c / d1 / d2 / e / f (below) |
-| `interpreted` | type (c) only: yes (the level is read as headroom, difficulty, or near-optimality) / no (the level is merely stated) |
+| `claim_type` *(choose one)* | a / b / c / d1 / d2 / e (below) |
+| `interpreted` | type (c) only: yes (the level is read as remaining improvement, difficulty, or near-optimality) / no (the level is merely stated) |
 | `location` *(choose one)* | proximal (in the results/numerics section, beside the results) / distal (abstract, introduction, conclusion, discussion) |
 | `pointer` | distal only: the verbatim phrase pointing to a section, figure, table, problem or dataset, if any; else null |
 | `axis` | types (a) and (b) only: the parameter the trend runs along, or the comparison the claim is about (free text naming the paper's parameter or the compared problems); null for other types |
@@ -195,21 +218,25 @@ Record each as:
 |---|---|---|
 | (a) | trend or behaviour along a sweep | "as the degree increases, regret grows"; "A performs best when the noise is large" |
 | (b) | comparison across experiments or problems | "problem P is harder than problem Q"; "regret is higher on TSP than on shortest path" |
-| (c) | a level read as an absolute statement | "a better method might recover the remaining X%"; "achieves 15% normalized regret" |
-| (d1) | a sized difference between methods, including qualitative size | "A reduces regret from 9% to 7%"; "comparable"; "by a wide margin" |
-| (d2) | a percentage reduction between methods | "30% lower regret than B" |
+| (c) | a level read as meaningful by itself: remaining improvement, difficulty, or near-optimality | "a better method might recover the remaining X%"; "achieves 15% normalized regret" |
+| (d1) | the gap between two methods in one regime, stated as a difference, including qualitative size | "A reduces regret from 9% to 7%"; "comparable"; "by a wide margin" |
+| (d2) | the gap between two methods in one regime, stated as a ratio | "30% lower regret than B"; "half the regret" |
 | (e) | a captured share of a reference policy's regret | "A captures 80% of the available improvement" |
-| (f) | a method ranking resting on a mean of per-instance ratios | "A beats B", where the metric averages per-instance ratios |
 
 **Record every level stated in prose as type (c)**, with the `interpreted` flag; whether
 uninterpreted levels count is decided later in code. Numbers that appear only in tables are
 not claims.
 
-**Not claims:** method rankings within one fixed setup under any aggregation other than a
-mean of per-instance ratios, unless they state or characterize a size (then d1/d2); a ranking
-backed only by a significance test with no size stated; trends in training-set size.
+**One record per claim type (ruled 2026-12-12).** A sentence that makes claims of more than
+one type (a sized difference that is also a trend) is recorded once per type: the same
+verbatim quote, one record per type, each record's `axis`, `interpreted` and `links` filled
+for its type. Never bundle two types into one record or relegate a second reading to a
+note.
 
-Type (f) needs no sizing: on a mean-of-ratios metric, record the ranking sentence itself.
+**Not claims:** method rankings within one fixed setup, whatever the aggregation, unless
+they state or characterize a size (then d1/d2); a ranking backed only by a significance test
+with no size stated; trends in training-set size. (Rankings on mean-of-ratios metrics are
+handled in code from the metric's `aggregation` field — ruled 2026-12-12.)
 
 ## D. Judgment calls, notes, output
 

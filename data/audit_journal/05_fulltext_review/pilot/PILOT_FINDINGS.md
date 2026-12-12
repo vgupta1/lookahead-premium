@@ -131,12 +131,44 @@ quote spanning a control glyph), which is the verify-loop doing its job.
    reading with a ranking. Recorded once under the leaned type with the other reading in a
    note. Ruling needed: one record per sentence (primary type + note), or one record per type
    (breaking claim alignment on the verified quote)?
+   **RULED (VG, 2026-12-12):** one record per type. A sentence making claims of several types
+   is recorded once per type, with the same verified quote and each record's fields (`axis`,
+   `interpreted`, `links`) filled for its type. Claims align across runs on the pair (verified
+   quote, `claim_type`), so each type is voted on separately. No change to
+   `classify_claims.py` or the validator's field checks; claim-level counts are of records, and
+   sentence counts are of distinct quotes. **Review after the full run:** count the split
+   sentences; if excessive, revisit.
 10. **A known-benchmarks override table for `y_given_x`.** PyEPO's paper never states the
    Warcraft costs are fixed, so the presumption rule records `stochastic` — known false; the
    JAIR survey states it outright and gets `deterministic`. Same physical benchmark, opposite
    Gate B outcomes. Proposed: the model records provenance and the named dataset; a small
    known-benchmarks table in the classification code (like §5's generator list) overrides
    `y_given_x` for named external benchmarks, as an `adjudication`.
+   **RULED (VG, 2026-12-12):** accepted, with explicit guards against overriding a benchmark
+   the paper has modified (e.g. noise added to Warcraft without saying so plainly).
+   - *The table.* `known_benchmarks.csv` in the classification code: canonical benchmark,
+     `y_given_x` value, source of the value (a page-cited quote, e.g. JAIR's "Each of the d2
+     pixels has a fixed underlying cost"). Built **after** the run: list the distinct real and
+     semi-synthetic `dataset_name`s extracted, map each by hand to a canonical benchmark or to
+     "no override". No fuzzy name matching in code. Synthetic data never uses the table.
+   - *Guard 1 — override presumptions only.* The table replaces `y_given_x` only when the
+     extracted value rests on the presumption rule (`evidence_type = adjudication`, the
+     presumption string). A value the paper supports with a quote or equation is never
+     replaced.
+   - *Guard 2 — conflicts go to review.* A quoted value that disagrees with the table is not
+     resolved by the classifier: the experiment goes to the human-review queue as "possible
+     modified benchmark", and its inclusion is unknown until reviewed.
+   - *Guard 3 — per-benchmark consistency report.* For each canonical benchmark, every
+     experiment's extracted value, evidence type and quote, plus whether an override was
+     applied. A benchmark whose quoted values disagree across papers is flagged. Every
+     override is listed; none is silent. The extracted value is kept beside the override.
+   - *Guard 4 — prompt and validator.* Pass-2 prompt gains one line: if the paper changes a
+     named benchmark's targets (adds noise, regenerates costs), quote that passage as the
+     `y_given_x` evidence, wherever it appears, rather than using the presumption.
+     `validate_pass2.py` checks that `adjudication` evidence on `y_given_x` begins with the exact
+     presumption string (explanation may follow), so a presumption is always machine-distinguishable.
+   - Cross-run disagreement on `y_given_x` goes to review under the voting design anyway.
+   - Expected review volume: small (only guard 2 queues items); measure it after the run.
 11. **Type (f) on mean-of-ratios metrics — materially moves claim counts.** The JAIR survey's
    Eq. (50) is a mean of per-instance ratios, and §2 as written makes *every* within-problem
    ranking sentence there a type (f) claim — dozens per survey-style paper; the pass-2 record
@@ -145,6 +177,26 @@ quote spanning a control glyph), which is the verify-loop doing its job.
    so (f) need not be an extracted type at all — the rule could become "when the linked
    metric's aggregation is mean of ratios, ranking sentences are recorded (and flagged in
    code)". Ruling needed on which way, and on how many ranking sentences to record.
+   **RULED (VG, 2026-12-12): type (f) is dropped from the extracted claim-type list.** The
+   model never types ranking sentences; §2's list becomes (a)-(e). Rationale: the rules file
+   (`notes/claim_exposure_rules.md` §3) already applies the aggregation contamination mode
+   uniformly - every claim of every type linked to a mean-of-ratios metric is flagged in code
+   from the voted `aggregation` field (F7) - so (f) uniquely captured only plain "A beats B"
+   sentences that are no other type, and the pilot showed the model cannot record those
+   consistently (the recording decision depends on a mid-read aggregation judgment).
+   - Aggregation contamination stays exactly as `classify_claims.py` computes it: in code,
+     uniformly, for every claim. No logic change.
+   - One derived paper-level count covers the residual, beside the headline: share of included
+     papers with at least one included experiment on a mean-of-ratios metric. Computed from
+     fields already extracted and voted; no new prompt text, no validator change.
+   - Residual accepted: a paper whose only conclusions are plain rankings (no trend, level or
+     sized-gap sentence anywhere) does not enter the claim headline; it is reported through
+     the derived count instead, which is what is mechanically verifiable ("compares methods on
+     a mean-of-ratios metric").
+   - Port consequences: protocol §2 drops row (f) (the "not claims" note subsumes rankings);
+     §8 gains the derived count; `pass2_prompt.md` and `validate_pass2.py` drop f from the
+     claim-type vocabulary; `classify_claims.py` keeps its (f)/lookup machinery for the
+     e-companion table but the per-claim path no longer receives type f.
 
 ## Pass-2 mechanical findings
 
