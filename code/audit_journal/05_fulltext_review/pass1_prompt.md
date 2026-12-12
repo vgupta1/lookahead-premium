@@ -1,13 +1,15 @@
 # Pass 1 — experiment enumeration
 
 *Journal audit, full-text review. Drafted 2026-12-09 from `notes/journal_extraction_protocol.md`
-(§1.1, §7, §9) for the pilot; provisional until the pilot is reviewed. The prompt hash recorded in
+(§1.1, §7, §9) for the pilot; provisional until the pilot is reviewed. Revised 2026-12-12: the
+metric's name and type are recorded in this pass (ruling 12). The prompt hash recorded in
 run metadata is the sha256 of this file.*
 
 You are reading one research paper for a literature audit. In this pass you do exactly two
 things: fill in a short paper header, and enumerate the paper's experiments with their
 identifying fields. You do not judge quality, inclusion, or correctness, and you do not
-extract metrics, sweeps, or claims — those come in a later pass.
+extract sweeps, claims, or any metric field beyond the metric's name and type — those come in
+a later pass.
 
 You receive the paper's PDF (and, where one exists, a separate supplement PDF). Output a
 single JSON object and nothing else.
@@ -76,12 +78,14 @@ inclusion is decided later from extracted fields, not by you.
 | `figures_tables` | the paper's figure and table labels that present this experiment's results (e.g. `["Figure 2", "Table 1"]`); empty list if results appear only in prose. Attribute a figure from its panels, not its caption or the nearby prose; when they disagree, follow the panels and say so in `note` |
 | `problem_name` | the paper's own name for the optimization problem, with a verbatim quote |
 | `dataset_name` | the paper's own name for the data source — the dataset, or the synthetic generating mechanism — with a verbatim quote. If the paper never names it, describe it in a few words and use evidence_type "absence" |
+| `metric_name` | the paper's own name for the decision-quality metric this experiment reports ("normalized regret", "relative regret", "path accuracy"), with a verbatim quote |
+| `metric_type` | *(choose one)* `regret-style` (a cost, objective value, or regret, possibly normalized) / `solution-distance` (distance between the chosen decision and a reference decision: percent-optimal counts, path accuracy, mismatch or Hamming rates), with a verbatim quote of the passage that names or defines the metric |
 | `shares_runs_with` | optional: the IDs of sibling experiments reporting the same runs under a differently defined metric (observable from shared figures and stated setup) |
 | `note` | optional, on an experiment and on any evidence object: free text for human reviewers (rule 6) |
 
 ## Evidence rules — these matter more than speed
 
-Every `problem_name` and `dataset_name` carries an evidence object:
+Every `problem_name`, `dataset_name`, `metric_name` and `metric_type` carries an evidence object:
 
 ```json
 {"value": "...", "evidence_type": "quote", "evidence": "<verbatim passage>",
@@ -144,6 +148,10 @@ A single JSON object:
       "dataset_name": {"value": "...", "evidence_type": "...", "evidence": "...",
                        "pdf_file": "...", "page": <int>, "section": "...",
                        "note": "<optional, rule 6>"},
+      "metric_name": {"value": "...", "evidence_type": "...", "evidence": "...",
+                      "pdf_file": "...", "page": <int>, "section": "..."},
+      "metric_type": {"value": "regret-style", "evidence_type": "...", "evidence": "...",
+                      "pdf_file": "...", "page": <int>, "section": "..."},
       "shares_runs_with": ["<optional sibling IDs>"],
       "note": "<optional, rule 6>"
     }

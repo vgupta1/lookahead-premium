@@ -8,7 +8,8 @@ Each --pdf maps a name used in the record's evidence `pdf_file` fields to a PDF 
 
 Checks, in order:
   1. Structure: required keys, experiment_id format and sequence (E1..En),
-     evidence objects complete, evidence_type in the closed vocabulary.
+     evidence objects complete, evidence_type in the closed vocabulary; each experiment
+     carries metric_name and metric_type (ruling 12, 2026-12-12).
   2. Quotes: every evidence object with evidence_type "quote" (and the fragment before
      " :: " for "equation") must appear on its cited page of its named PDF, after
      ligature/whitespace normalization. A dehyphenated match (line-break hyphens removed)
@@ -31,7 +32,10 @@ from quotecheck import QuoteChecker, parse_pdf_args
 
 EVIDENCE_TYPES = {"quote", "equation", "absence", "insufficient_information"}
 EVIDENCE_KEYS = {"value", "evidence_type", "evidence", "pdf_file", "page", "section"}
-EXP_KEYS = {"experiment_id", "sections", "figures_tables", "problem_name", "dataset_name"}
+EXP_KEYS = {"experiment_id", "sections", "figures_tables", "problem_name", "dataset_name",
+            "metric_name", "metric_type"}   # metric identity: ruling 12, 2026-12-12
+ID_FIELDS = ("problem_name", "dataset_name", "metric_name", "metric_type")
+METRIC_TYPES = {"regret-style", "solution-distance", "insufficient_information"}
 TOP_KEYS = {"row_id", "pdf_files", "header", "experiments", "judgment_calls",
             "non_experiment_exhibits", "notes"}
 ARTIFACT_KINDS = {"code repository", "data", "journal supplement", "other"}
@@ -50,7 +54,7 @@ def iter_evidence(rec):
             yield f"header.artifact_urls[{i}]", ev
     for exp in rec.get("experiments", []):
         eid = exp.get("experiment_id", "?")
-        for field in ("problem_name", "dataset_name"):
+        for field in ID_FIELDS:
             ev = exp.get(field)
             if isinstance(ev, dict):
                 yield f"{eid}.{field}", ev
@@ -92,6 +96,9 @@ def validate_structure(rec):
         for k in ("sections", "figures_tables"):
             if k in exp and not isinstance(exp[k], list):
                 errors.append(f"{exp.get('experiment_id', i)}.{k} must be a list")
+        mt = exp.get("metric_type")
+        if isinstance(mt, dict) and mt.get("value") not in METRIC_TYPES:
+            errors.append(f"{exp.get('experiment_id', i)}.metric_type: value {mt.get('value')!r} not in {sorted(METRIC_TYPES)}")
         if "note" in exp and not isinstance(exp["note"], str):
             errors.append(f"{exp.get('experiment_id', i)}.note must be a string")
     all_ids = {e.get("experiment_id") for e in exps}

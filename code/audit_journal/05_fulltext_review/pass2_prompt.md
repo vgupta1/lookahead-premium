@@ -2,12 +2,13 @@
 
 *Journal audit, full-text review. Drafted 2026-12-10 from `notes/journal_extraction_protocol.md`
 (§1.2–§1.4, §2, §4–§7) after the pass-1 pilot and VG's rulings of 2026-12-10; revised 2026-12-12 for rulings 9–11
-and the `claim_exposure_rules.md` vocabulary port. The prompt hash
+and the `claim_exposure_rules.md` vocabulary port, and for rulings 12–17 (run alignment). The prompt hash
 recorded in run metadata is the sha256 of this file.*
 
 You are reading one research paper for a literature audit. You receive the paper's PDF (and,
 where one exists, a separate supplement PDF) **and the frozen pass-1 record**: the paper's
-experiments, already enumerated and identified. In this pass you do three things:
+experiments, already enumerated and identified, each with its reported metric's `metric_name`
+and `metric_type`. In this pass you do three things:
 
 1. fill in the remaining fields for **each frozen experiment**;
 2. record the **sweeps** presented under each experiment;
@@ -95,19 +96,20 @@ enters the constraints (that is also `prediction_role` = constraint parameters).
 
 ### A2. The metric
 
-First set `metric_type` *(choose one)*: **regret-style** (a cost, objective value, or regret,
-possibly normalized) / **solution-distance** (distance between the chosen decision and a
-reference decision: percent-optimal counts, path accuracy, mismatch or Hamming rates).
+The frozen record gives each experiment's `metric_name` and `metric_type`: **regret-style** (a
+cost, objective value, or regret, possibly normalized) or **solution-distance** (distance
+between the chosen decision and a reference decision: percent-optimal counts, path accuracy,
+mismatch or Hamming rates). Do not extract or change either. If you believe one is wrong, say
+so in `judgment_calls` and carry on with the frozen value.
 
-For **solution-distance** metrics fill `metric_name`, `reference_solution` (what the decision
-is compared against, quoted), `aggregation`, `summary_over_replications`; set `oracle` and
+For a frozen **solution-distance** metric fill `reference_solution` (what the decision is
+compared against, quoted), `aggregation`, `summary_over_replications`; set `oracle` and
 `denominator` to "not applicable".
 
-For **regret-style** metrics fill everything:
+For a frozen **regret-style** metric fill everything:
 
 | field | values |
 |---|---|
-| `metric_name` | the paper's own name for what it reports, quoted ("normalized regret", "relative regret", "decision quality") |
 | `oracle` *(choose one)* | look-ahead / true-model / none / unknown |
 | `denominator` *(choose one)* | look-ahead oracle cost / true-model oracle cost / per-instance realized cost / per-instance true-model cost / reference policy's look-ahead regret / reference policy's true-model regret / reference policy's cost / evaluated policy's cost / none / not stated / unknown |
 | `ref_policy` *(choose one, only when the denominator is a reference policy's look-ahead regret, true-model regret, or cost)* | SAA (non-contextual training mean) / random / worst case / prediction-focused (two-stage MSE) / other (text) |
@@ -186,13 +188,15 @@ the **DGP parameter** axis, whatever the paper calls it.
 
 | field | values |
 |---|---|
+| `sweep_id` | `S1`, `S2`, … in the order you record them, numbered across the whole paper |
 | `experiment_id` | the frozen ID it belongs to |
 | `axis` *(choose one)* | training-set size / method or hyperparameter / DGP parameter / problem instance or size / other (text) |
-| `parameter_quote` | the paper's name for the parameter varied, quoted |
+| `parameter_quote` | `value`: the paper's own symbol or shortest printed name for the parameter (`deg`, `n`, `τ`, `capacity`), with no description added; for a comparison among methods write exactly `methods`. `evidence`: the verbatim passage that introduces the variation |
 | `authors_describe_as` *(choose one, DGP-parameter sweeps only)* | conditional mean / noise / both / unclear — **what the authors say** the parameter changes, not what it actually changes |
 | `presented` | yes if a figure or table shows the metric at ≥2 labelled values of the parameter; no if the variation is described but never shown |
 
-Hyperparameter tuning described only as "chosen from a grid" is not recorded at all. Facets
+The same parameter varied under two experiments is two sweeps, one per experiment, with the
+same name. Hyperparameter tuning described only as "chosen from a grid" is not recorded at all. Facets
 of one figure and separate figures are equivalent: what counts is which parameter is varied.
 Method variants (with/without relaxation, regularization levels, different predictors) are
 sweeps on the method-or-hyperparameter axis, not new experiments.
@@ -211,6 +215,7 @@ Record each as:
 | `pointer` | distal only: the verbatim phrase pointing to a section, figure, table, problem or dataset, if any; else null |
 | `axis` | types (a) and (b) only: the parameter the trend runs along, or the comparison the claim is about (free text naming the paper's parameter or the compared problems); null for other types |
 | `links` | proximal only: the frozen experiment ID(s) the claim is about. Leave distal claims unlinked — linking is computed later |
+| `sweep_links` | type (a) only, proximal and distal: the `sweep_id` of every sweep you recorded that varies the parameter the trend runs along. For a proximal claim, cite the sweeps under its linked experiments. For a distal claim, cite the matching sweeps under every experiment; which experiments the claim reaches is computed later. If no recorded sweep fits, record the sweep first (`presented` = no when it is never shown); leave the list empty only with a `note` saying why. Null for other types |
 
 **Claim types, closed list:**
 
@@ -226,6 +231,9 @@ Record each as:
 **Record every level stated in prose as type (c)**, with the `interpreted` flag; whether
 uninterpreted levels count is decided later in code. Numbers that appear only in tables are
 not claims.
+
+**A sentence that crosses a page break** is quoted on the page where it begins: end the quote
+at the end of that page and say so in `note`.
 
 **One record per claim type (ruled 2026-12-12).** A sentence that makes claims of more than
 one type (a sized difference that is also a trend) is recorded once per type: the same
@@ -257,7 +265,7 @@ Output a single JSON object, no preamble, no code fence:
       "scope_and_data": {"predicted_quantity": {…evidence object…}, "prediction_role": {…},
                          "objective_in_prediction": {…}, "setting": {…},
                          "data_provenance": {…}, "y_given_x": {…}},
-      "metric": {"metric_type": {…}, "metric_name": {…}, "oracle": {…}, "denominator": {…},
+      "metric": {"oracle": {…}, "denominator": {…},
                  "ref_policy": {…|null}, "aggregation": {…}, "metric_definition": {…},
                  "definition_cited_source": {…|null}, "reference_solution": {…|null},
                  "optimization_sense": {…}, "summary_over_replications": {…},
@@ -270,13 +278,15 @@ Output a single JSON object, no preamble, no code fence:
     }
   ],
   "sweeps": [
-    {"experiment_id": "E1", "axis": "...", "parameter_quote": {…evidence object…},
+    {"sweep_id": "S1", "experiment_id": "E1", "axis": "...",
+     "parameter_quote": {…evidence object…},
      "authors_describe_as": {…|null}, "presented": "yes", "note": "<optional>"}
   ],
   "claims": [
     {"quote": "...", "pdf_file": "...", "page": <int>, "section": "...",
      "claim_type": "a", "interpreted": null, "location": "proximal",
      "pointer": null, "axis": "<types (a)/(b) only>", "links": ["E1"],
+     "sweep_links": ["S1"],
      "note": "<optional>"}
   ],
   "judgment_calls": [{"about": "...", "readings": "...", "pages": "...", "lean": "..."}],

@@ -210,3 +210,62 @@ quote spanning a control glyph), which is the verify-loop doing its job.
 - **Shared metric definitions** (one §4.7/Eq. (50) definition serving 3-5 experiments) make
   pass-2 metric blocks near-duplicates; harmless, but the voting can exploit it (identical
   evidence should vote identically).
+
+---
+
+## Run-alignment rulings (2026-12-12) — rulings 12-17
+
+Three API runs per pass must be matched before anything is voted. These six rulings settle how;
+the rule as a whole is in `notes/journal_extraction_protocol.md` §9, "Run alignment and voting".
+VG's stated aim (2026-12-12): keep human review small; the paper must meet OR norms for
+reproducibility and rigor, and need not resolve every disagreement by hand.
+
+12. **Pass 1 had no metric field, although the metric is part of an experiment's identity.**
+   PyEPO's E4 and E5 (Warcraft under relative regret and under path accuracy) were identical in
+   every structured pass-1 field; only a parenthetical in `problem_name` separated them.
+   **RULED (VG, 2026-12-12):** `metric_type` moves from pass 2 to pass 1 and a quoted
+   `metric_name` is recorded with it. Pass 2 takes both as frozen and does not extract them, so
+   the two passes cannot disagree.
+13. **How much goes to human review.** The first proposal sent every unmatched enumeration and
+   every three-way split to a human queue.
+   **RULED (VG, 2026-12-12):** (i) experiments are voted one by one: an experiment is frozen when
+   two runs have it, and one found by a single run is dropped and logged; (ii) a slot with no
+   majority after three runs gets two further runs and is settled by three of five; (iii) a slot
+   still unsettled is `unknown`, and each headline share is printed as a bracket, the smallest and
+   largest value it can take as the unknowns are resolved; (iv) human work is the blind accuracy
+   sample and the papers with no frozen experiment.
+14. **Evidence and failed quotes.**
+   **RULED (VG, 2026-12-12):** a value whose quote or equation fragment fails verification does
+   not vote; no retry calls in the first version, with the failure rate measured in the smoke
+   test and retries added only if needed. The voted record keeps all verified evidence from the
+   runs in the majority and the dissenting run's evidence, marked.
+15. **Matching sweeps.** The protocol's key was (`experiment_id`, `axis`, `parameter_quote`). The
+   quote is not stable across runs (in E&G's portfolio experiment one sentence introduces both
+   deg and tau), and `axis` is the field that decides `premium_can_change`: with `axis` in the
+   key, two runs that disagree on it produce two unmatched records and the sweep is lost.
+   **RULED (VG, 2026-12-12):** sweeps are matched on experiment and the parameter's printed name;
+   `axis` is voted.
+16. **Matching claims.** Ruling 9 aligns on (verified quote, `claim_type`), but runs quote
+   different spans of one sentence, a type disagreement would delete a claim every run saw, and a
+   passage one run records is of uncertain status.
+   **RULED (VG, 2026-12-12):** (a) two records are on the same passage when they are on the same
+   page and their verified character ranges overlap; (b) a passage exists when two runs record
+   any claim on it, types are then voted separately, and a passage with no settled type gets two
+   further runs and is otherwise kept with type `unknown`; (c) a passage recorded by one run is
+   excluded from the headline, and the headline with such passages included is printed beside it
+   as a sensitivity line. No hand review and no further runs for (c).
+17. **Tying a trend claim to its sweep.** Whether a type (a) claim is contaminated depends on the
+   sweep it is about, but the prompt recorded only a free-text `axis`.
+   **RULED (VG, 2026-12-12):** pass 2 numbers its sweeps (`S1`, `S2`, ...) and each type (a) claim
+   cites sweeps in `sweep_links`, voted like `links` after the sweeps are matched.
+
+**Mechanics set by Claude under protocol §10** (each is written into §9): the overlap threshold
+for "same passage" (half the shorter quote); the name normalization for sweeps; the page-break
+rule (quote on the page where the sentence begins); `sweep_links` on a distal type (a) claim cites
+sweeps in any experiment and the code keeps those in the experiments its links resolve to; a
+method comparison is named exactly `methods`; further runs vote only on slots unsettled after
+three runs.
+
+Applied the same day: `pass1_prompt.md`, `pass2_prompt.md`, both validators, and the six pilot
+records (metric identity moved to pass 1; sweeps numbered and named; `sweep_links` added to the
+18 type (a) claims).

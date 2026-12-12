@@ -4,7 +4,9 @@
 Usage:
     python3 validate_pass2.py <pass2.json> --pass1 <pass1.json> --pdf NAME=PATH [...]
 
-Checks: experiments match the frozen IDs exactly; closed vocabularies per field
+Checks: experiments match the frozen IDs exactly; metric_name and metric_type are read from
+the frozen pass-1 record and must not reappear here (ruling 12); sweeps carry sweep_ids
+S1..Sn and type (a) claims cite them in sweep_links (ruling 17); closed vocabularies per field
 (protocol §1.2, §1.4, §2, §4-§7, as ruled 2026-12-10 and 2026-12-12); conditional rules (ref_policy,
 reference_solution, generator_block, deterministic-needs-quote, authors_describe_as);
 sweeps and claim links reference frozen IDs; every quote/equation fragment appears on its
@@ -26,7 +28,6 @@ VOCAB = {
     "setting": ({"offline", "online or bandit", "sequential"}, ()),
     "data_provenance": ({"synthetic", "real", "semi-synthetic"}, ()),
     "y_given_x": ({"stochastic", "deterministic", "mixed arms", "unknown"}, ()),
-    "metric_type": ({"regret-style", "solution-distance"}, ()),
     "oracle": ({"look-ahead", "true-model", "none", "unknown", "not applicable"}, ()),
     "denominator": ({"look-ahead oracle cost", "true-model oracle cost",
                      "per-instance realized cost", "per-instance true-model cost",
@@ -62,7 +63,7 @@ VOCAB = {
 BLOCKS = {
     "scope_and_data": ["predicted_quantity", "prediction_role", "objective_in_prediction",
                        "setting", "data_provenance", "y_given_x"],
-    "metric": ["metric_type", "metric_name", "oracle", "denominator", "ref_policy",
+    "metric": ["oracle", "denominator", "ref_policy",
                "aggregation", "metric_definition", "definition_cited_source",
                "reference_solution", "optimization_sense", "summary_over_replications",
                "optimal_value_can_change_sign"],
@@ -112,7 +113,7 @@ class V:
         self.evidence.append((f"{loc}.{field}", ev))
 
 
-def validate(rec, frozen_ids):
+def validate(rec, frozen_ids, frozen_types):
     v = V()
     got = [e.get("experiment_id") for e in rec.get("experiments", [])]
     if got != frozen_ids:
@@ -150,7 +151,10 @@ def validate(rec, frozen_ids):
         if isinstance(yev, dict) and yev.get("evidence_type") == "adjudication" and (
                 not str(yev.get("evidence", "")).startswith(PRESUMPTION)):
             v.err(f"{eid}: adjudication on y_given_x must begin with the presumption string")
-        mt = val(met, "metric_type")
+        for f in ("metric_type", "metric_name"):
+            if f in met:
+                v.err(f"{eid}.metric.{f}: frozen in pass 1, must not appear in pass 2")
+        mt = frozen_types.get(eid)
         if mt == "solution-distance":
             if (met.get("reference_solution") or {}) in (None, {}):
                 v.err(f"{eid}: reference_solution required for solution-distance")
@@ -164,8 +168,12 @@ def validate(rec, frozen_ids):
                     and met.get("ref_policy") is None):
                 v.err(f"{eid}: ref_policy required for a reference-policy denominator")
 
+    sweep_exp = {}
     for i, sw in enumerate(rec.get("sweeps", [])):
         loc = f"sweeps[{i}]"
+        if sw.get("sweep_id") != f"S{i + 1}":
+            v.err(f"{loc}: sweep_id {sw.get('sweep_id')!r}, expected 'S{i + 1}'")
+        sweep_exp[sw.get("sweep_id")] = sw.get("experiment_id")
         if sw.get("experiment_id") not in frozen_ids:
             v.err(f"{loc}: experiment_id {sw.get('experiment_id')!r} not frozen")
         if not vocab_ok("axis", sw.get("axis")):
@@ -211,6 +219,20 @@ def validate(rec, frozen_ids):
                 v.err(f"{loc}: axis required for claim types a and b")
         elif cl.get("axis") is not None:
             v.err(f"{loc}: axis is for claim types a and b only")
+        sl = cl.get("sweep_links")
+        if cl.get("claim_type") == "a":
+            if not isinstance(sl, list):
+                v.err(f"{loc}: sweep_links (a list) required for claim type a")
+            else:
+                if not sl and not cl.get("note"):
+                    v.err(f"{loc}: empty sweep_links needs a note saying why")
+                for sid in sl:
+                    if sid not in sweep_exp:
+                        v.err(f"{loc}: sweep_links {sid!r} is not a recorded sweep")
+                    elif locn == "proximal" and sweep_exp[sid] not in links:
+                        v.err(f"{loc}: sweep {sid} belongs to {sweep_exp[sid]}, not a linked experiment")
+        elif sl is not None:
+            v.err(f"{loc}: sweep_links is for claim type a only")
         v.evidence.append((loc, {"value": "", "evidence_type": "quote",
                                  "evidence": cl.get("quote", ""),
                                  "pdf_file": cl.get("pdf_file", ""),
@@ -228,8 +250,10 @@ def main():
     rec = json.loads(Path(args.record).read_text())
     p1 = json.loads(Path(args.pass1).read_text())
     frozen = [e["experiment_id"] for e in p1["experiments"]]
+    frozen_types = {e["experiment_id"]: (e.get("metric_type") or {}).get("value")
+                    for e in p1["experiments"]}
 
-    v = validate(rec, frozen)
+    v = validate(rec, frozen, frozen_types)
     for e in v.errors:
         print(f"STRUCTURE: {e}")
 
