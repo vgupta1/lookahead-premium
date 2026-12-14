@@ -1,0 +1,4430 @@
+{
+  "row_id": "SW0053",
+  "n_runs": 5,
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+              "voted": true
+            },
+            "2": {
+              "value": "the next orchestration action: a learned stochastic policy / score function π(a|o) over {guide answer, base answer, next round}, thresholded by κ into an action set",
+              "voted": true
+            },
+            "3": {
+              "value": "the next orchestration action (base answer / guide answer / next round): the learned policy's action scores, thresholded into an action set",
+              "voted": true
+            },
+            "4": {
+              "value": "the next orchestration action at each round (base answer, guide answer, or next round); the learned policy outputs action scores π(a | o) that are thresholded at κ to give an action set",
+              "voted": true
+            },
+            "5": {
+              "value": "the next orchestration action (base answer, guide answer, or next round), chosen by the learned policy / score function π(a | o) and turned into an action set by the threshold κ",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+              "evidence_type": "quote",
+              "evidence": "(iii) have the policy to decide the next action (choose the base answer, guide answer, or continue for another round)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The learned object is the decision rule itself; no parameter of a downstream optimization problem is predicted. Section 4 parameterizes it as a stochastic policy pi(a|o) plus a threshold kappa (Eq. 2).",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "prediction_role": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "2": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "5": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "evidence_type": "quote",
+              "evidence": "This process continues until the policy chooses an answer, at which point the episode terminates.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The policy network maps the observation directly to actions; there is no separate solver fed with predicted coefficients.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "evidence_type": "quote",
+              "evidence": "This process is repeated until the policy chooses an answer or a maximum number of rounds is reached.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The learned policy picks actions directly; nothing it outputs is passed to a downstream optimization solver as coefficients or constraint parameters.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "CCPO jointly optimizes a cost-aware policy (score function) and an adaptive threshold.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 1,
+              "section": "Abstract",
+              "note": "The learned policy outputs the decision (action set) directly from the observation. No downstream solver receives predicted coefficients.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "not affine",
+              "voted": true
+            },
+            "2": {
+              "value": "not affine",
+              "voted": true
+            },
+            "3": {
+              "value": "not affine",
+              "voted": true
+            },
+            "4": {
+              "value": "not affine",
+              "voted": true
+            },
+            "5": {
+              "value": "not affine",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "not affine",
+              "evidence_type": "equation",
+              "evidence": "Now, we aim to solve the following: :: min_C E[ J(C,Q) + lambda*|C(Q)| ]  s.t.  Pr[ 1{Y* in C(Q) or Y* not in Y(Q)} ] >= 1 - alpha   (Eq. 1; J = cumulative API cost of the episode)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "No predicted quantity enters the objective as a coefficient; the objective is the expected API cost of the policy's own rollouts. Recorded as 'not affine' rather than 'unclear'; see judgment_calls.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "setting": {
+          "value": "sequential",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "sequential",
+              "voted": true
+            },
+            "2": {
+              "value": "sequential",
+              "voted": true
+            },
+            "3": {
+              "value": "sequential",
+              "voted": true
+            },
+            "4": {
+              "value": "sequential",
+              "voted": true
+            },
+            "5": {
+              "value": "sequential",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "This process is repeated until the policy chooses an answer or a maximum number of rounds is reached.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Formalized on the same page as a finite-horizon POMDP with T steps; T = 4 in the experiments.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "This process continues until the policy chooses an answer, at which point the episode terminates.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Finite-horizon POMDP with T = 4 rounds per question; the policy is trained with off-policy RL on a fixed training set of questions.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "Partially Observable Markov Decision Process (POMDP) with T steps. At each step, we run the base model on the context so far",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Finite-horizon multi-round decision process (T = 4), trained with reinforcement learning. Evaluation is on a held-out test split.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "data_provenance": {
+          "value": "real",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real",
+              "voted": true
+            },
+            "2": {
+              "value": "real",
+              "voted": true
+            },
+            "3": {
+              "value": "real",
+              "voted": true
+            },
+            "4": {
+              "value": "real",
+              "voted": true
+            },
+            "5": {
+              "value": "real",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real",
+              "evidence_type": "quote",
+              "evidence": "HotpotQA (Yang et al. 2018) is a commonsense QA dataset requiring multi-hop reasoning and often multiple Wikipedia searches to answer each question.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "2": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "3": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "4": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "5": {
+              "value": "stochastic",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Sections 3 and 5.1 read in full: no statement that answers are a fixed function of the observation, and the benchmark's answers are not modified.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 3 and 5.1: HotpotQA question-answer pairs are used as given; no statement that targets are a fixed function of the features and no modification of the benchmark's targets.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 3 and 5.1: no statement that the true answer or the incurred cost is a fixed function of the observation, and no modification of the benchmark's targets is described.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "The sentence continues in the right column as 'cost of API usage over the test set.' (table text interrupts it in the text layer). The reported value is an attained cost; no optimum is subtracted. 'oracle' has 0 hits in the paper and 'regret' 1 hit (related work, coverage regret).",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "cost of API usage over the test set.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Cost is a raw attained objective value in cents; no regret against any optimum is reported. Search: 'regret' 1 hit (p2, coverage regret of online conformal prediction in related work), 'oracle' 0 hits, 'hindsight' 0 hits.",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "denominator": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "Cost (cents)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.2 (Table 2 header)",
+              "note": "The value is reported in cents, the problem's own units; no normalization is described.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "ref_policy": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "aggregation": {
+          "value": "sum",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "sum",
+              "voted": true
+            },
+            "2": {
+              "value": "sum",
+              "voted": true
+            },
+            "3": {
+              "value": "sum",
+              "voted": true
+            },
+            "4": {
+              "value": "sum",
+              "voted": true
+            },
+            "5": {
+              "value": "sum",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "sum",
+              "evidence_type": "quote",
+              "evidence": "cost of API usage over the test set.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Full sentence: '“Cost” measures the cumulative cost of API usage over the test set.' Read as a total over the test questions, not an online cumulative metric; see judgment_calls.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "sum",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "The quote is cut because table text interrupts the sentence in the page's text layer; it continues 'cost of API usage over the test set.' Read as the total over the 200 test questions. See judgment_calls for the 'cumulative' and 'mean' readings.",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "2": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "3": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "4": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "5": {
+              "value": "words only, exact",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Continues 'cost of API usage over the test set.' No formula for the reported metric. API prices and how cost is counted across the branches of a conformal policy are not stated; see judgment_calls.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "(in our setting, it is the cumulative API cost incurred in that episode)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Per-episode cost is defined here, and Section 5.1 (page 5) says 'Cost' is the cumulative cost of API usage over the test set. No formula is given for the reported metric. How cost is totalled across the branches of a conformal policy's rollouts is not spelled out; see judgment_calls.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "definition_cited_source": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "reference_solution": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "minimize",
+              "voted": true
+            },
+            "2": {
+              "value": "minimize",
+              "voted": true
+            },
+            "3": {
+              "value": "minimize",
+              "voted": true
+            },
+            "4": {
+              "value": "minimize",
+              "voted": true
+            },
+            "5": {
+              "value": "minimize",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "minimize",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "2": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "3": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "4": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "5": {
+              "value": "distribution plot",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "distribution plot",
+              "evidence_type": "quote",
+              "evidence": "We also show box plots of coverage and cost for both CPO and CCPO, computed across 100 random",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 6,
+              "section": "5.2",
+              "note": "Sentence continues 'evaluation splits, in Figures 2, 3 4, & 5'. The box plots cover only CPO and the two CCPO variants. Tables 2 and 3 give one number per method and the paper never says how they summarize the splits (the coverage values are not multiples of 1/200, which suggests averages, but this is unstated). See judgment_calls.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "it is the cumulative API cost incurred in that episode",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "A monetary API cost is non-negative; the smallest table entry is 0.000 (LLaMA-2 EXIT).",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "A monetary API cost is non-negative; the lowest reported value is 0.000 (LLaMA-2 EXIT, Table 2).",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "Real data, so there is no generator to specify. Section 5.1 read in full; searched 'synthetic' (0 hits), 'simulat' (1 hit, related work on Stutz et al.), 'generat' (hits refer only to LLM answer generation).",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "note": "Field does not really apply to a real-data experiment; 'no' is the closest closed value.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "No data-generating process exists to specify: the experiment uses the existing HotpotQA benchmark. Searched 'synthetic' (0 hits), 'simulat' (1 hit, p2, related work on Stutz et al.), 'generat' (hits refer to LLM answer generation only). Read Sections 3, 5.1 and 5.2 in full.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": "all",
+              "note": "Not applicable in substance (real data); 'no' is the closest vocabulary value.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "Read Sections 3, 5.1 and 5.2 in full. No data-generating process is described; the data are real HotpotQA questions with answers and costs produced by running the LLMs. 'synthetic' has no hits; 'generat' hits refer only to LLM text generation.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "note": "Real data: there is no generator to specify.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "results_reported_as": {
+          "value": "both",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "both",
+              "voted": true
+            },
+            "2": {
+              "value": "both",
+              "voted": true
+            },
+            "3": {
+              "value": "both",
+              "voted": true
+            },
+            "4": {
+              "value": "both",
+              "voted": true
+            },
+            "5": {
+              "value": "both",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "both",
+              "evidence_type": "quote",
+              "evidence": "Our results on both HotpotQA and MMLU are shown in Tables 2, 3, 4, & 5",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 6,
+              "section": "5.2",
+              "note": "Tables 2 and 3 give cost for all 11 policies; the Cost panels of Figures 2 and 3 give box plots for CPO and the two CCPO variants only.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "reported_precision": {
+          "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 6.552), 0.01 for 10–99 (18.65), 0.1 for 100 and above (827.0)",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 6.552), 0.01 for 10–99 (18.65), 0.1 for 100 and above (827.0)",
+              "voted": true
+            },
+            "2": {
+              "value": "0.001 for costs below 10 cents; four significant figures overall (0.01 for 10-100 cents, 0.1 above 100)",
+              "voted": true
+            },
+            "3": {
+              "value": "0.001 (four significant figures: 0.001 for costs below 10, 0.01 for costs between 10 and 100, 0.1 above 100)",
+              "voted": true
+            },
+            "4": {
+              "value": "0.001 (four significant figures: 0.01 for costs of 10–99 cents, 0.1 for costs of 100 cents or more)",
+              "voted": true
+            },
+            "5": {
+              "value": "four significant figures: 0.001 for costs below 10 cents, 0.01 for 10-99 cents, 0.1 above 100 cents",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 6.552), 0.01 for 10–99 (18.65), 0.1 for 100 and above (827.0)",
+              "evidence_type": "quote",
+              "evidence": "CPO batch 7.835 0.905 1.70 2.19",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.2 (Table 2)",
+              "note": "The first number in the row is the Cost (cents) column. Table 3 (page 6) uses the same format.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "0.001 (four significant figures: 0.001 for costs below 10, 0.01 for costs between 10 and 100, 0.1 above 100)",
+              "evidence_type": "quote",
+              "evidence": "CPO batch 7.835 0.905 1.70 2.19",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "Table 2",
+              "note": "Cost column only. Other Cost entries in Tables 2 and 3 include 18.65 and 827.0.",
+              "runs": [
+                3
+              ],
+              "role": "dissent"
+            }
+          ]
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none stated",
+              "voted": true
+            },
+            "2": {
+              "value": "none stated",
+              "voted": true
+            },
+            "3": {
+              "value": "none stated",
+              "voted": true
+            },
+            "4": {
+              "value": "none stated",
+              "voted": true
+            },
+            "5": {
+              "value": "none stated",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Read all 8 pages in full; searched 'PyEPO', 'library', 'package', 'toolkit', 'github', 'implement': 0 hits each. The paper names models (GPT-4o, LLaMA-2-7B, LLaMA-3.2-3B), a Wikipedia search tool and the CPO algorithm, but no software library.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Searched 'PyEPO' (0 hits), 'library' (0), 'package' (0), 'github' (0), 'implementation' (0). All 8 pages read in full; the only URL is the arXiv extended version.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": "all",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Read Section 5.1 (Environment, Training, Datasets, Models, Metrics, Baselines) in full; no software library is named for the experiments. Looked for 'PyEPO', 'predopt', 'PyTorch', 'library' and 'package' across the 8 pages and found none.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_type": {
+          "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+              "voted": true
+            },
+            "2": {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, minimizing API cost under a conformal coverage constraint)",
+              "voted": true
+            },
+            "3": {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, under a conformal coverage constraint)",
+              "voted": true
+            },
+            "4": {
+              "value": "other (LLM agent orchestration: choosing among a cheap base LLM answer, a costly guide LLM answer, or another round, to minimize API cost under a coverage constraint)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (LLM agent orchestration: choosing between a cheap base LLM and a costly guide LLM over several rounds, as a finite-horizon POMDP)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+              "evidence_type": "quote",
+              "evidence": "we consider an agentic setting, where a policy orchestrates a small LLM and a large LLM across a series of rounds to answer the question",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 1,
+              "section": "1",
+              "runs": [
+                1,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, minimizing API cost under a conformal coverage constraint)",
+              "evidence_type": "quote",
+              "evidence": "policy to decide the next action (choose the base answer, guide answer, or continue for another round)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "real instance (constraints and parameters from the application)",
+              "voted": true
+            },
+            "2": {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "voted": true
+            },
+            "3": {
+              "value": "real instance",
+              "voted": true
+            },
+            "4": {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "voted": true
+            },
+            "5": {
+              "value": "benchmark instance (library or competition, e.g. TSPLIB, ICON)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real instance (constraints and parameters from the application)",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Costs are actual API usage fees incurred on benchmark questions. The constraint level (alpha in {0.1, 0.2}) and the horizon (T = 4) are chosen by the authors (page 4, Section 5.1). The closed vocabulary fits poorly; see judgment_calls.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "evidence_type": "quote",
+              "evidence": "We set the horizon to T = 4 since questions that cannot be solved in this time are generally too",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 4,
+              "section": "5.1",
+              "note": "The quote is cut before a word whose fi ligature is dropped in the text layer ('difficult'). The constraint parameters (horizon T = 4, reliability level α in {0.1, 0.2}) are set by the authors; the questions come from the HotpotQA benchmark and the costs are actual API fees. The vocabulary fits poorly; see judgment_calls.",
+              "runs": [
+                2
+              ],
+              "role": "dissent"
+            },
+            {
+              "value": "real instance",
+              "evidence_type": "quote",
+              "evidence": "We set the horizon to T = 4 since questions that cannot be solved in this time are generally too",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 4,
+              "section": "5.1",
+              "note": "Quote stops before the sentence's last word, which the text layer renders without its 'fi' ligature. The next sentence sets the coverage level α ∈ {0.1, 0.2}. Costs are actual API fees from running the LLMs on HotpotQA questions; the horizon and α are chosen by the authors. The closed vocabulary fits poorly; see judgment_calls.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "generator_block": null,
+      "note": "[run 1] Not a predict-then-optimize experiment: a policy is trained by constrained RL and the reported metric is its attained API cost. Results cover two base models (Tables 2 and 3), recorded as a sweep. [run 2] This is not a predict-then-optimize experiment: a policy network is trained by constrained RL and the reported Cost is an attained objective value in cents. The base model varies within the experiment (Table 2 / Figure 2: LLaMA-2-7B; Table 3 / Figure 3: LLaMA-3.2-3b). [run 3] This paper is not a predict-then-optimize study: a reinforcement-learning policy chooses which LLM answer to accept. Fields are filled as faithfully as the vocabulary allows. Section 5.1 says a stricter target (α = 0.05) is set for LLaMA-3.2-3B, but the Table 3 and Figure 3 captions say α = 0.1. [run 4] This is a constrained-RL and conformal-prediction paper, not predict-then-optimize; several fields fit only loosely (see judgment_calls). Tables 2 and 3 cover two base models. Section 5.2 refers to an appendix with results for an alternate α; it is not in the supplied file. [run 5] The vocabulary is built for predict-then-optimize experiments and fits this paper loosely: there is no predicted cost vector and no solver, only a learned policy acting in a POMDP. Tables 2/3 and Figures 2/3 differ in base model, recorded as a sweep (S3)."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+              "voted": true
+            },
+            "2": {
+              "value": "the next orchestration action: a learned stochastic policy / score function π(a|o) over {guide answer, base answer, next round}, thresholded by κ into an action set",
+              "voted": true
+            },
+            "3": {
+              "value": "the next orchestration action (base answer / guide answer / next round): the learned policy's action scores, thresholded into an action set",
+              "voted": true
+            },
+            "4": {
+              "value": "the next orchestration action at each round (base answer, guide answer, or next round); the learned policy outputs action scores π(a | o) that are thresholded at κ to give an action set",
+              "voted": true
+            },
+            "5": {
+              "value": "the next orchestration action (base answer, guide answer, or next round), chosen by the learned policy / score function π(a | o) and turned into an action set by the threshold κ",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "the next orchestration action (base answer, guide answer, or next round), output by a learned policy/score function and thresholded into an action set",
+              "evidence_type": "quote",
+              "evidence": "(iii) have the policy to decide the next action (choose the base answer, guide answer, or continue for another round)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The learned object is the decision rule itself; no parameter of a downstream optimization problem is predicted.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "prediction_role": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "2": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            },
+            "5": {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "evidence_type": "quote",
+              "evidence": "This process continues until the policy chooses an answer, at which point the episode terminates.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The policy network maps the observation directly to actions; there is no separate solver fed with predicted coefficients.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+              "evidence_type": "quote",
+              "evidence": "This process is repeated until the policy chooses an answer or a maximum number of rounds is reached.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "The learned policy picks actions directly; nothing it outputs is passed to a downstream optimization solver.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "CCPO jointly optimizes a cost-aware policy (score function) and an adaptive threshold.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 1,
+              "section": "Abstract",
+              "note": "The learned policy outputs the decision (action set) directly from the observation. No downstream solver receives predicted coefficients.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "not affine",
+              "voted": true
+            },
+            "2": {
+              "value": "not affine",
+              "voted": true
+            },
+            "3": {
+              "value": "not affine",
+              "voted": true
+            },
+            "4": {
+              "value": "not affine",
+              "voted": true
+            },
+            "5": {
+              "value": "not affine",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "not affine",
+              "evidence_type": "equation",
+              "evidence": "Now, we aim to solve the following: :: min_C E[ J(C,Q) + lambda*|C(Q)| ]  s.t.  Pr[ 1{Y* in C(Q) or Y* not in Y(Q)} ] >= 1 - alpha   (Eq. 1; J = cumulative API cost of the episode)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "No predicted quantity enters the objective as a coefficient. Recorded as 'not affine' rather than 'unclear'; see judgment_calls.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "setting": {
+          "value": "sequential",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "sequential",
+              "voted": true
+            },
+            "2": {
+              "value": "sequential",
+              "voted": true
+            },
+            "3": {
+              "value": "sequential",
+              "voted": true
+            },
+            "4": {
+              "value": "sequential",
+              "voted": true
+            },
+            "5": {
+              "value": "sequential",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "This process is repeated until the policy chooses an answer or a maximum number of rounds is reached.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Formalized on the same page as a finite-horizon POMDP with T steps; T = 4 in the experiments.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "This process continues until the policy chooses an answer, at which point the episode terminates.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Finite-horizon POMDP with T = 4 rounds per question.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "sequential",
+              "evidence_type": "quote",
+              "evidence": "Partially Observable Markov Decision Process (POMDP) with T steps. At each step, we run the base model on the context so far",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Finite-horizon multi-round decision process (T = 4), trained with reinforcement learning. Evaluation is on a held-out test split.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "data_provenance": {
+          "value": "real",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real",
+              "voted": true
+            },
+            "2": {
+              "value": "real",
+              "voted": true
+            },
+            "3": {
+              "value": "real",
+              "voted": true
+            },
+            "4": {
+              "value": "real",
+              "voted": true
+            },
+            "5": {
+              "value": "real",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real",
+              "evidence_type": "quote",
+              "evidence": "MMLU (Hendrycks et al. 2021) is a multiple-choice QA dataset spanning academic and professional subjects such as biology, mathematics, and physics.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "2": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "3": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "4": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "5": {
+              "value": "stochastic",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Sections 3 and 5.1 read in full: no statement that answers are a fixed function of the observation; the temperature change for MMLU concerns LLM decoding, not the benchmark's answers.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 3 and 5.1: MMLU question-answer pairs are used as given; the only change from UALA's setup is dropping the Google API tool in favour of chain-of-thought decoding, which does not alter the benchmark's targets.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 3 and 5.1: no statement that the true answer or the incurred cost is a fixed function of the observation, and no modification of the benchmark's targets is described (the paper only changes the tool setup for MMLU: chain-of-thought instead of the Google API).",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "The sentence continues 'cost of API usage over the test set.' The reported value is an attained cost; no optimum is subtracted.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "cost of API usage over the test set.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Cost is a raw attained objective value in cents; no regret against any optimum is reported. Search: 'regret' 1 hit (p2, related work), 'oracle' 0 hits, 'hindsight' 0 hits.",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "denominator": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "Cost (cents)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 7,
+              "section": "5.2 (Table 4 header)",
+              "note": "The value is reported in cents, the problem's own units; no normalization is described.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "ref_policy": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "aggregation": {
+          "value": "sum",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "sum",
+              "voted": true
+            },
+            "2": {
+              "value": "sum",
+              "voted": true
+            },
+            "3": {
+              "value": "sum",
+              "voted": true
+            },
+            "4": {
+              "value": "sum",
+              "voted": true
+            },
+            "5": {
+              "value": "sum",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "sum",
+              "evidence_type": "quote",
+              "evidence": "cost of API usage over the test set.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Full sentence: '“Cost” measures the cumulative cost of API usage over the test set.' Read as a total over the test questions; see judgment_calls.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "sum",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "The quote is cut because table text interrupts the sentence in the page's text layer; it continues 'cost of API usage over the test set.' Read as the total over the 200 test questions; see judgment_calls.",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "2": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "3": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "4": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "5": {
+              "value": "words only, exact",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "four primary metrics. “Cost” measures the cumulative",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 5,
+              "section": "5.1",
+              "note": "Continues 'cost of API usage over the test set.' No formula for the reported metric. API prices and how cost is counted across the branches of a conformal policy are not stated; see judgment_calls.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "(in our setting, it is the cumulative API cost incurred in that episode)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Per-episode cost is defined here, and Section 5.1 (page 5) says 'Cost' is the cumulative cost of API usage over the test set. No formula is given for the reported metric. How cost is totalled across the branches of a conformal policy's rollouts is not spelled out; see judgment_calls.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "definition_cited_source": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "reference_solution": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "minimize",
+              "voted": true
+            },
+            "2": {
+              "value": "minimize",
+              "voted": true
+            },
+            "3": {
+              "value": "minimize",
+              "voted": true
+            },
+            "4": {
+              "value": "minimize",
+              "voted": true
+            },
+            "5": {
+              "value": "minimize",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "minimize",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "2": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "3": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "4": {
+              "value": "distribution plot",
+              "voted": true
+            },
+            "5": {
+              "value": "distribution plot",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "distribution plot",
+              "evidence_type": "quote",
+              "evidence": "We also show box plots of coverage and cost for both CPO and CCPO, computed across 100 random",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 6,
+              "section": "5.2",
+              "note": "Sentence continues 'evaluation splits, in Figures 2, 3 4, & 5'. The box plots (Figures 4 and 5, page 7) cover only CPO and the two CCPO variants. Tables 4 and 5 give one number per method and the paper never says how they summarize the splits. See judgment_calls.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "it is the cumulative API cost incurred in that episode",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "A monetary API cost is non-negative; the smallest table entry is 0.000 (LLaMA EXIT rows).",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "A monetary API cost is non-negative; the lowest reported value is 0.000 (LLaMA EXIT rows, Tables 4 and 5).",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "Real data, so there is no generator to specify. Section 5.1 read in full; searched 'synthetic' (0 hits), 'simulat' (1 hit, related work on Stutz et al.), 'generat' (hits refer only to LLM answer generation).",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "note": "Field does not really apply to a real-data experiment; 'no' is the closest closed value.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "No data-generating process exists to specify: the experiment uses the existing MMLU benchmark. Searched 'synthetic' (0 hits), 'simulat' (1 hit, p2, related work), 'generat' (hits refer to LLM answer generation only). Read Sections 3, 5.1 and 5.2 in full.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": "all",
+              "note": "Not applicable in substance (real data); 'no' is the closest vocabulary value.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "no",
+              "evidence_type": "absence",
+              "evidence": "Read Sections 3, 5.1 and 5.2 in full. No data-generating process is described; the data are real MMLU questions with answers and costs produced by running the LLMs. 'synthetic' has no hits; 'generat' hits refer only to LLM text generation.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "note": "Real data: there is no generator to specify.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "results_reported_as": {
+          "value": "both",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "both",
+              "voted": true
+            },
+            "2": {
+              "value": "both",
+              "voted": true
+            },
+            "3": {
+              "value": "both",
+              "voted": true
+            },
+            "4": {
+              "value": "both",
+              "voted": true
+            },
+            "5": {
+              "value": "both",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "both",
+              "evidence_type": "quote",
+              "evidence": "Our results on both HotpotQA and MMLU are shown in Tables 2, 3, 4, & 5",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 6,
+              "section": "5.2",
+              "note": "Tables 4 and 5 (page 7) give cost for all 11 policies; the Cost panels of Figures 4 and 5 give box plots for CPO and the two CCPO variants only.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "reported_precision": {
+          "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 7.949), 0.01 for 10–99 (22.25), 0.1 for 100 and above (104.6)",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 7.949), 0.01 for 10–99 (22.25), 0.1 for 100 and above (104.6)",
+              "voted": true
+            },
+            "2": {
+              "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 7.949), 0.01 for 10-100 cents (e.g. 22.25), 0.1 above 100 (104.6)",
+              "voted": true
+            },
+            "3": {
+              "value": "0.001 (four significant figures: 0.001 for costs below 10, 0.01 for costs between 10 and 100, 0.1 above 100)",
+              "voted": true
+            },
+            "4": {
+              "value": "0.001 (four significant figures: 0.01 for costs of 10–99 cents, 0.1 for costs of 100 cents or more)",
+              "voted": true
+            },
+            "5": {
+              "value": "four significant figures: 0.001 for costs below 10 cents, 0.01 for 10-99 cents, 0.1 above 100 cents",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "four significant figures: 0.001 for costs below 10 cents (e.g. 7.949), 0.01 for 10–99 (22.25), 0.1 for 100 and above (104.6)",
+              "evidence_type": "quote",
+              "evidence": "CPO batch 22.25 0.902 2.86 4.20",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 7,
+              "section": "5.2 (Table 4)",
+              "note": "The first number in the row is the Cost (cents) column. Table 5 uses the same format.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "0.001 (four significant figures: 0.001 for costs below 10, 0.01 for costs between 10 and 100, 0.1 above 100)",
+              "evidence_type": "quote",
+              "evidence": "CPO batch 22.25 0.902 2.86 4.20",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 7,
+              "section": "Table 4",
+              "note": "Cost column only. Other Cost entries in Tables 4 and 5 include 7.949 and 104.6.",
+              "runs": [
+                3
+              ],
+              "role": "dissent"
+            }
+          ]
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none stated",
+              "voted": true
+            },
+            "2": {
+              "value": "none stated",
+              "voted": true
+            },
+            "3": {
+              "value": "none stated",
+              "voted": true
+            },
+            "4": {
+              "value": "none stated",
+              "voted": true
+            },
+            "5": {
+              "value": "none stated",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Read all 8 pages in full; searched 'PyEPO', 'library', 'package', 'toolkit', 'github', 'implement': 0 hits each. The paper names models (GPT-4o, LLaMA-2-7B, LLaMA-3.2-3B) and the CPO algorithm, but no software library.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Searched 'PyEPO' (0 hits), 'library' (0), 'package' (0), 'github' (0), 'implementation' (0). All 8 pages read in full; the only URL is the arXiv extended version.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": "all",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "none stated",
+              "evidence_type": "absence",
+              "evidence": "Read Section 5.1 (Environment, Training, Datasets, Models, Metrics, Baselines) in full; no software library is named for the experiments. Looked for 'PyEPO', 'predopt', 'PyTorch', 'library' and 'package' across the 8 pages and found none.",
+              "pdf_file": "SW0053_main.pdf",
+              "page": null,
+              "section": null,
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_type": {
+          "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+              "voted": true
+            },
+            "2": {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, minimizing API cost under a conformal coverage constraint)",
+              "voted": true
+            },
+            "3": {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, under a conformal coverage constraint)",
+              "voted": true
+            },
+            "4": {
+              "value": "other (LLM agent orchestration: choosing among a cheap base LLM answer, a costly guide LLM answer, or another round, to minimize API cost under a coverage constraint)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (LLM agent orchestration: choosing between a cheap base LLM and a costly guide LLM over several rounds, as a finite-horizon POMDP)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other (LLM agent orchestration: sequential choice among base-LLM answer, guide-LLM answer, or another round, minimizing API cost under a coverage constraint)",
+              "evidence_type": "quote",
+              "evidence": "we consider an agentic setting, where a policy orchestrates a small LLM and a large LLM across a series of rounds to answer the question",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 1,
+              "section": "1",
+              "runs": [
+                1,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other (LLM agent orchestration: sequential choice among base answer, guide answer, or another round, minimizing API cost under a conformal coverage constraint)",
+              "evidence_type": "quote",
+              "evidence": "policy to decide the next action (choose the base answer, guide answer, or continue for another round)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "real instance (constraints and parameters from the application)",
+              "voted": true
+            },
+            "2": {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "voted": true
+            },
+            "3": {
+              "value": "real instance",
+              "voted": true
+            },
+            "4": {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "voted": true
+            },
+            "5": {
+              "value": "benchmark instance (library or competition, e.g. TSPLIB, ICON)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real instance (constraints and parameters from the application)",
+              "evidence_type": "quote",
+              "evidence": "minimize the total monetary cost (e.g., API usage fees)",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 3,
+              "section": "3",
+              "note": "Costs are actual API usage fees incurred on benchmark questions. The constraint level (alpha in {0.1, 0.2}) and the horizon (T = 4) are chosen by the authors (page 4, Section 5.1). The closed vocabulary fits poorly; see judgment_calls.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "generated (stylized structure, parameters random or arbitrary)",
+              "evidence_type": "quote",
+              "evidence": "We set the horizon to T = 4 since questions that cannot be solved in this time are generally too",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 4,
+              "section": "5.1",
+              "note": "The quote is cut before a word whose fi ligature is dropped in the text layer ('difficult'). Horizon T = 4 and α are set by the authors; the questions come from the MMLU benchmark and the costs are actual API fees. See judgment_calls.",
+              "runs": [
+                2
+              ],
+              "role": "dissent"
+            },
+            {
+              "value": "real instance",
+              "evidence_type": "quote",
+              "evidence": "We set the horizon to T = 4 since questions that cannot be solved in this time are generally too",
+              "pdf_file": "SW0053_main.pdf",
+              "page": 4,
+              "section": "5.1",
+              "note": "Quote stops before the sentence's last word, which the text layer renders without its 'fi' ligature. The next sentence sets the coverage level α ∈ {0.1, 0.2}. Costs are actual API fees from running the LLMs on MMLU questions; the horizon and α are chosen by the authors. The closed vocabulary fits poorly; see judgment_calls.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "generator_block": null,
+      "note": "[run 1] Not a predict-then-optimize experiment: a policy is trained by constrained RL and the reported metric is its attained API cost. Results cover two base models (Tables 4 and 5), recorded as a sweep. [run 2] Same structure as E1, on MMLU. The base model varies within the experiment (Table 4 / Figure 4: LLaMA-2-7B; Table 5 / Figure 5: LLaMA-3.2-3b). [run 3] This paper is not a predict-then-optimize study: a reinforcement-learning policy chooses which LLM answer to accept. Fields are filled as faithfully as the vocabulary allows. Section 5.1 says a stricter target (α = 0.05) is set for LLaMA-3.2-3B, but the Table 5 and Figure 5 captions say α = 0.1. [run 4] Same formulation as E1 on MMLU. Tables 4 and 5 cover two base models. The appendix with alternate-α results is not in the supplied file. [run 5] Same loose fit to the vocabulary as E1. Tables 4/5 and Figures 4/5 differ in base model, recorded as a sweep (S7)."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "method or hyperparameter",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "method or hyperparameter",
+          "2": "method or hyperparameter",
+          "3": "method or hyperparameter",
+          "4": "method or hyperparameter",
+          "5": "method or hyperparameter"
+        }
+      },
+      "parameter_quote": {
+        "value": "methods",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "methods",
+            "voted": true
+          },
+          "2": {
+            "value": "methods",
+            "voted": true
+          },
+          "3": {
+            "value": "methods",
+            "voted": true
+          },
+          "4": {
+            "value": "methods",
+            "voted": true
+          },
+          "5": {
+            "value": "methods",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "methods",
+            "evidence_type": "quote",
+            "evidence": "We consider two kinds of baselines: LLM agents and CPO methods.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 5,
+            "section": "5.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S1",
+          "2": "S1",
+          "3": "S1",
+          "4": "S1",
+          "5": "S1"
+        }
+      }
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "method or hyperparameter",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "method or hyperparameter",
+          "2": "method or hyperparameter",
+          "3": "method or hyperparameter",
+          "4": "method or hyperparameter",
+          "5": "method or hyperparameter"
+        }
+      },
+      "parameter_quote": {
+        "value": "λ",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "λ",
+            "voted": true
+          },
+          "2": {
+            "value": "λ",
+            "voted": true
+          },
+          "3": {
+            "value": "λ",
+            "voted": true
+          },
+          "4": {
+            "value": "λ",
+            "voted": true
+          },
+          "5": {
+            "value": "λ",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "The objective optionally includes the added term λ|C(Q)| to impose a penalty on larger prediction sets",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 3,
+            "section": "3",
+            "runs": [
+              1
+            ],
+            "role": "majority",
+            "primary": true
+          },
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "and λ is a hyperparameter",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 3,
+            "section": "3",
+            "note": "The set-size penalty weight in Eq. (1). Table 2 shows CCPO at λ = 0 and λ = 2e-4; Table 3 at λ = 0 and λ = 1e-4; Figures 2 and 3 show the same pairs.",
+            "runs": [
+              2
+            ],
+            "role": "majority"
+          },
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "an optional penalty can also be imposed on prediction set size",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 2,
+            "section": "1",
+            "note": "λ is the weight of this set-size penalty in Eq. (1), page 3, where the paper calls it a hyperparameter.",
+            "runs": [
+              3
+            ],
+            "role": "majority"
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S2",
+          "2": "S2",
+          "3": "S2",
+          "4": "S2",
+          "5": "S2"
+        }
+      }
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "other",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "other",
+          "2": "other",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "base model",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "base model",
+            "voted": true
+          },
+          "2": {
+            "value": "base model",
+            "voted": true
+          },
+          "3": {
+            "value": "base model",
+            "voted": true
+          },
+          "4": {
+            "value": "base model",
+            "voted": true
+          },
+          "5": {
+            "value": "base model",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "base model",
+            "evidence_type": "quote",
+            "evidence": "We consider both LLaMA-2-7B (8-bit) and LLaMA-3.2-3B as base models, and use GPT-4o as the guide model.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 5,
+            "section": "5.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S3",
+          "2": "S3",
+          "3": "S3",
+          "4": "S3",
+          "5": "S3"
+        }
+      }
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "other",
+        "agreement": "majority",
+        "run_values": {
+          "1": "other",
+          "2": "problem instance or size",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "α",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "α",
+            "voted": true
+          },
+          "2": {
+            "value": "α",
+            "voted": true
+          },
+          "3": {
+            "value": "α",
+            "voted": true
+          },
+          "4": {
+            "value": "α",
+            "voted": true
+          },
+          "5": {
+            "value": "α",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "α",
+            "evidence_type": "quote",
+            "evidence": "For conformal prediction, we use α ∈ {0.1, 0.2}.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 4,
+            "section": "5.1",
+            "runs": [
+              1,
+              2
+            ],
+            "role": "majority",
+            "primary": true
+          },
+          {
+            "value": "α",
+            "evidence_type": "quote",
+            "evidence": "results for an alternate choice of α are provided in the appendix",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 6,
+            "section": "5.2",
+            "note": "Section 5.1 (page 4) states α ∈ {0.1, 0.2}.",
+            "runs": [
+              3
+            ],
+            "role": "majority"
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "majority",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "no",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "no",
+          "2": "no",
+          "3": "no",
+          "4": "no",
+          "5": "no"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S4",
+          "2": "S4",
+          "3": "S4",
+          "4": "S4",
+          "5": "S4"
+        }
+      }
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": {
+        "value": "method or hyperparameter",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "method or hyperparameter",
+          "2": "method or hyperparameter",
+          "3": "method or hyperparameter",
+          "4": "method or hyperparameter",
+          "5": "method or hyperparameter"
+        }
+      },
+      "parameter_quote": {
+        "value": "methods",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "methods",
+            "voted": true
+          },
+          "2": {
+            "value": "methods",
+            "voted": true
+          },
+          "3": {
+            "value": "methods",
+            "voted": true
+          },
+          "4": {
+            "value": "methods",
+            "voted": true
+          },
+          "5": {
+            "value": "methods",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "methods",
+            "evidence_type": "quote",
+            "evidence": "We consider two kinds of baselines: LLM agents and CPO methods.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 5,
+            "section": "5.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S5",
+          "2": "S5",
+          "3": "S5",
+          "4": "S5",
+          "5": "S5"
+        }
+      }
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": {
+        "value": "method or hyperparameter",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "method or hyperparameter",
+          "2": "method or hyperparameter",
+          "3": "method or hyperparameter",
+          "4": "method or hyperparameter",
+          "5": "method or hyperparameter"
+        }
+      },
+      "parameter_quote": {
+        "value": "λ",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "λ",
+            "voted": true
+          },
+          "2": {
+            "value": "λ",
+            "voted": true
+          },
+          "3": {
+            "value": "λ",
+            "voted": true
+          },
+          "4": {
+            "value": "λ",
+            "voted": true
+          },
+          "5": {
+            "value": "λ",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "The objective optionally includes the added term λ|C(Q)| to impose a penalty on larger prediction sets",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 3,
+            "section": "3",
+            "runs": [
+              1
+            ],
+            "role": "majority",
+            "primary": true
+          },
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "and λ is a hyperparameter",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 3,
+            "section": "3",
+            "note": "Table 4 shows CCPO at λ = 0 and λ = 2e-4; Table 5 at λ = 0 and λ = 1e-4; Figures 4 and 5 show the same pairs.",
+            "runs": [
+              2
+            ],
+            "role": "majority"
+          },
+          {
+            "value": "λ",
+            "evidence_type": "quote",
+            "evidence": "an optional penalty can also be imposed on prediction set size",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 2,
+            "section": "1",
+            "note": "λ is the weight of this set-size penalty in Eq. (1), page 3, where the paper calls it a hyperparameter.",
+            "runs": [
+              3
+            ],
+            "role": "majority"
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S6",
+          "2": "S6",
+          "3": "S6",
+          "4": "S6",
+          "5": "S6"
+        }
+      }
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E2",
+      "axis": {
+        "value": "other",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "other",
+          "2": "other",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "base model",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "base model",
+            "voted": true
+          },
+          "2": {
+            "value": "base model",
+            "voted": true
+          },
+          "3": {
+            "value": "base model",
+            "voted": true
+          },
+          "4": {
+            "value": "base model",
+            "voted": true
+          },
+          "5": {
+            "value": "base model",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "base model",
+            "evidence_type": "quote",
+            "evidence": "We consider both LLaMA-2-7B (8-bit) and LLaMA-3.2-3B as base models, and use GPT-4o as the guide model.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 5,
+            "section": "5.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S7",
+          "2": "S7",
+          "3": "S7",
+          "4": "S7",
+          "5": "S7"
+        }
+      }
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E2",
+      "axis": {
+        "value": "other",
+        "agreement": "majority",
+        "run_values": {
+          "1": "other",
+          "2": "problem instance or size",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "α",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "α",
+            "voted": true
+          },
+          "2": {
+            "value": "α",
+            "voted": true
+          },
+          "3": {
+            "value": "α",
+            "voted": true
+          },
+          "4": {
+            "value": "α",
+            "voted": true
+          },
+          "5": {
+            "value": "α",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "α",
+            "evidence_type": "quote",
+            "evidence": "For conformal prediction, we use α ∈ {0.1, 0.2}.",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 4,
+            "section": "5.1",
+            "runs": [
+              1,
+              2
+            ],
+            "role": "majority",
+            "primary": true
+          },
+          {
+            "value": "α",
+            "evidence_type": "quote",
+            "evidence": "results for an alternate choice of α are provided in the appendix",
+            "pdf_file": "SW0053_main.pdf",
+            "page": 6,
+            "section": "5.2",
+            "note": "Section 5.1 (page 4) states α ∈ {0.1, 0.2}.",
+            "runs": [
+              3
+            ],
+            "role": "majority"
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "majority",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "no",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "no",
+          "2": "no",
+          "3": "no",
+          "4": "no",
+          "5": "no"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S8",
+          "2": "S8",
+          "3": "S8",
+          "4": "S8",
+          "5": "S8"
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods without compromising reliability.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": "Across two multi-hop question answering benchmarks",
+      "links": null,
+      "run_pointers": {
+        "1": "Across two multi-hop question answering benchmarks",
+        "2": "Across two multi-hop question answering benchmarks",
+        "3": "Across two multi-hop question answering benchmarks",
+        "4": "Across two multi-hop question answering benchmarks",
+        "5": "Across two multi-hop question answering benchmarks"
+      },
+      "run_links": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods without compromising reliability.",
+          "start": 1205,
+          "end": 1393
+        },
+        "2": {
+          "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods without compromising reliability.",
+          "start": 1205,
+          "end": 1393
+        },
+        "3": {
+          "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods without compromising reliability.",
+          "start": 1205,
+          "end": 1393
+        },
+        "4": {
+          "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods",
+          "start": 1205,
+          "end": 1359
+        },
+        "5": {
+          "quote": "Across two multi-hop question answering benchmarks, CCPO achieves up to a 30% cost reduction compared to other cost-aware baselines and LLM-guided methods",
+          "start": 1205,
+          "end": 1359
+        }
+      },
+      "note": "[run 4] The sentence ends 'without compromising reliability.'; the quote stops before a line-break hyphenation. [run 5] Quote stops before 'without compromising reliability' to avoid a line-break hyphenation."
+    },
+    {
+      "claim_id": "C2",
+      "quote": "CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 2,
+      "section": "1",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets",
+      "links": null,
+      "run_pointers": {
+        "1": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets",
+        "2": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets",
+        "3": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets",
+        "4": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets",
+        "5": "HotpotQA (Yang et al. 2018) and multiple-choice MMLU (Hendrycks et al. 2021) datasets"
+      },
+      "run_links": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+          "start": 1683,
+          "end": 1824
+        },
+        "2": {
+          "quote": "showing that CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+          "start": 1670,
+          "end": 1824
+        },
+        "3": {
+          "quote": "CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+          "start": 1683,
+          "end": 1824
+        },
+        "4": {
+          "quote": "CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+          "start": 1683,
+          "end": 1824
+        },
+        "5": {
+          "quote": "showing that CCPO reduces total cost by up to 30% while satisfying target coverage guarantees, outperforming state-of-the-art cost-minimization baselines.",
+          "start": 1670,
+          "end": 1824
+        }
+      },
+      "note": "[run 1] Quote is the second half of the sentence that begins 'We empirically evaluate our approach on the ...'; the pointer is taken from the first half. [run 2] The quote starts mid-sentence; the sentence opens 'We empirically evaluate our approach on the freeform HotpotQA ... datasets,'. [run 3] Quote starts mid-sentence; the sentence opens by naming the two datasets (the pointer). [run 4] Quote is the second half of the sentence beginning 'We empirically evaluate our approach on the ...'. [run 5] Quote starts mid-sentence; the sentence opens 'We empirically evaluate our approach on the freeform HotpotQA ...'."
+    },
+    {
+      "claim_id": "C3",
+      "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering",
+          "start": 2360,
+          "end": 2443
+        },
+        "2": {
+          "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering",
+          "start": 2360,
+          "end": 2443
+        },
+        "3": {
+          "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering signifcantly greater cost effciency.",
+          "start": 2360,
+          "end": 2482
+        },
+        "4": {
+          "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering signifcantly greater cost effciency.",
+          "start": 2360,
+          "end": 2482
+        },
+        "5": {
+          "quote": "Compared to the CPO variants, CCPO achieves similar answer set sizes while offering signifcantly greater cost effciency.",
+          "start": 2360,
+          "end": 2482
+        }
+      },
+      "note": "[run 1] The sentence ends 'significantly greater cost efficiency.', which is the cost claim recorded here. The quote stops before those words because the page's text layer drops their 'fi'/'ffi' ligatures. The set-size half of the sentence is not about the frozen metric. [run 2] The quote is cut before the last four words, 'significantly greater cost efficiency.', because their fi/ffi ligatures are dropped in the page's text layer. The cost part of the sentence is the claim; the set-size part concerns a metric that is not a frozen experiment. [run 3] Quote copied from the page's text layer, which drops the 'fi' ligatures in 'significantly' and 'efficiency'. Only the cost half of the sentence concerns the frozen metric; the set-size half does not. [run 4] Recorded for the cost part ('significantly greater cost efficiency'); the set-size part concerns a metric outside the frozen experiments. Quote copied from the text layer, which drops ligatures ('signifcantly', 'effciency'). [run 5] Quote copied from the text layer, which drops 'fi' ligatures (printed 'significantly', 'efficiency'). Only the cost half of the sentence concerns the frozen metric."
+    },
+    {
+      "claim_id": "C4",
+      "quote": "minimizes cost while maintaining the desired coverage, achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "minimizes cost while maintaining the desired coverage, achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+          "start": 2727,
+          "end": 2879
+        },
+        "2": {
+          "quote": "minimizes cost while maintaining the desired coverage, achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+          "start": 2727,
+          "end": 2879
+        },
+        "3": {
+          "quote": "minimizes cost while maintaining the desired coverage, achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+          "start": 2727,
+          "end": 2879
+        },
+        "4": {
+          "quote": "achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+          "start": 2782,
+          "end": 2879
+        },
+        "5": {
+          "quote": "achieving orders of magnitude cost reduction compared to LLM-based methods with similar coverage.",
+          "start": 2782,
+          "end": 2879
+        }
+      },
+      "note": "[run 1] Sentence begins 'First, cost-aware policy optimization efficiently'; the quote starts after that word because the page's text layer drops the 'ffi' ligature. 'Orders of magnitude' read as a ratio (d2); d1 (qualitative size) is the other reading. [run 2] The sentence begins 'First, cost-aware policy optimization efficiently'; the quote starts after 'efficiently', whose ffi ligature is dropped in the page's text layer. 'Orders of magnitude' is read as a ratio (d2); d1 (qualitative size) is the alternative. [run 3] Quote starts mid-sentence, after 'First, cost-aware policy optimization ...', because the omitted adverb is rendered without its 'fi' ligature in the text layer. The subject is cost-aware policy optimization (the CPO/CCPO family). [run 4] Second half of the sentence beginning 'First, cost-aware policy optimization ...'. 'Orders of magnitude' is read as a ratio-type gap. [run 5] Quote starts mid-sentence (the opening clause has a ligature-damaged word in the text layer). 'Orders of magnitude' is read as a ratio statement."
+    },
+    {
+      "claim_id": "C5",
+      "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage, as they explicitly incorporate cost information",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage, as they explicitly incorporate cost information",
+          "start": 3008,
+          "end": 3140
+        },
+        "2": {
+          "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage, as they explicitly incorporate cost information and can potentially leverage additional contextual features for even stronger decision-making.",
+          "start": 3008,
+          "end": 3235
+        },
+        "3": {
+          "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage, as they explicitly incorporate cost information and can potentially leverage additional contextual features for even stronger decision-making.",
+          "start": 3008,
+          "end": 3235
+        },
+        "4": {
+          "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage",
+          "start": 3008,
+          "end": 3091
+        },
+        "5": {
+          "quote": "Nevertheless, policy optimization methods still offer a clear performance advantage",
+          "start": 3008,
+          "end": 3091
+        }
+      },
+      "note": "[run 1] Policy-optimization methods versus the UALA thresholding baseline; qualitative size ('clear'). 'Performance' is not tied to one metric, but the stated reason is cost. [run 2] Compares policy-optimization methods with the UALA uncertainty-thresholding baseline; 'clear' is a qualitative size. 'Performance' is not tied to a named metric; read as cost at the target coverage. [run 3] Qualitative size ('clear performance advantage') of policy-optimization methods over the UALA uncertainty-thresholding baseline. 'Performance' is read as cost at matched coverage. [run 4] Policy-optimization methods versus UALA uncertainty thresholding; the size is only qualitative ('clear'), and 'performance' is not tied explicitly to cost. Borderline; see judgment_calls. [run 5] Quote truncated; the sentence continues 'as they explicitly incorporate cost information ...'. The comparison is against UALA uncertainty thresholding; 'clear' is a qualitative size."
+    },
+    {
+      "claim_id": "C6",
+      "quote": "Moreover, LLM-guided approaches built on small base models offer only limited control over agent collaboration and provide marginal improvements over a random policy.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Moreover, LLM-guided approaches built on small base models offer only limited control over agent collaboration and provide marginal improvements over a random policy.",
+          "start": 3332,
+          "end": 3498
+        },
+        "2": {
+          "quote": "Moreover, LLM-guided approaches built on small base models offer only limited control over agent collaboration and provide marginal improvements over a random policy.",
+          "start": 3332,
+          "end": 3498
+        },
+        "3": {
+          "quote": "Moreover, LLM-guided approaches built on small base models offer only limited control over agent collaboration and provide marginal improvements over a random policy.",
+          "start": 3332,
+          "end": 3498
+        }
+      },
+      "note": "[run 1] The sentence does not name the metric; it may refer to coverage rather than cost. Recorded with that caveat; see judgment_calls. [run 2] Borderline: the metric behind 'improvements' is not named and may be coverage rather than cost. See judgment_calls. [run 3] Qualitative size ('marginal'). The sentence does not say whether the improvement is in cost or in coverage; see judgment_calls."
+    },
+    {
+      "claim_id": "C7",
+      "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs",
+          "start": 3499,
+          "end": 3586
+        },
+        "2": {
+          "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs",
+          "start": 3499,
+          "end": 3586
+        },
+        "3": {
+          "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs signifcantly higher inference cost.",
+          "start": 3499,
+          "end": 3623
+        },
+        "4": {
+          "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs signifcantly higher inference cost.",
+          "start": 3499,
+          "end": 3623
+        },
+        "5": {
+          "quote": "It is worth noting that GPT-4o serves as a strong judgment model, but inevitably incurs signifcantly higher inference cost.",
+          "start": 3499,
+          "end": 3623
+        }
+      },
+      "note": "[run 1] The sentence ends 'significantly higher inference cost.' The quote stops before 'significantly' because the page's text layer drops the 'fi' ligature in that word. [run 2] The quote is cut before the last four words, 'significantly higher inference cost.', because the fi ligature in 'significantly' is dropped in the page's text layer. The claim is the qualitative cost gap between the GPT-4o LLM policy and the other policies. [run 3] Quote copied from the page's text layer, which drops the 'fi' ligature in 'significantly'. Qualitative size of the cost gap between the GPT-4o policy and the other policies. [run 4] Quote copied from the PDF text layer, which drops the 'fi' ligature ('signifcantly' is 'significantly' on the page). [run 5] Quote copied from the text layer, which drops the 'fi' ligature ('signifcantly' is printed 'significantly')."
+    },
+    {
+      "claim_id": "C8",
+      "quote": "Next, CCPO achieves the lowest cost at the desired coverage level. Its advantage is clear, even when compared to variants of CPO-based policy training.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Next, CCPO achieves the lowest cost at the desired coverage level. Its advantage is clear, even when compared to variants of CPO-based policy training.",
+          "start": 3624,
+          "end": 3775
+        },
+        "2": {
+          "quote": "Next, CCPO achieves the lowest cost at the desired coverage level. Its advantage is clear, even when compared to variants of CPO-based policy training.",
+          "start": 3624,
+          "end": 3775
+        },
+        "3": {
+          "quote": "Its advantage is clear, even when compared to variants of CPO-based policy training.",
+          "start": 3691,
+          "end": 3775
+        },
+        "4": {
+          "quote": "Its advantage is clear, even when compared to variants of CPO-based policy training.",
+          "start": 3691,
+          "end": 3775
+        },
+        "5": {
+          "quote": "Its advantage is clear, even when compared to variants of CPO-based policy training.",
+          "start": 3691,
+          "end": 3775
+        }
+      },
+      "note": "[run 1] The first sentence alone is a ranking; the second characterizes the size of the gap ('clear'). [run 2] The first sentence alone is a ranking; the second characterizes the size of the gap ('clear'), hence d1. [run 3] 'Its' refers to CCPO, whose cost is called the lowest in the preceding sentence. Qualitative size ('clear'). [run 4] Follows 'CCPO achieves the lowest cost at the desired coverage level.' Qualitative size only ('clear'); borderline, see judgment_calls. [run 5] 'Its' refers to CCPO's cost at the desired coverage level; qualitative size only."
+    },
+    {
+      "claim_id": "C9",
+      "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+          "start": 3945,
+          "end": 4008
+        },
+        "2": {
+          "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+          "start": 3945,
+          "end": 4008
+        },
+        "3": {
+          "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+          "start": 3945,
+          "end": 4008
+        },
+        "4": {
+          "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+          "start": 3945,
+          "end": 4008
+        },
+        "5": {
+          "quote": "Yet, CCPO reduces cost by 12% to 27% compared to this baseline.",
+          "start": 3945,
+          "end": 4008
+        }
+      },
+      "note": "[run 1] 'This baseline' is the CPO batch/online baselines named in the preceding sentence. [run 2] 'This baseline' refers to the CPO batch/online baselines named in the preceding sentence. [run 3] 'This baseline' is the CPO batch/online baselines named in the preceding sentence. [run 4] 'This baseline' is the CPO batch/online baselines named in the preceding sentence. [run 5] 'This baseline' is the CPO batch/online baselines named in the preceding sentence."
+    },
+    {
+      "claim_id": "C10",
+      "quote": "an optimal policy, especially at higher coverage levels.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 6,
+      "section": "5.2",
+      "claim_type": "a",
+      "agreement": "unanimous",
+      "type_votes": {
+        "a": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": "target coverage level (1 − α)",
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S4",
+        "S8"
+      ],
+      "run_quotes": {
+        "1": {
+          "quote": "an optimal policy, especially at higher coverage levels.",
+          "start": 4240,
+          "end": 4296
+        },
+        "2": {
+          "quote": "an optimal policy, especially at higher coverage levels.",
+          "start": 4240,
+          "end": 4296
+        },
+        "3": {
+          "quote": "an optimal policy, especially at higher coverage levels.",
+          "start": 4240,
+          "end": 4296
+        },
+        "4": {
+          "quote": "CPO often fails to fnd an optimal policy, especially at higher coverage levels.",
+          "start": 4216,
+          "end": 4296
+        }
+      },
+      "note": "[run 1] Full sentence: 'We find that CPO often fails to find an optimal policy, especially at higher coverage levels.' The quote starts after the second 'find' because the text layer drops the 'fi' ligature. The α variation is not shown in the supplied PDF (appendix only). Whether 'optimal policy' is read through cost is debatable; see judgment_calls. [run 2] The sentence begins 'We find that CPO often fails to find'; the quote starts after those words because 'find' has an fi ligature dropped in the text layer. Borderline: the behaviour is about CPO failing to reach a constraint-satisfying low-cost policy and may rest on coverage rather than cost. The α sweep is not shown in the supplied PDF (appendix only). See judgment_calls. [run 3] Fragment: the full sentence says that CPO often fails to find an optimal policy, especially at higher coverage levels. Its opening words are omitted because the text layer drops their 'fi' ligatures. The α sweep is not shown in the supplied file (appendix only). Whether 'optimal policy' is read through cost or through coverage is ambiguous; see judgment_calls. [run 4] Sentence begins 'We find that'. 'Optimal policy' refers to the cost-under-coverage problem, so the trend may be read through coverage and not cost; see judgment_calls. The α variation is not shown in the supplied pages. Text layer drops the 'fi' ligature ('fnd')."
+    },
+    {
+      "claim_id": "C11",
+      "quote": "However, in our setting, large models such as GPT-4o are required for strong performance, but these incur high costs.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 7,
+      "section": "5.2",
+      "claim_type": "c",
+      "agreement": "majority",
+      "type_votes": {
+        "c": [
+          1,
+          3
+        ],
+        "d1": [
+          2
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "majority",
+        "run_values": {
+          "1": "proximal",
+          "3": "proximal",
+          "4": "proximal"
+        }
+      },
+      "interpreted": {
+        "value": "no",
+        "agreement": "majority",
+        "run_values": {
+          "1": "no",
+          "3": "no",
+          "4": "no"
+        }
+      },
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "However, in our setting, large models such as GPT-4o are required for strong performance, but these incur high costs.",
+          "start": 2613,
+          "end": 2730
+        },
+        "3": {
+          "quote": "However, in our setting, large models such as GPT-4o are required for strong performance, but these incur high costs.",
+          "start": 2613,
+          "end": 2730
+        },
+        "4": {
+          "quote": "However, in our setting, large models such as GPT-4o are required for strong performance, but these incur high costs.",
+          "start": 2613,
+          "end": 2730
+        }
+      },
+      "note": "[run 1] A qualitative cost level ('high costs') with no number and no explicit comparison; recorded as an uninterpreted level. Borderline; see judgment_calls. [run 3] A qualitative cost level ('high costs') stated without a number. [run 4] Qualitative level ('high costs') with no number; could also be read as an implicit d1 against smaller models. See judgment_calls."
+    },
+    {
+      "claim_id": "C12",
+      "quote": "In contrast, smaller models like LLaMA-2-7B and LLaMA-3.2-3B exhibit limited ability to assess the correctness of responses, whether their own or from other models, often performing comparably to random.",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 7,
+      "section": "5.2",
+      "claim_type": "d1",
+      "agreement": "majority",
+      "type_votes": {
+        "d1": [
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "majority",
+        "run_values": {
+          "2": "proximal",
+          "3": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "2": {
+          "quote": "In contrast, smaller models like LLaMA-2-7B and LLaMA-3.2-3B exhibit limited ability to assess the correctness of responses, whether their own or from other models, often performing comparably to random.",
+          "start": 2731,
+          "end": 2934
+        },
+        "3": {
+          "quote": "In contrast, smaller models like LLaMA-2-7B and LLaMA-3.2-3B exhibit limited ability to assess the correctness of responses, whether their own or from other models, often performing comparably to random.",
+          "start": 2731,
+          "end": 2934
+        }
+      },
+      "note": "[run 2] Borderline: 'performing comparably to random' does not name a metric and may refer to coverage rather than cost. See judgment_calls. [run 3] Qualitative size ('comparably to random'). The sentence does not say whether this is in cost or in coverage; see judgment_calls."
+    },
+    {
+      "claim_id": "C13",
+      "quote": "Experiments on multi-hop question answering benchmarks demonstrate that our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+      "pdf_file": "SW0053_main.pdf",
+      "page": 7,
+      "section": "7",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": "Experiments on multi-hop question answering benchmarks",
+      "links": null,
+      "run_pointers": {
+        "1": "Experiments on multi-hop question answering benchmarks",
+        "2": "Experiments on multi-hop question answering benchmarks",
+        "3": "multi-hop question answering benchmarks",
+        "4": "multi-hop question answering benchmarks",
+        "5": "Experiments on multi-hop question answering benchmarks"
+      },
+      "run_links": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Experiments on multi-hop question answering benchmarks demonstrate that our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+          "start": 3473,
+          "end": 3644
+        },
+        "2": {
+          "quote": "Experiments on multi-hop question answering benchmarks demonstrate that our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+          "start": 3473,
+          "end": 3644
+        },
+        "3": {
+          "quote": "our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+          "start": 3545,
+          "end": 3644
+        },
+        "4": {
+          "quote": "our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+          "start": 3545,
+          "end": 3644
+        },
+        "5": {
+          "quote": "our approach can reduce total computational and API costs by up to 30% compared to state-of-the-art",
+          "start": 3545,
+          "end": 3644
+        }
+      },
+      "note": "[run 1] The sentence ends 'cost-aware baselines at the target coverage levels.' The quote stops before 'cost-aware' because the text layer joins that line-broken word as 'costaware'. [run 2] The quote is cut before 'cost-aware baselines at the target coverage levels.' because the line-break hyphen in 'cost-aware' is lost in the page's text layer. [run 3] Fragment: the sentence opens 'Experiments on multi-hop question answering benchmarks demonstrate that' and ends with cost-aware baselines at the target coverage levels. It is cut at both ends to avoid a word whose hyphen falls on a line break in the text layer. [run 4] Fragment of the sentence 'Experiments on multi-hop question answering benchmarks demonstrate that ... cost-aware baselines at the target coverage levels.'; cut at both ends to avoid line-break hyphenations in the text layer. [run 5] Quote truncated on both sides to avoid line-break hyphenations; the sentence ends 'cost-aware baselines at the target coverage levels.'"
+    }
+  ],
+  "single_run_claims": [],
+  "judgment_calls": [
+    {
+      "about": "Scope fields: prediction_role and objective_in_prediction (E1, E2)",
+      "readings": "(1) prediction_role = none and objective_in_prediction = not affine: a policy network is trained by constrained RL to pick actions directly, and no predicted coefficient enters an optimization objective. (2) objective_in_prediction = unclear, because the affine/not-affine question does not apply when nothing is predicted.",
+      "pages": "3-4",
+      "lean": "Reading (1). The paper is clear about its structure, so 'unclear' would misdescribe it; the objective is simply not a function of any predicted quantity.",
+      "run": 1
+    },
+    {
+      "about": "aggregation: sum vs cumulative (E1, E2)",
+      "readings": "The paper says 'cumulative cost of API usage over the test set'. (1) sum: a total over the test questions of an offline test set. (2) cumulative: the paper's own word.",
+      "pages": "5",
+      "lean": "sum. I read the vocabulary's 'cumulative' as an online running total over rounds, which this is not.",
+      "run": 1
+    },
+    {
+      "about": "summary_over_replications: distribution plot vs unknown (E1, E2)",
+      "readings": "(1) distribution plot: the only summary the paper states is box plots over 100 random evaluation splits (Figures 2-5, CPO and CCPO only). (2) unknown: the tables, which carry all 11 methods and the numbers the claims rest on, never say whether an entry is a single 200-example test split or a mean over the 100 splits. Coverage entries such as 0.902 and 0.653 are not multiples of 1/200, which hints at averaging, but this is my inference.",
+      "pages": "5-7",
+      "lean": "distribution plot, since it is quoted, with the table ambiguity noted. A reader who weights the tables would choose unknown.",
+      "run": 1
+    },
+    {
+      "about": "metric_definition: words only, exact vs partial (E1, E2)",
+      "readings": "(1) exact: 'cumulative cost of API usage over the test set' names the quantity and the aggregation, and there is no denominator. (2) partial: API prices are not given, and for conformal policies the paper does not say whether cost is summed over all branches of the rollout set (it says so only for Avg. Len.).",
+      "pages": "3, 5",
+      "lean": "words only, exact. The missing details concern how the cost was measured, not how the metric is formed.",
+      "run": 1
+    },
+    {
+      "about": "problem_origin (E1, E2)",
+      "readings": "(1) real instance: costs are real API usage fees on a real deployment task. (2) benchmark instance: the questions come from the HotpotQA and MMLU benchmarks. (3) generated or unclear: the action set, horizon T = 4 and α in {0.1, 0.2} are the authors' own design choices.",
+      "pages": "3-5",
+      "lean": "real instance, because the objective's cost parameters come from the application. The vocabulary was written for optimization instances and fits this paper poorly.",
+      "run": 1
+    },
+    {
+      "about": "Sweep axes for base model and α; whether to record the α sweep",
+      "readings": "Base model could be 'other' (part of the environment), 'problem instance or size', or 'method or hyperparameter'. α could be 'other' (a constraint level) or a method input. The α variation is announced (page 4) and its results are deferred to an appendix not in the supplied PDF, so it is recorded with presented = no. Section 5.1 says a stricter α = 0.05 was set for LLaMA-3.2-3B, yet Tables 3 and 5 are captioned α = 0.1 with coverage near 0.90.",
+      "pages": "4-7",
+      "lean": "'other' for both axes; α recorded as not presented, so that the type (a) claim on page 6 has a sweep to cite.",
+      "run": 1
+    },
+    {
+      "about": "Claims whose metric is not named",
+      "readings": "'marginal improvements over a random policy' (page 6) and 'CPO often fails to find an optimal policy, especially at higher coverage levels' (page 6) could be about coverage, about cost, or about both. I recorded both with notes. Sentences explicitly about coverage, set size or correctness assessment were not recorded: 'fail to achieve higher coverage', 'tighter and more consistent coverage performance', 'comparable set sizes', and 'often performing comparably to random' (page 7, about assessing correctness).",
+      "pages": "6-7",
+      "lean": "Record the two ambiguous sentences and let the linking code decide; exclude the ones that name another metric.",
+      "run": 1
+    },
+    {
+      "about": "Claim typing: 'orders of magnitude cost reduction' and 'these incur high costs'",
+      "readings": "'Orders of magnitude' is d2 (a ratio) or d1 (qualitative size). 'These incur high costs' (page 7) is an uninterpreted qualitative level (c), a d1 against small models, or not a claim at all because no number is given.",
+      "pages": "6-7",
+      "lean": "d2 for the first; (c) with interpreted = no for the second.",
+      "run": 1
+    },
+    {
+      "about": "Rankings not recorded as claims",
+      "readings": "'our method consistently achieves the lowest cost while meeting the target coverage level' (page 2), 'CCPO outperforms the GPT-guided UALA ...' (page 6) and 'LLM-EXIT performs best' (page 7) are rankings with no size stated. The page-6 sentence 'CCPO achieves the lowest cost at the desired coverage level' was recorded only because the next sentence ('Its advantage is clear') characterizes the size.",
+      "pages": "2, 6, 7",
+      "lean": "Exclude pure rankings, per the protocol.",
+      "run": 1
+    },
+    {
+      "about": "generator_specified for real-data experiments",
+      "readings": "The field has no 'not applicable' value. 'no' (no generator exists) or leaving it as insufficient information are both defensible.",
+      "pages": "5",
+      "lean": "'no', with a note that the data are real.",
+      "run": 1
+    },
+    {
+      "about": "Internal consistency of the headline cost-reduction figures",
+      "readings": "The abstract, introduction and conclusion say 'up to 30%'; page 6 says '12% to 27%' against CPO batch/online. I did not try to reconcile these with the tables; all four sentences are recorded as written.",
+      "pages": "1, 2, 6, 7",
+      "lean": "Record as stated; no judgment on correctness.",
+      "run": 1
+    },
+    {
+      "about": "Fit of the paper to the protocol's predict-then-optimize fields (prediction_role, objective_in_prediction)",
+      "readings": "(1) prediction_role = none and objective = not affine: the learned object is a policy over three actions, and its scores enter the cost through a threshold and multi-round rollouts. (2) objective_in_prediction = unclear, because the affine test presumes a prediction fed to a separate decision problem, which does not exist here.",
+      "pages": "3-4",
+      "lean": "Reading (1). The structure is stated plainly in Eqs. (1)-(3); it is simply not a predict-then-optimize structure.",
+      "run": 2
+    },
+    {
+      "about": "Aggregation of the Cost metric",
+      "readings": "(1) sum: 'cumulative cost of API usage over the test set' read as the total over the 200 test questions. (2) cumulative: the paper's own word, though it is not a running total over time. (3) mean: the abstract and Eq. (1) speak of average/expected cost, and the per-method values (about 4-27 cents) would also be consistent with other scalings.",
+      "pages": "3, 5",
+      "lean": "sum, following the explicit definition sentence in Section 5.1.",
+      "run": 2
+    },
+    {
+      "about": "summary_over_replications",
+      "readings": "(1) distribution plot: the only stated replication scheme is box plots over 100 random evaluation splits (Figures 2-5, CPO and CCPO only). (2) unknown: the tables, which carry all methods and the numbers behind the prose claims, do not say whether entries are single runs or averages. (3) mean: several coverage entries (e.g. 0.902, 0.923) are not multiples of 1/200, which suggests averaging over splits, but the paper never says so.",
+      "pages": "5-7",
+      "lean": "distribution plot, as the only quote-supported value; the tables' summary is unstated.",
+      "run": 2
+    },
+    {
+      "about": "metric_definition: exact or partial",
+      "readings": "(1) words only, exact: the quantity (API cost) and aggregation (cumulative over the test set) are named, and there is no denominator. (2) partial: API prices, the token accounting and whether base-model compute is charged are not given (LLaMA EXIT rows show 0.000), so the number cannot be recomputed from the text alone.",
+      "pages": "3, 5",
+      "lean": "words only, exact; the missing items are pricing inputs, not parts of the metric's form.",
+      "run": 2
+    },
+    {
+      "about": "problem_origin",
+      "readings": "(1) generated: the decision structure (three actions, horizon T = 4, α chosen from {0.1, 0.2}, 0.05 for one base model) is set by the authors. (2) real instance: costs are actual API fees and questions are real. (3) benchmark instance: the questions come from HotpotQA and MMLU. (4) unclear: the vocabulary was written for combinatorial problems and fits none cleanly.",
+      "pages": "4-5",
+      "lean": "generated, because the required quote on constraint parameters shows they are author-chosen; nothing is random, though.",
+      "run": 2
+    },
+    {
+      "about": "Sweep axes for α and for the base model; inconsistency in α for LLaMA-3.2-3B",
+      "readings": "α: 'problem instance or size' (it is the level of the coverage constraint, like a capacity) versus 'method or hyperparameter' (it is an input to the α-aware methods) versus other. Base model: 'other' (part of the environment being orchestrated) versus 'problem instance or size' versus 'method or hyperparameter'. Separately, Section 5.1 says a stricter α = 0.05 is set for LLaMA-3.2-3B, but Tables 3 and 5 and Figures 3 and 5 are captioned α = 0.1.",
+      "pages": "4-7",
+      "lean": "α as problem instance or size, presented = no (only α = 0.1 appears in the supplied PDF; the alternate α is in the unsupplied appendix). Base model as other. The 0.05 versus 0.1 inconsistency is recorded, not resolved.",
+      "run": 2
+    },
+    {
+      "about": "Claims whose metric is not named ('marginal improvements over a random policy', 'performing comparably to random', 'CPO often fails to find an optimal policy, especially at higher coverage levels')",
+      "readings": "(1) Record them: they read the results tables, of which Cost is the frozen metric, and state a qualitative size or a trend. (2) Exclude them: they most plausibly rest on the Coverage column (e.g. vanilla CPO coverage 0.832 against a 0.9 target), which is not a frozen experiment.",
+      "pages": "6-7",
+      "lean": "Recorded with notes so the later code can filter. Claims that name coverage or set size explicitly (e.g. 'fail to achieve higher coverage', 'tighter and more consistent coverage performance', 'reasonable prediction set sizes') were not recorded.",
+      "run": 2
+    },
+    {
+      "about": "Claim typing: 'orders of magnitude cost reduction' and 'these incur high costs'",
+      "readings": "'Orders of magnitude': d2 (a ratio) versus d1 (qualitative size). 'High costs': d1 (implicit gap between large-model LLM policies and the rest) versus c (a bare qualitative level) versus not a claim.",
+      "pages": "6-7",
+      "lean": "d2 for 'orders of magnitude'; d1 for 'high costs', since the next sentence contrasts with smaller models.",
+      "run": 2
+    },
+    {
+      "about": "Frozen metric_type 'regret-style' and unenumerated metrics",
+      "readings": "Cost is an attained objective value, which the protocol places under regret-style, so the frozen value stands. Coverage, Avg. Len. and Set Size are reported in the same tables but not enumerated; several prose statements concern only those metrics.",
+      "pages": "5-7",
+      "lean": "No change to the frozen list; noted only.",
+      "run": 2
+    },
+    {
+      "about": "Fit of the scope vocabulary (prediction_role, objective_in_prediction)",
+      "readings": "Reading 1: the learned policy outputs the decision itself, so prediction_role is 'none' and the objective (expected API cost of the policy's rollouts) is 'not affine' in any predicted quantity. Reading 2: because no predicted parameter enters an optimization problem at all, objective_in_prediction is 'unclear' or not applicable.",
+      "pages": "3 (Section 3, Eq. 1); 3-4 (Section 4)",
+      "lean": "none / not affine. The vocabulary has no 'not applicable' value, and nothing in the paper supports an affine reading.",
+      "run": 3
+    },
+    {
+      "about": "aggregation: 'sum' versus 'cumulative'",
+      "readings": "The paper's own word is 'cumulative' ('the cumulative cost of API usage over the test set'). Reading 1: this is a total over the test questions, i.e. 'sum'. Reading 2: take the paper's word and record 'cumulative'.",
+      "pages": "5",
+      "lean": "sum. The total is over a fixed test set, not a running total over online rounds.",
+      "run": 3
+    },
+    {
+      "about": "metric_definition: 'words only, exact' versus 'partial'",
+      "readings": "Reading 1: the metric is named precisely enough (API cost per episode, totalled over the test set, no normalization). Reading 2: 'partial', because the paper does not say how cost is totalled across the up-to-2T branches a conformal policy rolls out, nor give the API price schedule.",
+      "pages": "3; 5",
+      "lean": "words only, exact. Aggregation and absence of a denominator are stated; the unstated parts are implementation details.",
+      "run": 3
+    },
+    {
+      "about": "summary_over_replications",
+      "readings": "Reading 1: 'distribution plot', because Figures 2-5 are box plots over 100 random evaluation splits. Reading 2: 'unknown' (or 'single run'), because Tables 2-5 give point values without saying whether they are one split or an average, and most methods appear only in the tables.",
+      "pages": "5; 6; 7",
+      "lean": "distribution plot, because it is the only replication summary the paper states; the gap for the tables is noted on the field.",
+      "run": 3
+    },
+    {
+      "about": "problem_origin",
+      "readings": "Reading 1: 'real instance', since costs are actual API fees from running real LLMs on real questions and the constraint level is a user-specified α. Reading 2: 'benchmark instance', since the questions come from public QA benchmarks. Reading 3: 'unclear', since the horizon T = 4 and α are set by the authors and the vocabulary was written for optimization instances.",
+      "pages": "4; 5",
+      "lean": "real instance, weakly.",
+      "run": 3
+    },
+    {
+      "about": "Axis of the base-model and α sweeps",
+      "readings": "Base model (LLaMA-2-7B versus LLaMA-3.2-3B) could be 'method or hyperparameter', 'problem instance or size', or 'other'. α could be 'problem instance or size' or 'other'.",
+      "pages": "4; 5; 6; 7",
+      "lean": "'other' for both. The base model is a component of the environment the policy acts in, and α is a constraint level of the problem; neither is a hyperparameter of the learning method nor a data-generating parameter.",
+      "run": 3
+    },
+    {
+      "about": "Claims whose metric is not named",
+      "readings": "Three recorded sentences do not say whether they are read through cost or coverage: 'marginal improvements over a random policy' (p. 6), 'often performing comparably to random' (p. 7), and the statement that CPO often fails to find an optimal policy at higher coverage levels (p. 6). Reading 1: record them, since 'performance' and 'optimal policy' are defined by the cost objective. Reading 2: leave them out as coverage or training-behaviour statements.",
+      "pages": "6; 7",
+      "lean": "Record them with notes. The CPO sentence may mainly concern meeting the coverage constraint, since vanilla CPO has low cost but below-target coverage in the tables.",
+      "run": 3
+    },
+    {
+      "about": "Sentences not recorded as claims",
+      "readings": "Not recorded: pure rankings without a size ('CCPO achieves the lowest cost at the desired coverage level', p. 6; 'consistently achieves the lowest cost', p. 2; 'LLM-EXIT performs best', p. 7; CCPO 'outperforms the GPT-guided UALA', p. 6). Also not recorded: statements read through coverage, set size or training stability rather than cost (pp. 6-7), and the Section 3 statement about performance comparable to GPT-4o chain-of-thought (p. 3). A second reader might record 'Its advantage is clear' as a ranking rather than d1, or record the abstract's closing sentence about being more cost-effective as d1.",
+      "pages": "1; 2; 3; 6; 7",
+      "lean": "As recorded.",
+      "run": 3
+    },
+    {
+      "about": "Reliability level for LLaMA-3.2-3B",
+      "readings": "Section 5.1 says a stricter target (α = 0.05) is set for LLaMA-3.2-3B, but Tables 3 and 5 and Figures 3 and 5 are captioned α = 0.1 and their red target line sits at 0.90.",
+      "pages": "5; 6; 7",
+      "lean": "Take the captions (α = 0.1) for what is shown; the α = 0.05 results may be in the unsupplied appendix. This does not change any recorded field.",
+      "run": 3
+    },
+    {
+      "about": "Fit of the paper to the extraction frame (prediction_role, objective_in_prediction)",
+      "readings": "The paper trains an RL policy with conformal calibration to orchestrate LLMs; nothing is predicted and passed to a solver. Reading 1: prediction_role = none and objective_in_prediction = not affine (the scores enter the cost through a threshold indicator and the rollouts). Reading 2: objective_in_prediction = unclear, because no predicted quantity enters an objective at all.",
+      "pages": "3-4",
+      "lean": "none / not affine. Eq. (2) makes the action set a step function of the scores, so the cost is not affine in what the model outputs.",
+      "run": 4
+    },
+    {
+      "about": "aggregation of Cost (sum vs cumulative vs mean)",
+      "readings": "The paper says 'cumulative cost of API usage over the test set'. Reading 1: a sum over the 200 test questions (sum). Reading 2: the vocabulary's 'cumulative', taken literally from the paper's word. Reading 3: a per-split mean, if the table entries average over the 100 evaluation splits.",
+      "pages": "5",
+      "lean": "sum. 'Cumulative ... over the test set' describes adding up over test questions, not accumulation over online rounds.",
+      "run": 4
+    },
+    {
+      "about": "summary_over_replications (figures vs tables)",
+      "readings": "Figures 2-5 are box plots over 100 random evaluation splits (distribution plot). Tables 2-5 do not say whether entries are a single 200-question split or an average over splits (unknown). Coverage entries such as 0.902 are not multiples of 1/200, which hints at averaging, but the paper never says so.",
+      "pages": "5-7",
+      "lean": "distribution plot, the only replication summary the paper states; the tables' status is unknown.",
+      "run": 4
+    },
+    {
+      "about": "metric_definition: words only, exact vs partial",
+      "readings": "Exact: cost is a directly measured quantity (API fees) and the aggregation is named, with no normalization. Partial: per-token prices, whether conformal policies are charged for every branch, and why LLaMA-only policies cost 0.000 are not stated.",
+      "pages": "3, 5",
+      "lean": "words only, exact. The protocol's 'partial' is about a missing normalization or aggregation, and neither is missing here.",
+      "run": 4
+    },
+    {
+      "about": "problem_origin",
+      "readings": "Generated: the three-action, T = 4 structure and the coverage level α are the authors' own choices. Real instance: questions are real benchmark data and costs are actual API fees. Benchmark instance does not fit, since HotpotQA and MMLU are QA datasets, not optimization-instance libraries.",
+      "pages": "3-5",
+      "lean": "generated, because the constraint parameters (α, T) are set by the authors.",
+      "run": 4
+    },
+    {
+      "about": "Axis for the base-model and α variations (S3/S7, S4/S8)",
+      "readings": "Base model: (i) other, as a component of the orchestrated environment; (ii) problem instance or size, as a different POMDP; (iii) DGP parameter, since it generates the observations; (iv) method or hyperparameter. α: (i) other, as the constraint level of the problem; (ii) method or hyperparameter, as an input to the α-aware methods.",
+      "pages": "4-7",
+      "lean": "other for both, with a descriptive label. Neither is a hyperparameter of the learning method, nor a data-generator parameter in the protocol's sense.",
+      "run": 4
+    },
+    {
+      "about": "α sweep recorded as presented = no; inconsistency on α for LLaMA-3.2-3B",
+      "readings": "Section 5.1 states α ∈ {0.1, 0.2} and Section 5.2 says alternate-α results are in the appendix, which is not in the supplied 8-page file; every caption shown is α = 0.1. Separately, Section 5.1 says a stricter α = 0.05 is set for LLaMA-3.2-3B, yet Tables 3 and 5 and Figures 3 and 5 are captioned α = 0.1.",
+      "pages": "4-7",
+      "lean": "Record α as a sweep that is described but not presented. The 0.05 statement is noted only; captions are taken at face value.",
+      "run": 4
+    },
+    {
+      "about": "Qualitative 'clear advantage' sentences recorded as d1",
+      "readings": "'policy optimization methods still offer a clear performance advantage' and 'Its advantage is clear, even when compared to variants of CPO-based policy training' could be (i) d1 with a qualitative size or (ii) plain rankings, which are not claims. The first does not name cost explicitly.",
+      "pages": "6",
+      "lean": "d1 for both, since 'clear' characterizes the size of the gap. A stricter reader would drop them.",
+      "run": 4
+    },
+    {
+      "about": "Type (a) claim on CPO at higher coverage levels",
+      "readings": "'CPO often fails to find an optimal policy, especially at higher coverage levels' is (i) a behaviour along the α sweep, relevant because optimality is for the cost-under-coverage problem, or (ii) a statement about constraint satisfaction, not about the Cost metric, and so not a claim.",
+      "pages": "6",
+      "lean": "Recorded as (a) linked to the unpresented α sweeps, flagged in its note; reading (ii) is reasonable.",
+      "run": 4
+    },
+    {
+      "about": "'these incur high costs' recorded as (c), not interpreted",
+      "readings": "(i) A qualitative level stated in prose (c, interpreted = no). (ii) An implicit comparison with smaller models (d1). (iii) Too vague to record.",
+      "pages": "7",
+      "lean": "(c), interpreted = no; the comparative version of the same point is already recorded as d1 from p.6.",
+      "run": 4
+    },
+    {
+      "about": "Sentences not recorded as claims",
+      "readings": "Skipped as rankings without size: 'our method consistently achieves the lowest cost' (p.2), 'CCPO achieves the lowest cost at the desired coverage level' (p.6), 'CCPO outperforms the GPT-guided UALA' (p.6), 'LLM-EXIT performs best' (p.7). Skipped as about coverage, set size or accuracy, not Cost: 'pointwise methods ... fail to achieve higher coverage', 'marginal improvements over a random policy' (metric unspecified, most plausibly coverage), 'tighter and more consistent coverage performance', the set-size sentences, and the p.3 remark on comparable performance to GPT-4o with chain-of-thought. The abstract's closing 'significantly more cost-effective' names no comparator and was skipped.",
+      "pages": "1-3, 6-7",
+      "lean": "Skip. 'marginal improvements over a random policy' is the closest call and could be d1 if read as cost.",
+      "run": 4
+    },
+    {
+      "about": "setting: sequential vs offline",
+      "readings": "Sequential: each question is a multi-round POMDP episode and the threshold is updated by online conformal prediction during training. Offline: the policy is trained on a fixed training set and evaluated on a held-out test set.",
+      "pages": "3-5",
+      "lean": "sequential, because the decision problem itself is multi-step.",
+      "run": 4
+    },
+    {
+      "about": "Fit of the scope vocabulary (prediction_role, objective_in_prediction)",
+      "readings": "(1) prediction_role = none and objective = not affine: the learned policy outputs actions directly, and no predicted quantity enters the cost as a coefficient. (2) objective = unclear: with no predicted parameter, the affine question is undefined rather than answered negatively.",
+      "pages": "3-4",
+      "lean": "Reading (1). The paper has no predict-then-optimize structure at all, and 'not affine' records that more plainly than 'unclear'.",
+      "run": 5
+    },
+    {
+      "about": "setting = sequential vs offline",
+      "readings": "(1) sequential: each episode is a multi-round POMDP rollout with T = 4. (2) offline: the policy is trained on a fixed set of questions and evaluated on a held-out test set.",
+      "pages": "3-5",
+      "lean": "Sequential, because the decision problem itself is multi-step.",
+      "run": 5
+    },
+    {
+      "about": "aggregation of Cost (sum vs cumulative vs mean)",
+      "readings": "The paper says Cost 'measures the cumulative cost of API usage over the test set'. (1) sum: a total over the 200 test questions. (2) cumulative: the paper's own word, but the vocabulary term seems meant for regret accumulated over time. (3) mean: the tables may average the test-set total over the 100 evaluation splits, which is never stated.",
+      "pages": "5-7",
+      "lean": "Sum; the definition describes a total over a fixed test set.",
+      "run": 5
+    },
+    {
+      "about": "metric_definition = words only, exact vs partial",
+      "readings": "(1) exact: quantity (API cost in cents), no normalization, and aggregation (cumulative over the test set) are all named. (2) partial: per-token prices, whether base-model inference is costed (LLaMA EXIT shows 0.000), and how cost is counted across the branches of a conformal rollout are not stated.",
+      "pages": "3, 5",
+      "lean": "Words only, exact; the gaps are about inputs to the cost, not about the metric's form.",
+      "run": 5
+    },
+    {
+      "about": "summary_over_replications",
+      "readings": "(1) distribution plot: Figures 2-5 are box plots over 100 random evaluation splits. (2) unknown: Tables 2-5 carry the full method comparison but never say whether entries are a single split or a mean over splits (coverage entries such as 0.908 are not multiples of 1/200, which suggests averaging).",
+      "pages": "5-7",
+      "lean": "Distribution plot, the only replication summary the paper states.",
+      "run": 5
+    },
+    {
+      "about": "problem_origin",
+      "readings": "(1) benchmark instance: questions come from HotpotQA and MMLU. (2) real instance: costs are actual API fees and the task is the real application. (3) generated: the constraint parameters (T = 4, α) are chosen by the authors.",
+      "pages": "4-5",
+      "lean": "Benchmark instance.",
+      "run": 5
+    },
+    {
+      "about": "Base-model and α sweeps",
+      "readings": "Base model (LLaMA-2-7B vs LLaMA-3.2-3B) is recorded as axis 'other' because it changes the environment, not the learning method; a second reader could call it 'problem instance or size'. α is recorded as 'other' with presented = no, since only α = 0.1 appears in the supplied PDF. Section 5.1 says α = 0.05 is used for LLaMA-3.2-3B, but Tables 3 and 5 and Figures 3 and 5 are captioned α = 0.1.",
+      "pages": "4-7",
+      "lean": "Keep both as 'other'. The α inconsistency is recorded, not resolved.",
+      "run": 5
+    },
+    {
+      "about": "λ as its own sweep",
+      "readings": "(1) separate method-or-hyperparameter sweep, shown at two labelled values per table. (2) fold into the 'methods' sweep, since the two CCPO rows are simply listed as methods.",
+      "pages": "3, 5-7",
+      "lean": "Separate sweep; λ is a named hyperparameter of the training objective.",
+      "run": 5
+    },
+    {
+      "about": "Sentences not recorded as claims because they read coverage or an unspecified 'performance', not Cost",
+      "readings": "'We fnd that CPO often fails to fnd an optimal policy, especially at higher coverage levels' (p.6) could be a type (a) trend along α, but the following sentence ties it to satisfying the coverage constraint. 'provide marginal improvements over a random policy' (p.6) and 'often performing comparably to random' (p.7) could be d1, but in context they concern judging answer correctness, i.e. coverage. Plain rankings ('CCPO achieves the lowest cost at the desired coverage level') are excluded by rule.",
+      "pages": "6-7",
+      "lean": "Exclude. If the first were included it would be type (a) with sweep_links S4 and S8.",
+      "run": 5
+    },
+    {
+      "about": "Claim type for 'orders of magnitude cost reduction' and the 'clear advantage' sentences",
+      "readings": "'Orders of magnitude' is d2 (ratio) or d1 (qualitative size). 'Clear performance advantage' and 'Its advantage is clear' are d1 (qualitative size) or mere rankings.",
+      "pages": "6",
+      "lean": "d2 for 'orders of magnitude'; d1 for the two 'clear' sentences.",
+      "run": 5
+    }
+  ],
+  "alignment": {
+    "further_runs": "used",
+    "unsettled": [],
+    "log": [],
+    "run_files": [
+      "pass2_run1.json",
+      "pass2_run2.json",
+      "pass2_run3.json",
+      "pass2_run4.json",
+      "pass2_run5.json"
+    ]
+  }
+}

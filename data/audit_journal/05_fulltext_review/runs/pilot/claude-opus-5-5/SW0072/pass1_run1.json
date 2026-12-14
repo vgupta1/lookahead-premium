@@ -1,0 +1,179 @@
+{
+  "row_id": "SW0072",
+  "pdf_files": [
+    "SW0072_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": "",
+        "artifact_kind": "other",
+        "evidence_type": "absence",
+        "evidence": "Read all 9 pages in full, looking for any URL, 'github', 'http', 'code', 'available', 'release', 'repository'. The only URL found is https://github.com/nvidia/warp in the reference list (Macklin 2022), page 8, which is a cited third party. No URL for the authors' own code or data is printed.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 8,
+        "section": "References"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "4 Experiments",
+        "4.1 Evaluating the Analytic Predictors",
+        "4.2 Model Predictive Control (MPC)"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Table 6",
+        "Table 7",
+        "Table 8"
+      ],
+      "problem_name": {
+        "value": "Optimal control (ego-vehicle driving in Waymax, conditioned on heading towards the final destination)",
+        "evidence_type": "quote",
+        "evidence": "For optimal control, we evaluate the policy head of our driving agent. Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "ADE (average displacement error)",
+        "evidence_type": "quote",
+        "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 4,
+        "section": "4 Experiments"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 4,
+        "section": "4 Experiments",
+        "note": "ADE measures the distance between the realized trajectory, which results from the agent's decisions, and the expert (log) trajectory used as the reference. I classify it as solution-distance; see judgment calls."
+      },
+      "note": "These route-conditioned single-rollout ADE results cover several setups: the APG policy (Table 2), the planner (Table 6), MPC scored by distance or inverse-state norm (Table 7), and MPC rollout sweeps (Table 8). I fold them into one experiment as method variants on the same problem, data, and metric. The overlap and offroad rates are reported alongside ADE."
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "4 Experiments",
+        "4.1 Evaluating the Analytic Predictors"
+      ],
+      "figures_tables": [
+        "Table 3",
+        "Table 4"
+      ],
+      "problem_name": {
+        "value": "Optimal control without route conditioning (driving similar to a human with no intended destination)",
+        "evidence_type": "quote",
+        "evidence": "In this setting with no route conditioning, we can compare",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "min ADE (minimum ADE over sampled rollouts)",
+        "evidence_type": "quote",
+        "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE). This measures whether the learned policy can cover any reasonable expert trajectory (Montali et al. 2024).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments"
+      },
+      "note": "Table 4 compares minADE (best of 32) with multi-agent Sim Agents methods. Its APG value of 1.141 matches the 32-rollout row of Table 3."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether ADE, a displacement of the realized trajectory from the expert trajectory, is a decision-quality metric",
+      "readings": "(a) It is a distance between the outcome of the chosen decisions and a reference (expert) decision sequence, so it is solution-distance and the experiments count. (b) It is a trajectory-imitation/forecasting error, closer to a prediction metric, so nothing in this paper would qualify.",
+      "pages": "4, 5",
+      "lean": "(a). The trajectory is produced by executing the agent's actions, so ADE scores the decision rather than a predicted parameter."
+    },
+    {
+      "about": "Whether the route-conditioned (single-trajectory ADE) and non-route-conditioned (min ADE) settings are one experiment or two",
+      "readings": "(a) The metric definition changes (ADE versus minimum ADE over K rollouts) and the conditioning changes the problem, so two experiments. (b) It is the same driving task and dataset with a sweep over the number of rollouts, so one experiment.",
+      "pages": "5",
+      "lean": "(a). The paper explicitly defines min ADE as a distinct metric for the no-route-conditioning setting."
+    },
+    {
+      "about": "Whether the planner (Table 6), inverse-state action selection (Table 7), and MPC (Table 8) evaluations are separate experiments",
+      "readings": "(a) Different methods or ablations on the same route-conditioned problem with the ADE metric, so folded into E1. (b) MPC in Table 8 shows much larger ADE (about 3.59 with 1 rollout) than Table 2 (1.81), suggesting a different setup, so possibly a separate experiment.",
+      "pages": "6, 7",
+      "lean": "(a). The paper states the same heading conditioning and the same ADE metric. Its setup differences are unexplained, but the problem, data, and metric are the same."
+    },
+    {
+      "about": "Overlap and offroad rates",
+      "readings": "(a) They are properties of the executed decisions (collision and offroad events), so they could be separate decision-quality metrics. (b) They are neither regret, objective value, nor distance to an optimal decision, so they are not listed.",
+      "pages": "5",
+      "lean": "(b). They are not listed as separate experiments."
+    },
+    {
+      "about": "Table 5 and Figures 3 and 5",
+      "readings": "Table 5 reports ADE between the imagined trajectory (odometry world model) and the realized trajectory. This measures prediction accuracy of the world model rather than decision quality. Figures 3, 4, and 5 are qualitative. All are excluded.",
+      "pages": "6, 7",
+      "lean": "Excluded as prediction-quality or qualitative exhibits."
+    }
+  ],
+  "notes": "Page numbers printed on the pages (24467-24475) differ from PDF page positions (1-9); PDF positions are used. There is no appendix and no supplement. The paper is about differentiable simulation for autonomous driving, not predict-then-optimize; scope is for later passes to decide. Extracted text drops 'fi' ligatures (e.g. 'specifc', 'fnal').",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01WrJDiJoT7o9mFoSwo6gbeW",
+    "custom_id": "SW0072_p1_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 31025,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 31025
+      },
+      "output_tokens": 4947,
+      "output_tokens_details": {
+        "thinking_tokens": 2224
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 8,
+    "fragments_failed": 0
+  }
+}

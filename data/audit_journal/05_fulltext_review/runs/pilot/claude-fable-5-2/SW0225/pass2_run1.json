@@ -1,0 +1,761 @@
+{
+  "row_id": "SW0225",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0225_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "passenger pickup probability on each road segment in each time period",
+          "evidence_type": "quote",
+          "evidence": "Based on this historical data, we can train prediction models to forecast the pickup probability on each road segment at each time period, given the available taxi supplies on each road.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 7,
+          "section": "3.2.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "where the expected profit of picking up a passenger on road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "The predicted pickup probabilities p_r enter only the expected-profit objective. The route constraint (total travel time within the limit tau) uses travel times from historical speeds, not predictions."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "the probability that a taxi does not find a passenger until reaching road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "For a fixed route the objective contains products of (1 - p_j) and p_i over the segments of the route, so it is multilinear, not affine, in the predicted probability vector."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "Furthermore, the route recommendations are made sequentially as route enquiries emerge in the system.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1 (Definition 4)",
+          "note": "Each recommendation updates taxi supply and hence the predicted pickup probabilities used for the next query. See judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "with extensive experiments using the Beijing Taxi data.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 14,
+          "section": "6",
+          "note": "The 50-taxi queue appears to be a constructed scenario on the real road network: the Figure 8(b) legend labels it 'Simulation' and Section 6.3.3 contrasts it with the real-world queries. No targets are manufactured, so 'real' is kept. See judgment_calls."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); examined Sections 3.2 and 6.2: pickup events come from historical GPS traces and no passage states the targets are a fixed function of the features.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 7,
+          "section": "3.2.2"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 6.2 and 6.3 in full. The words regret, oracle, hindsight and full-information were not found. The metric is a profit rate reported on its own; strategies are compared with each other, not with an optimum.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.2"
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "The profit per minute of searching time is used to evaluate the model performance.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "Profit is divided by searching time, which gives a rate in CNY/minute. There is no cost, regret or reference-policy normalization, so the value carries the problem's units."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Figure 8(a) shows the average profit for K scheduled taxis; that is, after we provide route recommendations for K taxis, their average profit is used as the evaluation metric.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.2"
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "The profit per minute of searching time is used to evaluate the model performance.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "Numerator (expected profit, Eq. 1 on p. 5), per-minute division and averaging over the K taxis are all named. The paper does not spell out which pickup-probability snapshot each strategy's profit is evaluated under. See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "We propose a prediction-and-optimization framework to recommend the searching route that maximizes the expected profit of the next successful passenger pickup based on the dynamic taxi demand-supply distribution.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 1,
+          "section": "Abstract"
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "evidence_type": "absence",
+          "evidence": "Read Section 6.2 in full: one case study (50 taxis, one road segment, one start time). No repeated runs, seeds or replications are mentioned. The only spread reported, the standard-deviation bars in Section 6.3.3, is for response time.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.2"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "where the expected profit of picking up a passenger on road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "The objective is a sum of products of probabilities and historical average earnings, and no cost term is subtracted, so it is non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We study the route recommendation problem for Beijing Taxi.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 6,
+          "section": "3.2",
+          "note": "Real data, so there is no generator to specify. The rule by which the 50-taxi queue was set up is also not described beyond the sentence in Section 6.2."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 8(a) shows the average profit for K scheduled taxis; that is, after we provide route recommendations for K taxis, their average profit is used as the evaluation metric.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "No table. Four end-point values (at 50 taxis) are also given in prose: 0.9003, 0.537, 0.6388 and 0.8202 CNY/minute."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the average-profit metric for the Section 6.2 case study. Values appear only in Figure 8(a) and as four prose numbers on p. 16.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Section 6 in full. The only software statement is that Python scripts are at the paper's GitHub site (p. 14). No optimization or decision-focused-learning library is named, and PyEPO is not mentioned.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6"
+        },
+        "problem_type": {
+          "value": "TSP or routing",
+          "evidence_type": "quote",
+          "evidence": "we aim to recommend the optimal searching route for each query (taxi) with the goal of maximizing the expected profit for the next successful pickup event within time period",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 8,
+          "section": "3.3",
+          "note": "Maximum-expected-profit search route on a road network under a searching-time limit, with an alternative of driving to a virtual station and waiting. It is not a shortest-path problem, because the objective is not additive over segments."
+        },
+        "problem_origin": {
+          "value": "real instance (constraints and parameters from the application)",
+          "evidence_type": "quote",
+          "evidence": "The road network of the urban areas in Beijing City consists of 18,301 road segments, indexed by two vertices on a single segment.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 6,
+          "section": "3.2.1",
+          "note": "Segment travel times come from historical taxi speeds (Definition 1, p. 4). The searching limit is set by the authors; in this case study the searching depth is fixed at eight (p. 16)."
+        }
+      },
+      "note": "Decision-quality results are in Figure 8(a) only. Figure 8(b) is response time and Figure 9 shows route maps."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "passenger pickup probability on each road segment in each time period",
+          "evidence_type": "quote",
+          "evidence": "Based on this historical data, we can train prediction models to forecast the pickup probability on each road segment at each time period, given the available taxi supplies on each road.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 7,
+          "section": "3.2.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "where the expected profit of picking up a passenger on road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "The predicted pickup probabilities enter only the expected-profit objective. The MST and MSD variants (Eqs. 13–14, p. 18) replace the earning with driving time or distance but keep the same structure."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "the probability that a taxi does not find a passenger until reaching road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "For a fixed route the objective is multilinear (products of (1 - p_j) and p_i) in the predicted probabilities, not affine."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "Furthermore, the route recommendations are made sequentially as route enquiries emerge in the system.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1 (Definition 4)",
+          "note": "In the dynamic mode, pickup probabilities are updated between sequential recommendations (p. 18). See judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "a total of 108,793 real-world searching route queries during the fifth to seventh days (out of the seven-day data set) within the third ring road circle in Beijing were used as the testing data.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.3.1"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); examined Sections 3.2 and 6.3: pickup events and earnings come from historical GPS traces and no passage states the targets are a fixed function of the features.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 7,
+          "section": "3.2.2"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 6.3.1 and 6.3.2 in full. The words regret, oracle, hindsight and full-information were not found. EUP is an expected profit rate; the comparators are the drivers' actual routes (AUP and EUP of actual routes) and the MST/MSD objectives, none of which is an optimum.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.3",
+          "note": "Figure 10(b) plots a per-query difference between the recommended-route profit and the drivers' actual profit. That is a baseline difference, not a regret against an oracle."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Profit Comparison of Different Recommendation Strategies in CNY per Minute",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 19,
+          "section": "Table 4 caption",
+          "note": "Expected profit is divided by searching time (a rate in CNY/minute), with no cost, regret or reference-policy normalization. The percentage improvements in the prose are claims, not the metric."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 6.3.1 and 6.3.2 and Table 4 with its notes in full. The metrics are defined 'For a single query', and nothing says how the 108,793 per-query values are combined into the Table 4 entries. 'Average' appears in Section 6.3 only in 'historical average pickup probability'.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.3.1–6.3.2",
+          "note": "Most likely a mean of per-query unit profits, but total profit over total minutes is not excluded. See judgment_calls."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "For each actual route that a taxi took, we compute the expected profit estimated using the predicted pickup probability, as well as the attendant expected profit per minute.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 17,
+          "section": "6.3.1",
+          "note": "The per-query quantity is defined (expected profit of Eq. 1 on p. 5, per minute of searching time). Missing part: the aggregation over queries behind Table 4 is not stated (Sections 6.3.1–6.3.2 and Table 4 read in full)."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "We propose a prediction-and-optimization framework to recommend the searching route that maximizes the expected profit of the next successful passenger pickup based on the dynamic taxi demand-supply distribution.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 1,
+          "section": "Abstract"
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 6.3.1 and 6.3.2 in full: one pass over the 108,793 test queries. No repeated runs, seeds or replications are mentioned. Figure 10(b) is a histogram over queries, not over replications.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6.3"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "where the expected profit of picking up a passenger on road segment :: G^s(R; r0, t0) = p_{r0} e_{r0} + sum_{i=1}^{n} prod_{j=0}^{i-1} (1 - p_{rj}) p_{ri} e_{ri}   (Eq. 1)",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 5,
+          "section": "3.1",
+          "note": "Sum of products of probabilities and historical average earnings, with no cost subtracted, so it is non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "a total of 108,793 real-world searching route queries during the fifth to seventh days (out of the seven-day data set) within the third ring road circle in Beijing were used as the testing data.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 16,
+          "section": "6.3.1",
+          "note": "Real data, so there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "Table 4 summarizes the performance comparisons.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 18,
+          "section": "6.3.2",
+          "note": "Table 4 (p. 19) gives the levels. Figure 10(b) (p. 18) is a histogram of the per-query difference between the recommended-route profit and the actual profit. The tau = 8 minutes values are in prose only."
+        },
+        "reported_precision": {
+          "value": "0.001",
+          "evidence_type": "quote",
+          "evidence": "Static model 3.174 2.896 2.903 2.518 3.107",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 19,
+          "section": "Table 4"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Section 6 in full. The only software statement is that Python scripts are at the paper's GitHub site (p. 14). No optimization or decision-focused-learning library is named, and PyEPO is not mentioned.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": null,
+          "section": "6"
+        },
+        "problem_type": {
+          "value": "TSP or routing",
+          "evidence_type": "quote",
+          "evidence": "we aim to recommend the optimal searching route for each query (taxi) with the goal of maximizing the expected profit for the next successful pickup event within time period",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 8,
+          "section": "3.3",
+          "note": "Maximum-expected-profit search route on a road network under a searching-time limit, with an alternative of driving to a virtual station and waiting."
+        },
+        "problem_origin": {
+          "value": "real instance (constraints and parameters from the application)",
+          "evidence_type": "quote",
+          "evidence": "The road network of the urban areas in Beijing City consists of 18,301 road segments, indexed by two vertices on a single segment.",
+          "pdf_file": "SW0225_main.pdf",
+          "page": 6,
+          "section": "3.2.1",
+          "note": "Segment travel times come from historical taxi speeds (Definition 1, p. 4). The searching limit tau = 10 minutes is set by the authors, capped at each query's actual searching time (p. 17)."
+        }
+      },
+      "note": "Table 4 mixes AUP (realized profit of actual trips) with EUP columns. The frozen metric is EUP."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "Figure 8(a) shows the average profit for K scheduled taxis; that is, after we provide route recommendations for K taxis, their average profit is used as the evaluation metric.",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 16,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Number of taxis already scheduled from the same road segment (x-axis of Figure 8(a), 0 to 50). Treated as queue or instance size, not a DGP parameter. See judgment_calls."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare the proposed sequential route recommendation with the top K strategy (Qu et al. 2014), the static strategy without considering recommendation overload, and a simple group recommendation.",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 16,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Four curves in Figure 8(a): SRRS, top K, static and group-5."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In addition, we test the proposed algorithm when using the minimum searching time (MST) and minimum searching distance (MSD) (Xiao et al. 2020) objectives",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 18,
+        "section": "6.3.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Columns of Table 4: actual routes, and routes recommended under the MST, MSD and C-SRR objectives."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Prediction model",
+        "evidence_type": "quote",
+        "evidence": "Finally, we test the proposed method and the two alternative methods using MST and MSD objectives under both static and dynamic modes.",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 18,
+        "section": "6.3.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Rows of Table 4: static model (fixed historical-average pickup probability, Qu et al. 2014 strategy) against dynamic model (GCN-LSTM predictions updated between recommendations). A method variant, kept separate from S3 because Table 4 crosses the two."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "other (time period of day)",
+      "parameter_quote": {
+        "value": "time period",
+        "evidence_type": "quote",
+        "evidence": "Figure 10(b) presents the histogram of performance comparison between our proposed cost-effective sequential route recommender system (C-SRR) and the AUP",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 18,
+        "section": "6.3.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "The split into 8–11 am, 1–3 pm and 5–8 pm appears only in the Figure 10(b) legend (image); the running text never mentions it, so the quote is the sentence introducing the figure. The plotted quantity is the per-query difference between the recommended-route profit and the drivers' actual profit, not EUP levels. No prose claim runs along this axis."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "τ",
+        "evidence_type": "quote",
+        "evidence": "taxi drivers can set a smaller searching time limit if they only care about the short-term expected earnings or want to restart the search earlier if no passenger is found.",
+        "pdf_file": "SW0225_main.pdf",
+        "page": 18,
+        "section": "6.3.2"
+      },
+      "authors_describe_as": null,
+      "presented": "no",
+      "note": "Two values of the searching time limit: 10 minutes (Table 4) and 8 minutes (prose only, p. 18: EUP of actual routes 3.374, C-SRR 3.863). No figure or table shows the metric at two labelled values, hence 'no'."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "As seen in Figure 8(a), the average profit decreases as more taxis start searching in the same segment.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of taxis K scheduled from the same road segment",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ]
+    },
+    {
+      "quote": "The sequential route recommendation can provide a balanced recommendation for a queue of 50 taxis with an average profit of 0.9003 CNY/minute.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "The static strategy has a serious recommendation overload issue with an average profit of 0.537 CNY/minute for 50 taxis.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The level is attached to a 'serious recommendation overload issue'. Borderline on 'interpreted'; see judgment_calls."
+    },
+    {
+      "quote": "The expected profit decreases significantly at the beginning in order to avoid repeating routes, but overall it provides a better solution than the static strategy, with an average profit of 0.6388 CNY/minute for 50 taxis.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of taxis K scheduled from the same road segment (top K strategy)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "Trend reading of the sentence (the top K curve drops sharply for the first few taxis). The same quote is recorded again as type (c)."
+    },
+    {
+      "quote": "The expected profit decreases significantly at the beginning in order to avoid repeating routes, but overall it provides a better solution than the static strategy, with an average profit of 0.6388 CNY/minute for 50 taxis.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Level reading (0.6388 CNY/minute for the top K strategy). 'Better than the static strategy' is a ranking with no size stated in this sentence, so no d1 record."
+    },
+    {
+      "quote": "The group-five strategy with an update frequency of every five queries achieves the second-best performance with an average profit of 0.8202 CNY/minute for 50 taxis, which provides an alternative solution to the sequential search strategy that requires an update frequency of once per query.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "It is seen that the expected unit profit of taking actual routes is 2.896 CNY/minute, which is lower than the actual unit profit 3.174 CNY/minute, because the latter only computes routes ending up with a successful pickup.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Compares two metrics (EUP and AUP) on the same actual routes rather than two methods, so it is recorded as levels only. See judgment_calls."
+    },
+    {
+      "quote": "In comparison, the expected unit profit of taking routes recommended by the proposed C-SRR strategy with dynamic pickup probability update can achieve an expected unit profit of 3.560 CNY/minute, a 22.93% of improvement from the expected unit profit of actual routes.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Level reading (3.560 CNY/minute). The same quote is recorded again as d2."
+    },
+    {
+      "quote": "In comparison, the expected unit profit of taking routes recommended by the proposed C-SRR strategy with dynamic pickup probability update can achieve an expected unit profit of 3.560 CNY/minute, a 22.93% of improvement from the expected unit profit of actual routes.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Ratio gap between C-SRR (dynamic) recommended routes and the drivers' actual routes: 3.560 against 2.896 EUP."
+    },
+    {
+      "quote": "the EUP of actual routes within 8 minutes is 3.374 CNY/minute.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "The quote starts mid-sentence to avoid the '=' glyph in 'τ = 8 minutes', which may not survive text extraction. This is the 8-minute searching-limit variant (sweep S6)."
+    },
+    {
+      "quote": "the C-SRR strategy can provide a EUP of recommended routes of 3.863 CNY/minute, a 14.49% improvement from the EUP of actual routes.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Level reading (3.863 CNY/minute at the 8-minute limit). The quote starts mid-sentence. The same quote is recorded again as d2."
+    },
+    {
+      "quote": "the C-SRR strategy can provide a EUP of recommended routes of 3.863 CNY/minute, a 14.49% improvement from the EUP of actual routes.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 18,
+      "section": "6.3.2",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Ratio gap between C-SRR recommended routes and actual routes at the 8-minute limit: 3.863 against 3.374."
+    },
+    {
+      "quote": "Even using the objectives of MST and MSD, adopting the dynamic pickup probability predictor could have increased the expected unit profit by 14.88% and 27.92%, respectively.",
+      "pdf_file": "SW0225_main.pdf",
+      "page": 19,
+      "section": "6.3.2",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Ratio gaps between the dynamic and static prediction models under the MST objective (3.335 against 2.903) and the MSD objective (3.221 against 2.518) in Table 4."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "E1 data_provenance: real or semi-synthetic",
+      "readings": "(i) Real: the road network, the pickup-probability predictor and the earnings all come from Beijing Taxi GPS data and no targets are manufactured. (ii) Semi-synthetic: the 50-taxi queue from one segment within five minutes looks constructed. The Figure 8(b) legend calls this case 'Simulation', Section 6.3.3 contrasts it with 'real-world queries', and profits are model-estimated expected values rather than realized outcomes.",
+      "pages": "16, 19",
+      "lean": "Real. The protocol's semi-synthetic category is about manufactured targets, and here only the query scenario is constructed. A reviewer who prefers semi-synthetic would need a generator block (authors' own, not specified)."
+    },
+    {
+      "about": "setting: sequential or offline",
+      "readings": "(i) Sequential: recommendations are issued one query at a time, and each one changes taxi supply and the predicted probabilities for later queries. (ii) Offline: the predictor is trained on historical data and all evaluation is a replay or simulation on logged data, with no learning from decision feedback.",
+      "pages": "5, 8, 13",
+      "lean": "Sequential, since the decision process and the paper's framing are sequential. The learning itself is supervised on historical data with rolling updates."
+    },
+    {
+      "about": "E2 aggregation behind Table 4",
+      "readings": "(i) Mean of per-query unit profits, the natural reading of metrics defined 'For a single query'. (ii) Total expected profit over total searching minutes (ratio of sums). The paper never says which.",
+      "pages": "17–19",
+      "lean": "Recorded as unknown, since the paper does not state it. Mean is the more likely."
+    },
+    {
+      "about": "E1 metric_definition: words only, exact or partial",
+      "readings": "(i) Exact: numerator (expected profit, Eq. 1), per-minute division and averaging over K taxis are all named. (ii) Partial: the paper does not say under which pickup-probability snapshot each taxi's profit is evaluated. The declining static-strategy curve implies re-evaluation after later taxis are added, but this is spelled out only for the group-five strategy.",
+      "pages": "5, 16",
+      "lean": "Words only, exact, because normalization and aggregation are both named. The evaluation-time ambiguity is noted on the field."
+    },
+    {
+      "about": "Oracle and denominator for a profit-rate metric frozen as regret-style",
+      "readings": "(i) Oracle none and denominator none: an objective value in CNY/minute. (ii) Treat the drivers' actual routes as a reference policy, because Figure 10(b) shows differences to AUP and the prose gives percentage improvements over the EUP of actual routes.",
+      "pages": "17–19",
+      "lean": "None for both. The reported metric in Table 4 is the level; the differences and percentages are captured as claims (d2)."
+    },
+    {
+      "about": "'interpreted' flag on the static-strategy level (0.537 CNY/minute)",
+      "readings": "(i) No: the sentence states the level and labels the strategy as having an overload issue. (ii) Yes: the low level is read as a sign of a 'serious' problem, which is a difficulty-style interpretation.",
+      "pages": "16",
+      "lean": "No. The sentence does not read the level as remaining improvement, near-optimality or problem difficulty."
+    },
+    {
+      "about": "EUP-against-AUP sentence: type (c) only, or also d1",
+      "readings": "(i) (c): two levels of two different metrics on the same actual routes. (ii) d1: a stated gap ('lower than') between two quantities in one regime.",
+      "pages": "18",
+      "lean": "(c) only, because the comparison is between metrics, not between methods."
+    },
+    {
+      "about": "Sweep recording choices",
+      "readings": "The number of taxis K (S1) is recorded as 'problem instance or size'; it could be read as a DGP parameter (taxi supply). The searching limit tau (S6) is recorded with presented = no because the 8-minute values are in prose only. The search-depth variation in Figure 8(b) (depth 5–12) shows only response time, not the profit metric, and is not recorded as a sweep under either experiment.",
+      "pages": "16, 18, 19",
+      "lean": "As recorded. A reviewer may add depth sweeps with presented = no if runtime-only variations should be tracked."
+    }
+  ],
+  "notes": "Not recorded as claims, because they do not read results through a frozen experiment's metric: all Section 6.1 statements on pickup-probability prediction accuracy (wMAE, Table 3), the Section 4 / Figure 6 statement that pickup probability drops as taxi supply rises from 8 to 20, and the Section 6.3.3 response-time statements (Figure 8(b)). No distal claim was typed: the abstract, introduction and conclusion speak only of 'effectiveness' and a 'new benchmark', with no level, size or trend. Rankings without a stated size in Section 6.3.2 (recommended routes outperform actual routes; dynamic beats static; MSD against MST; both worse than C-SRR) are not recorded, per the protocol. Table 4's AUP column is realized profit of actual trips, a different quantity from the frozen EUP metric.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01AB81FvZLu29KRG7yLNxWGg",
+    "custom_id": "SW0225_p2_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 10721,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 72167,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 39343,
+      "output_tokens_details": {
+        "thinking_tokens": 25317
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'real instance (constraints and parameters from the application)' not in vocabulary",
+      "E2.extras.problem_origin: value 'real instance (constraints and parameters from the application)' not in vocabulary"
+    ],
+    "fragments_checked": 47,
+    "fragments_failed": 1
+  }
+}

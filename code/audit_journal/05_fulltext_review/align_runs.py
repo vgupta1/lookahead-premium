@@ -19,6 +19,8 @@ The rule, as ruled by VG on 2026-12-12 (rulings 12-17 in PILOT_FINDINGS.md):
     are supplied, and is otherwise the value "unknown" with agreement "unsettled". The
     further runs vote only on slots unsettled after three runs, so a settled value never
     depends on whether further runs were made.
+  * Values are compared after `validate_pass2.canonical_value`: a label copied with its
+    gloss, or with a remark in parentheses, is the same answer as the bare label.
   * An experiment, sweep or claim passage exists when two of the three base runs have it.
     One found by a single run is dropped and logged; single-run claim passages are kept
     in `single_run_claims` for the sensitivity line of protocol §8.
@@ -33,8 +35,8 @@ import argparse, csv, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from quotecheck import QuoteChecker, check_fragment, normalize, parse_pdf_args
-from validate_pass2 import BLOCKS, VOCAB
+from quotecheck import QuoteChecker, parse_pdf_args
+from validate_pass2 import BLOCKS, MIXED_PRECISION, NA, VOCAB, canonical_value
 
 BASE_RUNS = 3
 UNKNOWN = "unknown"            # the value of a slot no vote settled (agreement "unsettled")
@@ -71,10 +73,12 @@ class Locator:
         pages = self.qc.pages(name)
         if not isinstance(page, int) or not 1 <= page <= len(pages):
             return False, None
-        ok, off, _ = check_fragment(frag, pages[page - 1])
+        ok, start, end, variant = self.qc.find(name, page, frag)
         if not ok:
             return False, None
-        return True, (name, page, off, off + len(normalize(frag)))
+        if variant.startswith("layout:"):
+            return True, None       # verified in the layout text, whose offsets are not comparable
+        return True, (name, page, start, end)
 
 
 def same_place(p, q):
@@ -136,12 +140,16 @@ def category(field, value):
     value, or presence for free text."""
     if field in FREE_TEXT:
         return None if value is None else "<text>"
-    if isinstance(value, str):
-        for prefix in VOCAB.get(field, ((), ()))[1]:
-            if value.startswith(prefix):
-                return prefix
-        return value.strip()
-    return value
+    c = canonical_value(field, value)
+    if c == NA and field not in ("oracle", "denominator"):
+        return None                     # an empty field and an explicit "not applicable" are one answer
+    return c
+
+
+def carries_text(field, cat):
+    """True when the voted category stands for free text that must be carried from the evidence."""
+    return (field in FREE_TEXT or cat in VOCAB.get(field, ((), ()))[1]
+            or (field == "reported_precision" and cat == MIXED_PRECISION))
 
 
 def vote_plain(values, runs):
@@ -198,10 +206,10 @@ def vote_slot(field, evs, runs, loc, eligible=None):
         del e["_place"]
     if level == "unsettled":
         shown = UNKNOWN
-    elif primary:
-        shown = primary.get("value")      # carries free text and `other (...)` text
+    elif primary and carries_text(field, value):
+        shown = primary.get("value")      # free text, `other (...)` text, a precision in words
     else:
-        shown = value
+        shown = value                       # the canonical vocabulary value
     slot = {"value": shown, "agreement": level, "run_values": run_values, "evidence": evidence}
     if extra:
         slot["further_runs_used"] = True
@@ -215,7 +223,9 @@ _KINDS = {"fig": "figure", "figs": "figure", "figure": "figure", "figures": "fig
 
 def label_key(s):
     s0 = re.sub(r"\s+", " ", unicodedata.normalize("NFC", str(s)).lower().strip())
-    m = re.match(r"(figures?|figs?|tables?|tab)\.?\s*([a-z]?\.?\d+[a-z]?)$", s0)
+    # "Figure 3b" and "Figure A1(a)" are panels of Figure 3 and Figure A1: runs differ in whether
+    # they name the panel (model pilot, 2026-12-14), so the panel is not part of the key
+    m = re.match(r"(figures?|figs?|tables?|tab)\.?\s*([a-z]{0,2}\.?\d+(?:\.\d+)?)\s*(?:\(?[a-z]\)?)?$", s0)
     return (_KINDS[m.group(1)], m.group(2).replace(".", "")) if m else ("raw", s0)
 
 
@@ -233,10 +243,14 @@ def _pair_score(a, b):
     if a["mtype"] != b["mtype"]:
         return None
     shared = len(a["labels"] & b["labels"])
-    if shared == 0 and (a["labels"] or b["labels"] or not (a["sections"] & b["sections"])):
-        return None
     if shared == 0:
-        shared = len(a["sections"] & b["sections"])
+        # experiments with no figure or table: the same sections, or the data source introduced
+        # by the same passage
+        if a["labels"] or b["labels"]:
+            return None
+        shared = len(a["sections"] & b["sections"]) or int(same_place(a["dplace"], b["dplace"]))
+        if shared == 0:
+            return None
     return (shared, int(same_place(a["mplace"], b["mplace"])), len(a["mtokens"] & b["mtokens"]))
 
 
@@ -247,7 +261,9 @@ def _cluster_experiments(recs, run_list, loc, log):
         for i, e in enumerate(recs[r].get("experiments", [])):
             mn = e.get("metric_name") if isinstance(e.get("metric_name"), dict) else {}
             ok, place = loc.locate(mn)
-            items.append({"run": r, "idx": i, "exp": e,
+            dn = e.get("dataset_name") if isinstance(e.get("dataset_name"), dict) else {}
+            dok, dplace = loc.locate(dn)
+            items.append({"run": r, "idx": i, "exp": e, "dplace": dplace if dok else None,
                           "labels": {label_key(x) for x in e.get("figures_tables", [])},
                           "sections": {section_key(x) for x in e.get("sections", [])},
                           "mtype": (e.get("metric_type") or {}).get("value"),

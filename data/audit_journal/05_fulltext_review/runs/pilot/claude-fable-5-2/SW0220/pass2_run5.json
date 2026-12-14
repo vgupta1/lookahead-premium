@@ -1,0 +1,1072 @@
+{
+  "row_id": "SW0220",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0220_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "coefficient (cost) vector of the shortest path problem, i.e. the unknown parameters of the optimization problem",
+          "evidence_type": "quote",
+          "evidence": "an optimization problem whose unknown parameters are predicted by a trained model",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "The sentence just before this one on p. 1 says the MSE panel is for predicting the coefficient vector of the shortest path problem. It is not quoted because the extracted text drops the 'ffi' ligature in 'coefficient'."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "an optimization problem whose unknown parameters are predicted by a trained model",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "The adjacent sentence on p. 1 names the predicted object as the coefficient vector of the shortest path problem. The paper-wide problem statement (Eq. 1, p. 2) has the unknown vector c only in the objective."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "The history of a mean squared loss (left) and a relative regret (right) for a shortest path problem trained by ridge regression.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)",
+          "note": "The objective for Figure 1 is never written out. 'affine' rests on the problem being a shortest path problem with a predicted coefficient vector and on the paper-wide formulation maximize c^T x (Eq. 1, p. 2). See judgment_calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The blue (orange) line is the result of training (test) data",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)"
+        },
+        "data_provenance": {
+          "value": "insufficient_information",
+          "evidence_type": "insufficient_information",
+          "evidence": "Searched the whole paper for 'shortest path': hits only on p. 1 (Figure 1 caption and the paragraph discussing it), p. 4 (citations on inverse shortest path problems) and the references. Sections 4, 4.1 and 4.2 were read in full and describe data only for the knapsack and matching problems. No data source, graph or generating process is given for Figure 1.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "Probably synthetic (the Section 4 experiments are), but the paper does not say so for Figure 1."
+        },
+        "y_given_x": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No data-generating process or dataset is described for the shortest path problem of Figure 1 (searched 'shortest path', 'noise', 'synthetic'; the noise model of Eq. 12 on p. 5 is stated only for the knapsack and matching problems).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "Read p. 1 and Sections 4-4.2 in full."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "which measures the difference between the optimal objective value :: Regret(c_pred; c) := c^T x*(c) - c^T x*(c_pred) (Eq. 2), with c the ground-truth cost vector realized for the instance",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 2,
+          "section": "2 Problem Statement",
+          "note": "This is the paper-wide regret definition. The Figure 1 text on p. 1 only says 'the true optimal value'. Because the Figure 1 data are undescribed, it cannot be checked whether the realized cost differs from a conditional mean. See judgment_calls."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3",
+          "note": "Eq. (13) is the paper's only definition of 'relative regret' and is introduced for the Section 4 experiments. The p. 1 prose describing Figure 1 mentions only an unnormalized difference. Eq. (13) is applied to Figure 1 because the metric carries the same name. The alternative reading is 'not stated'; see judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "quote",
+          "evidence": "we report the average and standard deviation of the relative regret.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.3",
+          "note": "Stated for the Section 4 datasets. The Figure 1 caption (p. 1) likewise says the bands are one standard deviation from the average, without saying over what."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3",
+          "note": "The formula is given for the Section 4 experiments and written for a maximization problem. For Figure 1 itself the paper gives only words on p. 1 (a difference of the true optimal value and the attained objective value). If Eq. (13) is not accepted as covering Figure 1, this field is 'partial'. See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "The history of a mean squared loss (left) and a relative regret (right) for a shortest path problem trained by ridge regression.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)",
+          "note": "Taken from the problem's name only. The paper never states the sense for Figure 1, and its general formulation (Eq. 1) and Eq. (13) are written for maximization. See judgment_calls."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched the paper for 'seed', 'trial', 'replicat', 'repeat', 'independent': no statement of repeated experiments ('repeat' occurs once, p. 4, about the cutting-plane loop). The Figure 1 caption says only that the bands are one standard deviation from the average, without saying whether this is over instances or over runs.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)",
+          "note": "For the Section 4 experiments the average and standard deviation are over the dataset (p. 6). The same is likely here but is not stated."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The cost data for the shortest path problem of Figure 1 are not described anywhere in the paper, so the sign of the optimal value cannot be established.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "Read p. 1 and Sections 4-4.2 in full."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No generator, dataset or citation is given for the shortest path data of Figure 1. The synthetic process of Section 4.2 is stated only for the knapsack and matching problems.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "Block kept (not null) because provenance is not established as real."
+        },
+        "generator_change": {
+          "value": "unclear",
+          "evidence_type": "insufficient_information",
+          "evidence": "No generator is named for Figure 1, so no comparison with a source generator is possible.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "Searched for 'shortest path' in the whole paper: p. 1 (Figure 1 caption and discussion), p. 4 (citations only), references. No graph, size, generating process, sample size or noise level is given for Figure 1.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "The history of a mean squared loss (left) and a relative regret (right) for a shortest path problem trained by ridge regression.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the shortest path result. Tables 1 and 2 (p. 7) cover only knapsack and matching.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 7,
+          "section": "Tables 1-2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "The pyepo package is named on p. 5 for the Section 4 methods. Nothing is said about the software behind Figure 1 (searched 'pyepo', 'package', 'implemented': hits only in Section 4, p. 5).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "The ridge-regression two-stage baseline of Section 4 runs on pyepo. Figure 1 may too, but this is not stated."
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "The history of a mean squared loss (left) and a relative regret (right) for a shortest path problem trained by ridge regression.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction (Figure 1 caption)"
+        },
+        "problem_origin": {
+          "value": "unclear",
+          "evidence_type": "absence",
+          "evidence": "No passage says where the graph or constraints of the Figure 1 shortest path problem come from (searched 'shortest path', 'graph', 'grid', 'network': the only instance-related hit is the CORA remark on p. 5, which concerns matching).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "The protocol asks for a quote on the origin of the constraint parameters. None exists for this experiment."
+        }
+      },
+      "note": "Teaser figure in the Introduction. Almost every field is unsupported for this experiment because the setup is never described. Metric fields are filled from the paper's only definitions (Eq. 2 and Eq. 13) and flagged."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "utility (objective coefficient) vector c of the knapsack items",
+          "evidence_type": "quote",
+          "evidence": "The utility vector of each item c is generated according to the polynomial model in Eq. (12).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "Section 4 (p. 5) states that a linear model f(z; Theta) = z Theta is used to predict a coefficient vector. That sentence is not quoted because the extracted text drops the 'ffi' ligature."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "Formally, the {0, 1}-knapsack problem is formulated as follows: :: maximize_x c^T x subject to w^T x <= W, x_i in {0,1} for all i (Eq. 8); c is the predicted utility vector, while the weights w and capacity W are known",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 4,
+          "section": "3.3"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the {0, 1}-knapsack problem is formulated as follows: :: maximize_x c^T x (Eq. 8a), linear in the predicted utility vector c for each fixed x",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 4,
+          "section": "3.3"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "For all experiments, we set the number of training samples as N = 1000 and the number of test samples as N = 1000.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Next, we provide the synthetic data generation process for the optimization problems to be solved.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "is a multiplicative noise term that is sampled from the uniform distribution on",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "The noise is uniform on [1 - eps_bar, 1 + eps_bar] 'for some constant parameter eps_bar > 0'. The numeric value of eps_bar is never reported. 'stochastic' rests on the stated eps_bar > 0. See judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13); c is the instance's generated cost vector (noise included) and x*(c) its optimal solution",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3",
+          "note": "Section 4.2 (p. 5) says the stored optimal solutions are those of the problem with the generated c_i, and Section 2 (p. 2) calls c_i the true cost vector realized for covariate z_i."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "quote",
+          "evidence": "we report the average and standard deviation of the relative regret.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.3",
+          "note": "Eq. (13) is a per-instance ratio. The average is taken over the dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "In this numerical experiment, especially for a maximization problem, we consider relative regret as a performance measure.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3"
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "evidence_type": "absence",
+          "evidence": "Searched the paper for 'seed', 'trial', 'replicat', 'repeat', 'independent': no statement of repeated experiments ('repeat' occurs once, p. 4, about the cutting-plane loop; 'run' once, p. 5, about the hardware). Sections 4.2-4.4 were read in full. Section 4.2 describes constructing one dataset, and Section 4.3 says the average and standard deviation are taken over that dataset.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.3",
+          "note": "Inferred from the absence of any replication statement. The error bands are over instances, not runs. 'unknown' is the alternative reading; see judgment_calls."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "each element of the cost vector is generated as per the following model: :: c_j = (5 / 3.5^deg) * [ ((1/sqrt(d)) (B* z)_j + 3)^deg + 1 ] * eps_j (Eq. 12), with eps_j uniform on [1 - eps_bar, 1 + eps_bar]",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "With deg in {2, 4} (even) the bracket is at least 1, so utilities are positive whenever eps_bar < 1, and the maximization optimum is then positive. eps_bar is not reported, so this assumes eps_bar < 1."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G shortest path",
+          "evidence_type": "quote",
+          "evidence": "following the synthetic data generation process studied in [Elmachtoub and Grigas, 2022].",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4",
+          "note": "The paper attributes the process only to Elmachtoub and Grigas (2022) and calls it 'the polynomial model' (Eq. 12). It is matched here to the polynomial-kernel (shortest path) generator of that paper, applied to knapsack utilities. From recollection of the pyepo library, not from the paper, Eq. (12)'s 5/3.5^deg prefactor and the weight range 300-799 divided by 100 resemble pyepo's knapsack generator. See judgment_calls."
+        },
+        "generator_change": {
+          "value": "unclear",
+          "evidence_type": "equation",
+          "evidence": "each element of the cost vector is generated as per the following model: :: c_j = (5 / 3.5^deg) * [ ((1/sqrt(d)) (B* z)_j + 3)^deg + 1 ] * eps_j (Eq. 12)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "The generator is re-described in the paper's own notation, with a 5/3.5^deg prefactor. Whether it is identical to the cited source cannot be told from the paper. Not resolved, per protocol."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the noise half-width eps_bar; whether B* and the item weights are drawn once or per instance; random seed)",
+          "evidence_type": "absence",
+          "evidence": "Read Section 4.2 in full. d = 5, n = 20, W = 30, the weight distribution, the Bernoulli(0.5) entries of B*, N = 1000 and deg in {2, 4} are given. The noise parameter appears only as 'for some constant parameter' greater than 0, with no numeric value anywhere in the paper (searched 'noise', 'Unif', 'uniform').",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2"
+        },
+        "results_reported_as": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "Relative regrets (average and standard deviation) on test data at the",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 7,
+          "section": "Table 2 caption",
+          "note": "The comparison with the baseline methods is plot only (Figure 2a, 2b). Table 2 tabulates relative regret only for the proposed method (M in {1, 2, 5, 10}, three norms, epoch 10) and does not state which deg it uses. Table 1 is computational time only."
+        },
+        "reported_precision": {
+          "value": "3 significant figures in scientific notation (e.g. 9.80e-02, i.e. 0.0001; 1.02e-01, i.e. 0.001)",
+          "evidence_type": "quote",
+          "evidence": "Relative regrets (average and standard deviation) on test data at the",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 7,
+          "section": "Table 2 caption",
+          "note": "Precision read from the Table 2 entries. It applies only to the proposed method's rows."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "We implemented all the existing methods by using the pyepo package [Tang and Khalil, 2024] and trained all the methods for 100 number of epochs with the full batch size.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4",
+          "note": "Stated for the existing (baseline) methods. The paper does not say whether the data generation or the proposed method uses pyepo."
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "we consider the {0, 1}-knapsack problem formulated in Eq. (8) and the diverse bipartite matching problem",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 4,
+          "section": "4"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "the number of items as n = 20, and the maximum capacity of the knapsack as W = 30",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "The next sentences on p. 5 say the item weights are generated as the floor of u_i/100 with u_i uniform on {300, ..., 799}."
+        }
+      },
+      "note": "Figure 2 panels (a) and (b), plus Table 2. Table 2 does not say which polynomial degree it was run with."
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "reward matrix c (objective coefficients) of the diverse bipartite matching problem",
+          "evidence_type": "quote",
+          "evidence": "the reward matrix c is generated according to the polynomial model in Eq. (12).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "Section 4 (p. 5) states that a linear model f(z; Theta) = z Theta is used to predict a coefficient vector. That sentence is not quoted because the extracted text drops the 'ffi' ligature."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "This problem is formulated as the following integer programming problem: :: maximize_x sum_{i in N1} sum_{j in N2} c_{i,j} x_{i,j} subject to x in X(m, p, q) (Eq. 11); c is the predicted reward matrix and the feasible set does not depend on c",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "This problem is formulated as the following integer programming problem: :: maximize_x sum_{i in N1} sum_{j in N2} c_{i,j} x_{i,j} (Eq. 11a), linear in the predicted rewards for each fixed x",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "For all experiments, we set the number of training samples as N = 1000 and the number of test samples as N = 1000.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Note that the original bipartite matching problem [Ferber et al., 2020] is formulated on graphs sampled from the CORA citation network dataset [Sen et al., 2008], but we consider the synthetic data generation process because the size of the original optimization problem is large",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "is a multiplicative noise term that is sampled from the uniform distribution on",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "The noise is uniform on [1 - eps_bar, 1 + eps_bar] 'for some constant parameter eps_bar > 0'. The numeric value of eps_bar is never reported. 'stochastic' rests on the stated eps_bar > 0. See judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13); c is the instance's generated reward vector (noise included) and x*(c) its optimal solution",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3",
+          "note": "Section 4.2 (p. 5) says the stored optimal solutions are those of the problem with the generated c_i, and Section 2 (p. 2) calls c_i the true cost vector realized for covariate z_i."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "quote",
+          "evidence": "we report the average and standard deviation of the relative regret.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.3",
+          "note": "Eq. (13) is a per-instance ratio. The average is taken over the dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "especially for a maximization problem, we consider relative regret :: Rel-Regret(c_hat; c) := (c^T x*(c) - c^T x*(c_hat)) / (c^T x*(c)) (Eq. 13)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "In this numerical experiment, especially for a maximization problem, we consider relative regret as a performance measure.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.3",
+          "note": "Eq. (11a) on p. 5 is also written as a maximization."
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "evidence_type": "absence",
+          "evidence": "Searched the paper for 'seed', 'trial', 'replicat', 'repeat', 'independent': no statement of repeated experiments ('repeat' occurs once, p. 4, about the cutting-plane loop; 'run' once, p. 5, about the hardware). Sections 4.2-4.4 were read in full. Section 4.2 describes constructing one dataset, and Section 4.3 says the average and standard deviation are taken over that dataset.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.3",
+          "note": "Inferred from the absence of any replication statement. The error bands are over instances, not runs. 'unknown' is the alternative reading; see judgment_calls."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "each element of the cost vector is generated as per the following model: :: c_j = (5 / 3.5^deg) * [ ((1/sqrt(d)) (B* z)_j + 3)^deg + 1 ] * eps_j (Eq. 12), with eps_j uniform on [1 - eps_bar, 1 + eps_bar]",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "With deg in {2, 4} (even) the bracket is at least 1, so rewards are positive whenever eps_bar < 1, and the maximization optimum is then non-negative. eps_bar is not reported, so this assumes eps_bar < 1."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G shortest path",
+          "evidence_type": "quote",
+          "evidence": "following the synthetic data generation process studied in [Elmachtoub and Grigas, 2022].",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4",
+          "note": "The paper attributes the process only to Elmachtoub and Grigas (2022) and calls it 'the polynomial model' (Eq. 12). It is matched here to the polynomial-kernel (shortest path) generator of that paper, applied to the matching reward matrix. The matching problem itself is adapted from Ferber et al. (2020), whose CORA-based data are explicitly not used. See judgment_calls."
+        },
+        "generator_change": {
+          "value": "unclear",
+          "evidence_type": "equation",
+          "evidence": "each element of the cost vector is generated as per the following model: :: c_j = (5 / 3.5^deg) * [ ((1/sqrt(d)) (B* z)_j + 3)^deg + 1 ] * eps_j (Eq. 12)",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "The generator is re-described in the paper's own notation, with a 5/3.5^deg prefactor. Whether it is identical to the cited source cannot be told from the paper. Not resolved, per protocol."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the noise half-width eps_bar; the binary matrix m and how it is generated; the explicit diversity constraints, deferred to Ferber et al. 2020; whether B* is drawn once; random seed)",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 4.1 and 4.2 in full. d = 5, |N1| = |N2| = 5, p = q = 0.25, N = 1000 and deg in {2, 4} are given. The noise parameter has no numeric value anywhere in the paper (searched 'noise', 'uniform'). No statement says how the binary matrix m is obtained once the CORA graphs are dropped. The formal constraints are referred to Ferber et al. (2020).",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.1-4.2"
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "In Figure 2, we show the history of an average of relative regret in Eq. (13) for each method",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 6,
+          "section": "4.4",
+          "note": "Figure 2 panels (c) and (d). Table 1's matching row reports computational time only, and Table 2 covers knapsack only."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports relative regret for the matching problem. Table 1 (p. 7) gives only computational time per epoch, and Table 2 (p. 7) is knapsack only.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 7,
+          "section": "Tables 1-2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "We implemented all the existing methods by using the pyepo package [Tang and Khalil, 2024] and trained all the methods for 100 number of epochs with the full batch size.",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4",
+          "note": "Stated for the existing (baseline) methods. The paper does not say whether the data generation or the proposed method uses pyepo."
+        },
+        "problem_type": {
+          "value": "matching or assignment",
+          "evidence_type": "quote",
+          "evidence": "we consider the {0, 1}-knapsack problem formulated in Eq. (8) and the diverse bipartite matching problem",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 4,
+          "section": "4"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Note that the original bipartite matching problem [Ferber et al., 2020] is formulated on graphs sampled from the CORA citation network dataset [Sen et al., 2008], but we consider the synthetic data generation process because the size of the original optimization problem is large",
+          "pdf_file": "SW0220_main.pdf",
+          "page": 5,
+          "section": "4.2",
+          "note": "Sizes (5 by 5 nodes) and proportions (p = q = 0.25) are set by the authors. The source of the binary matrix m in the diversity constraints is not stated once the CORA graphs are dropped."
+        }
+      },
+      "note": "Figure 2 panels (c) and (d). No table reports the regret for this problem."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "other (training epochs)",
+      "parameter_quote": {
+        "value": "Epochs",
+        "evidence_type": "quote",
+        "evidence": "The history of a mean squared loss (left) and a relative regret (right) for a shortest path problem trained by ridge regression.",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 1,
+        "section": "1 Introduction (Figure 1 caption)",
+        "note": "'Epochs' is the printed x-axis label of Figure 1 (0 to 100)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Learning curve, not a parameter varied across separate runs. Recorded because the paper's trend claims run along it. See judgment_calls."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "As for existing methods, we employed a ridge regression as a two-stage approach (2s), smart predict-then-optimize (spo+)",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 5,
+        "section": "4",
+        "note": "Figure 2a, 2b legends: 2s, spo+, ltr_pairwise, ltr_listwise, nce, dbb, pfy, proposed (l1 norm)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "The history of relative regret for the {0, 1}-knapsack problem with a polynomial degree deg ∈ {2, 4} (2a, 2b)",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 6,
+        "section": "Figure 2 caption"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "is generated from a polynomial mapping from the covariates with additional noise",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 5,
+        "section": "4.2",
+        "note": "The authors present deg as the degree of the polynomial mapping from covariates to costs. The noise is described as a separate multiplicative term."
+      },
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "M",
+        "evidence_type": "quote",
+        "evidence": "Table 2 presents the mean and standard deviation of the relative regret, and the computational time per epoch for the proposed method with M set to 1, 2, 5, and 10.",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 6,
+        "section": "4.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 2, knapsack only, test data at epoch 10 (T = 10). The polynomial degree used is not stated."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "∥·∥",
+        "evidence_type": "quote",
+        "evidence": "Algorithm 1 with IOP",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 7,
+        "section": "Table 2 header",
+        "note": "The variation over the norm of the inverse problem (l1, l2, l-infinity) is introduced only by the column headers of Table 2. The short quote is the symbol-free part of those headers. No prose passage introduces it."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Relative regret under the three norms is tabulated for knapsack only (Table 2). Figure 2 uses the l1 norm for knapsack."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "other (training epochs)",
+      "parameter_quote": {
+        "value": "Epochs",
+        "evidence_type": "quote",
+        "evidence": "In Figure 2, we show the history of an average of relative regret in Eq. (13) for each method",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 6,
+        "section": "4.4",
+        "note": "'Epochs' is the printed x-axis label of Figure 2 (0 to 100)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Learning curve. See S1 note and judgment_calls."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "As for existing methods, we employed a ridge regression as a two-stage approach (2s), smart predict-then-optimize (spo+)",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 5,
+        "section": "4",
+        "note": "Figure 2c, 2d legends: 2s, spo+, ltr_pairwise, ltr_listwise, nce, dbb, pfy, proposed (l-infinity norm)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E3",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "bipartite matching problem with a polynomial degree deg ∈ {2, 4} (2c, 2d)",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 6,
+        "section": "Figure 2 caption"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "is generated from a polynomial mapping from the covariates with additional noise",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 5,
+        "section": "4.2",
+        "note": "The authors present deg as the degree of the polynomial mapping from covariates to costs. The noise is described as a separate multiplicative term."
+      },
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E3",
+      "axis": "other (training epochs)",
+      "parameter_quote": {
+        "value": "Epochs",
+        "evidence_type": "quote",
+        "evidence": "In Figure 2, we show the history of an average of relative regret in Eq. (13) for each method",
+        "pdf_file": "SW0220_main.pdf",
+        "page": 6,
+        "section": "4.4",
+        "note": "'Epochs' is the printed x-axis label of Figure 2 (0 to 100)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Learning curve. See S1 note and judgment_calls."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "we apply the proposed method to multiple CIO problems and demonstrate that it performs comparably to or better than existing",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "multiple CIO problems",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Quote stops before 'predict-then-optimize methods, even without ground-truth unknown parameters' because that phrase is hyphenated across a line break in the PDF. The gap is stated qualitatively ('comparably to or better')."
+    },
+    {
+      "quote": "Figure 1 shows that such a typical two-stage framework fails to produce a high-quality decision.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 1,
+      "section": "1 Introduction",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The regret level in Figure 1 is read as poor decision quality, with no number stated. Marked proximal because it sits beside Figure 1, which is in the Introduction. See judgment_calls."
+    },
+    {
+      "quote": "Indeed, the regret on the test data (orange line) shows little improvement from the initial parameters.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 1,
+      "section": "1 Introduction",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "training epochs (Figure 1 x-axis)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "Trend along the learning curve. Marked proximal because it sits beside Figure 1. See judgment_calls."
+    },
+    {
+      "quote": "As a result, the model can be trained in fewer epochs compared to traditional methods.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 2,
+      "section": "1.1 Contributions",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "training epochs",
+      "links": [],
+      "sweep_links": [
+        "S1",
+        "S6",
+        "S9"
+      ],
+      "note": "Behaviour along the epoch axis (speed of convergence). All recorded epoch sweeps are cited, per the distal rule. S1 (E1) shows only ridge regression, so the claim does not really reach it."
+    },
+    {
+      "quote": "the performance is competitive with existing methods such as smart, predict-then-optimize",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 2,
+      "section": "1.1 Contributions",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "several contextual integer optimization problems",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Fragment of the third contribution. The pointer phrase is from the sentence just before it in the same item."
+    },
+    {
+      "quote": "As an overall trend, we can see that the proposed method shows a rapid decrease in relative regret in the early stages of learning compared to other predict-then-optimize methods.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "training epochs (Figure 2 x-axis)",
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S6",
+        "S9"
+      ]
+    },
+    {
+      "quote": "In addition, pfy shows good performance, but the results show unstable when deg = 2 for both problems.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg (polynomial degree)",
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S3",
+        "S8"
+      ],
+      "note": "Behaviour of one method tied to a value of the DGP parameter deg."
+    },
+    {
+      "quote": "Nevertheless, it is remarkable that the proposed method is competitive with the baseline methods.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative size of the gap ('competitive')."
+    },
+    {
+      "quote": "From Figure 2, we observe that the proposed method performs as well as or better than existing methods.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative size of the gap ('as well as or better')."
+    },
+    {
+      "quote": "Although the proposed method incurs several tens of times the computational cost compared to existing methods, it has the advantage of demonstrating high performance in the early stages of training, as shown in Figure 2.",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "training epochs (Figure 2 x-axis)",
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S6",
+        "S9"
+      ],
+      "note": "Only the second half (high performance in the early stages of training) reads the regret metric. The first half is about computational time (Table 1) and is not recorded as a separate claim."
+    },
+    {
+      "quote": "The results demonstrate that increasing the value of M does not",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 6,
+      "section": "4.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "M (number of perturbations in Algorithm 1)",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S4"
+      ],
+      "note": "Quote truncated because the following words contain ligatures that the extracted text drops. The sentence goes on to say that performance of the resulting model does not change significantly and that M = 1 is therefore enough for practical applications."
+    },
+    {
+      "quote": "we have demonstrated the effectiveness of the proposed method for several contextual inverse optimization problems, and the results imply that the performance of the proposed method is competitive with existing predict-then-optimize methods including SPO",
+      "pdf_file": "SW0220_main.pdf",
+      "page": 7,
+      "section": "6 Concluding Remarks",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "several contextual inverse optimization problems",
+      "axis": null,
+      "links": [],
+      "sweep_links": null
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "E1 metric fields (oracle, denominator, aggregation, metric_definition)",
+      "readings": "Reading A: 'relative regret' in Figure 1 is the metric the paper defines once, in Eq. (13), on top of the paper-wide regret of Eq. (2). That gives look-ahead, per-instance realized cost, mean of ratios, formula. Reading B: Eq. (13) is introduced for 'this numerical experiment' (Section 4) and for maximization, while the p. 1 prose for Figure 1 describes only an unnormalized difference from 'the true optimal value'. That gives oracle unknown, denominator not stated, aggregation unknown, definition partial.",
+      "pages": "1, 2, 5, 6",
+      "lean": "Reading A. The figure's axis and caption use the name 'relative regret', the plotted values (about 0.4-0.5) are consistent with a normalized quantity, and the paper has only one definition of that name. Each affected field carries a note."
+    },
+    {
+      "about": "E1 objective_in_prediction and optimization_sense",
+      "readings": "The Figure 1 problem is never formulated. 'affine' and 'minimize' are taken from it being a shortest path problem with a predicted coefficient vector. The alternative is 'unclear' and insufficient information, since the paper's general formulation (Eq. 1) and Eq. (13) are written for maximization.",
+      "pages": "1, 2, 5",
+      "lean": "affine / minimize, as intrinsic to a shortest path problem with predicted costs. Flagged because nothing in the paper states either."
+    },
+    {
+      "about": "Location of the two claims about Figure 1 (p. 1)",
+      "readings": "Distal: they are in the Introduction, which the vocabulary lists as distal; the pointer would be 'Figure 1'. Proximal: Figure 1 and its only discussion are in the Introduction, so these sentences are beside the results they read.",
+      "pages": "1",
+      "lean": "Proximal, linked to E1. Under either reading the claims resolve to E1 through Figure 1."
+    },
+    {
+      "about": "Training epochs recorded as a sweep (S1, S6, S9) and learning-curve statements typed (a)",
+      "readings": "Reading A: a learning curve is a presented variation of the epoch count, and sentences such as 'rapid decrease in relative regret in the early stages of learning' are behaviour along that axis, hence type (a). Reading B: epochs are training progress, not a varied parameter, so there is no sweep and these sentences are method comparisons within one setup (d1 or not claims).",
+      "pages": "1, 2, 6",
+      "lean": "Reading A, with axis 'other (training epochs)'. The convergence-speed statements are the paper's main empirical message, and type (a) requires a sweep to link to."
+    },
+    {
+      "about": "Generator identity for E2 and E3",
+      "readings": "The paper attributes Eq. (12) to Elmachtoub and Grigas (2022) without saying which of that paper's generators. The polynomial form matches the shortest path one, here applied to knapsack utilities and matching rewards and written with a 5/3.5^deg prefactor. From recollection of the pyepo library (not checked, not in the paper), the prefactor and the knapsack weight range resemble pyepo's knapsack generator, so 'PyEPO knapsack' is a possible value for E2. A third reading is 'functional form changed' relative to E&G because of the prefactor.",
+      "pages": "5",
+      "lean": "'E&G shortest path' with generator_change 'unclear', following the paper's own attribution and the protocol's instruction not to resolve a re-described generator."
+    },
+    {
+      "about": "y_given_x and optimal_value_can_change_sign for E2 and E3 when the noise half-width is unreported",
+      "readings": "The paper says the multiplicative noise is uniform on [1 - eps_bar, 1 + eps_bar] 'for some constant parameter eps_bar > 0' and never gives the value. Reading A: stochastic, as stated, and costs positive assuming eps_bar < 1. Reading B: unknown for both, since the value actually used (possibly effectively 0, or above 1) is not reported.",
+      "pages": "5",
+      "lean": "Reading A (stochastic; sign change 'no'), with the missing value listed under generator_specified."
+    },
+    {
+      "about": "summary_over_replications for E2 and E3",
+      "readings": "'single run': no seeds or repetitions are mentioned, one dataset is constructed, and the standard deviation is over dataset instances. 'unknown': the paper never says explicitly that there was one run.",
+      "pages": "5, 6",
+      "lean": "single run, as an absence-based inference. E1 is left 'unknown' because even the meaning of its bands is unstated."
+    },
+    {
+      "about": "'competitive' / 'as well as or better' / 'comparably' sentences typed d1",
+      "readings": "d1: they characterize the size of the gap between the proposed method and the baselines qualitatively. Not claims: they could be read as bare rankings within a fixed setup.",
+      "pages": "1, 2, 6, 7",
+      "lean": "d1, since 'comparable' is the protocol's own d1 example."
+    },
+    {
+      "about": "'fails to produce a high-quality decision' (p. 1) typed (c), interpreted",
+      "readings": "(c) interpreted: the regret level of the two-stage model is read as poor decision quality. Not a claim: no level is stated numerically and the sentence could be read as motivation.",
+      "pages": "1",
+      "lean": "(c), interpreted = yes, with a note."
+    },
+    {
+      "about": "Truncated quotes",
+      "readings": "Several quotes are deliberately cut short or replaced by a neighbouring passage. The PDF's extracted text drops 'fi'/'ffi' ligatures (e.g. in 'coefficient', 'significantly', 'defined') and loses hyphens at line breaks (e.g. 'predict-then-optimize' in the abstract), so full sentences containing them might fail the mechanical check.",
+      "pages": "1, 5, 6",
+      "lean": "Keep the ligature-free fragments. The missing words are paraphrased in the notes."
+    }
+  ],
+  "notes": "Table 1 (p. 7) reports only computational time per epoch, so no regret sweep over the norm is recorded for E3; the norm sweep on relative regret exists only for knapsack (Table 2, S5). Table 2 does not state the polynomial degree it was run with. A distal sentence in Section 3.1 (p. 3) says that setting M and sigma to 1 gives sufficiently high performance 'in Section 4'; it is not recorded as a claim because it cannot be quoted without ligature words. The proximal counterpart on M (p. 6) is recorded. Sigma is never varied in any figure or table, so no sweep is recorded for it. No frozen metric_name or metric_type is disputed.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01QCsrqc9w2PmeFJkXutfv4w",
+    "custom_id": "SW0220_p2_r5_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 11108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 32674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47814,
+      "output_tokens_details": {
+        "thinking_tokens": 29867
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary"
+    ],
+    "fragments_checked": 71,
+    "fragments_failed": 3
+  }
+}

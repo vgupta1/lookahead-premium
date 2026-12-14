@@ -1,0 +1,1629 @@
+{
+  "row_id": "SW0072",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0072_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep (policy head trained with APG); in the planner arm (Table 6) the desired next state as an offset to the current state; in the MPC arm (Tables 7, 8) world-model heads additionally predict imagined states and inverse-state displacements used to score candidate actions",
+          "evidence_type": "quote",
+          "evidence": "Unlike a policy, which selects an action without explicitly knowing the next state, the planner does not execute any actions.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "3.3",
+          "note": "The frozen experiment pools three method arms (policy, planner, MPC) whose networks predict different quantities; in all of them the output drives the executed action directly."
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "The three AWMs and the policy are implemented as four parallel heads on top of these features.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (AWM agent architecture)",
+          "note": "No downstream optimization problem takes predicted coefficients: the policy head outputs the action, the planner's predicted next state is converted to an action by closed-form inverse kinematics. The MPC arm scores imagined trajectories with a predicted quantity (inverse-state norm), which is the nearest thing to a predicted objective; see judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "The only objective the paper writes is this state-space loss. The predicted action enters through the simulator's nonlinear bicycle dynamics (p.3) and a squared norm. There is no decision objective that is affine in a predicted parameter; 'unclear' is the alternative reading, see judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction",
+          "note": "Closed-loop trajectory rollouts in a simulator; actions are chosen step by step and each state depends on earlier actions."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "Scenarios and expert (target) trajectories are real driving logs; only the ego-vehicle's own motion is simulated. Semi-synthetic is the alternative reading, see judgment_calls."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the expert trajectories are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets (the p.3 remark on WOMD's noisy state estimates describes the data, not a modification).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2 rule: the frozen metric_type is solution-distance, so oracle is set to 'not applicable'.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2 rule: the frozen metric_type is solution-distance, so denominator is set to 'not applicable'.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (Metrics)",
+          "note": "The paper states only the average over timesteps within a trajectory. How per-scenario ADEs are combined into the table value is not stated; a mean over test scenarios is presumed. See judgment_calls."
+        },
+        "metric_definition": null,
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "the expert (logged human driver) trajectory of the same scenario",
+          "evidence_type": "quote",
+          "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (Metrics)"
+        },
+        "optimization_sense": null,
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "quote",
+          "evidence": "The standard deviation of the ADE across 5 random seeds is",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "The quote is cut before the number (3.7 x 10^-4) to avoid special characters. The paper reports a standard deviation over 5 seeds for the Table 2 ADE but never says whether the tabled value is the mean over seeds or one run. Nothing is said about seeds for Tables 6, 7, 8."
+        },
+        "optimal_value_can_change_sign": null
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, on how training data was generated in general), 'noisy' (1 hit, p.3, on WOMD's state estimates). The paper also does not state the number of scenarios, the train/test split or the dataset version.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Tables 2, 6, 7, 8. Figure 4 shows qualitative planner trajectories only, no metric values."
+        },
+        "reported_precision": {
+          "value": "0.0001",
+          "evidence_type": "quote",
+          "evidence": "APG (ours) 1.8121 0.0669 0.0263",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 2",
+          "note": "Four decimals in Tables 2, 6, 7 and 8; ADE is in metres (unit given only in the Table 5 caption)."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator)",
+          "evidence_type": "quote",
+          "evidence": "For optimal control, we evaluate the policy head of our driving agent.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "Scenarios (other agents, road graph, expert trajectory) come from the public WOMD benchmark, itself recorded real driving; the vehicle dynamics are Waymax's bicycle model (p.3). 'real instance' is the alternative reading, see judgment_calls."
+        }
+      },
+      "note": "The paper is an autonomous-driving control paper, not a predict-then-optimize study; most decision-focused-learning fields fit only loosely. The frozen experiment pools the policy (Table 2), planner (Table 6) and MPC (Tables 7, 8) arms."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep (policy head trained with APG); in the planner arm (Table 6) the desired next state as an offset to the current state; in the MPC arm (Tables 7, 8) world-model heads additionally predict imagined states and inverse-state displacements used to score candidate actions",
+          "evidence_type": "quote",
+          "evidence": "Unlike a policy, which selects an action without explicitly knowing the next state, the planner does not execute any actions.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "3.3"
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "The three AWMs and the policy are implemented as four parallel heads on top of these features.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (AWM agent architecture)",
+          "note": "The network output drives the executed action directly; no optimization problem with predicted coefficients. See E1 and judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "Only objective written in the paper; the predicted action enters through nonlinear dynamics and a squared norm. See judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the targets are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An event rate of the realized trajectory is reported on its own; nothing is subtracted and no optimum is referenced."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A share of scenarios; no normalization by any cost, oracle value or reference policy."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)"
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "Defined only in its 'minimum' (multi-rollout) form; in the single-trajectory tables the one realized trajectory is the lowest-ADE one. How a collision is detected is not described (presumably the simulator's own check). 'partial' is a defensible alternative."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A collision rate; the column headers of Tables 2, 6, 7, 8 carry a down arrow next to 'overlap'."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched 'seed' (1 hit, p.5, about the ADE standard deviation only), 'standard deviation' (same single hit), 'average' and 'repeat' (no hit concerning repeated runs). Read Section 4 in full. Nothing says whether the overlap rates are from one run or averaged over runs.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "The metric is a proportion in [0, 1]; there is no oracle optimal value, and the quantity cannot be negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, unrelated). Number of scenarios, split and dataset version are not stated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Overlap column of Tables 2, 6, 7, 8."
+        },
+        "reported_precision": {
+          "value": "0.0001",
+          "evidence_type": "quote",
+          "evidence": "APG (ours) 1.8121 0.0669 0.0263",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator)",
+          "evidence_type": "quote",
+          "evidence": "For optimal control, we evaluate the policy head of our driving agent.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "See E1 and judgment_calls ('real instance' is the alternative)."
+        }
+      },
+      "note": "Same runs as E1, overlap column. The frozen metric_type 'regret-style' is kept; the metric is an event rate with no oracle, see judgment_calls."
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep (policy head trained with APG); in the planner arm (Table 6) the desired next state as an offset to the current state; in the MPC arm (Tables 7, 8) world-model heads additionally predict imagined states and inverse-state displacements used to score candidate actions",
+          "evidence_type": "quote",
+          "evidence": "Unlike a policy, which selects an action without explicitly knowing the next state, the planner does not execute any actions.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "3.3"
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "The three AWMs and the policy are implemented as four parallel heads on top of these features.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (AWM agent architecture)",
+          "note": "The network output drives the executed action directly; no optimization problem with predicted coefficients. See E1 and judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "Only objective written in the paper; the predicted action enters through nonlinear dynamics and a squared norm. See judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the targets are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An event rate of the realized trajectory is reported on its own; nothing is subtracted and no optimum is referenced."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A share of scenarios; no normalization by any cost, oracle value or reference policy."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)"
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "Defined only in its 'minimum' (multi-rollout) form; in the single-trajectory tables the one realized trajectory is the lowest-ADE one. How an offroad event is detected is not described. 'partial' is a defensible alternative."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An offroad-event rate; the column headers of Tables 2, 6, 7, 8 carry a down arrow next to 'offroad'."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched 'seed' (1 hit, p.5, about the ADE standard deviation only), 'standard deviation' (same single hit), 'average' and 'repeat' (no hit concerning repeated runs). Read Section 4 in full. Nothing says whether the offroad rates are from one run or averaged over runs.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "The metric is a proportion in [0, 1]; there is no oracle optimal value, and the quantity cannot be negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, unrelated). Number of scenarios, split and dataset version are not stated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Offroad column of Tables 2, 6, 7, 8."
+        },
+        "reported_precision": {
+          "value": "0.0001",
+          "evidence_type": "quote",
+          "evidence": "APG (ours) 1.8121 0.0669 0.0263",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator)",
+          "evidence_type": "quote",
+          "evidence": "For optimal control, we evaluate the policy head of our driving agent.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "See E1 and judgment_calls ('real instance' is the alternative)."
+        }
+      },
+      "note": "Same runs as E1, offroad column. The frozen metric_type 'regret-style' is kept; the metric is an event rate with no oracle, see judgment_calls."
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep, sampled from a stochastic policy parametrized as a Gaussian mixture (no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "we sample the action from only that Gaussian, whose mean will bring the agent closest to the next expert state.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "The policy outputs the action directly; there is no optimization problem with predicted coefficients."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "Only objective written in the paper; the predicted action enters through nonlinear dynamics and a squared norm. See judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the expert trajectories are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2 rule: the frozen metric_type is solution-distance, so oracle is set to 'not applicable'.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2 rule: the frozen metric_type is solution-distance, so denominator is set to 'not applicable'.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "Per scenario: the minimum over rollouts of the per-trajectory average displacement over timesteps (ADE defined on p.4). How per-scenario values are combined into the table value is not stated; a mean over scenarios is presumed. See judgment_calls."
+        },
+        "metric_definition": null,
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "the expert (logged human driver) trajectory of the same scenario",
+          "evidence_type": "quote",
+          "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 4,
+          "section": "4 Experiments (Metrics)",
+          "note": "The Table 3 caption (p.5) calls the same reference 'the historic one'."
+        },
+        "optimization_sense": null,
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched 'seed' (1 hit, p.5, in the paragraph on the route-conditioned Table 2 experiment), 'standard deviation' (same single hit), 'average' and 'repeat' (no hit concerning repeated runs). Read Section 4 in full. Nothing says whether Table 3 or Table 4 values are from one training run or averaged.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "optimal_value_can_change_sign": null
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, unrelated). Number of scenarios, split and dataset version are not stated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Tables 3 and 4."
+        },
+        "reported_precision": {
+          "value": "0.0001 (Table 3); 0.001 (Table 4)",
+          "evidence_type": "quote",
+          "evidence": "32 1.1414 0.0840 0.1030",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 3",
+          "note": "Table 4 prints three decimals (1.141 for the same 32-rollout value)."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator, no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "See E1 and judgment_calls ('real instance' is the alternative)."
+        }
+      },
+      "note": "No-route-conditioning experiment; best of N sampled trajectories. Table 4 compares the 32-rollout value with numbers from multi-agent Sim Agents methods under a different setup, as the paper itself says."
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep, sampled from a stochastic policy parametrized as a Gaussian mixture (no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "we sample the action from only that Gaussian, whose mean will bring the agent closest to the next expert state.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "The policy outputs the action directly; there is no optimization problem with predicted coefficients."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "Only objective written in the paper; see judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the targets are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An event rate on the lowest-ADE trajectory is reported on its own; nothing is subtracted and no optimum is referenced."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A share of scenarios; no normalization by any cost, oracle value or reference policy."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)"
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "How a collision is detected is not described (presumably the simulator's own check); 'partial' is a defensible alternative."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A collision rate; the Table 3 header carries a down arrow next to 'min overlap'."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched 'seed' (1 hit, p.5, about the Table 2 ADE only), 'standard deviation' (same single hit), 'average' and 'repeat' (no hit concerning repeated runs). Read Section 4 in full. Nothing says whether Table 3 values are from one run or averaged.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "The metric is a proportion in [0, 1]; there is no oracle optimal value, and the quantity cannot be negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, unrelated). Number of scenarios, split and dataset version are not stated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Min overlap column of Table 3."
+        },
+        "reported_precision": {
+          "value": "0.0001",
+          "evidence_type": "quote",
+          "evidence": "32 1.1414 0.0840 0.1030",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator, no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "See E1 and judgment_calls ('real instance' is the alternative)."
+        }
+      },
+      "note": "Same runs as E4, min overlap column of Table 3. Frozen metric_type 'regret-style' kept; see judgment_calls."
+    },
+    {
+      "experiment_id": "E6",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the ego-vehicle's action at each timestep, sampled from a stochastic policy parametrized as a Gaussian mixture (no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "we sample the action from only that Gaussian, whose mean will bring the agent closest to the next expert state.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "prediction_role": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "The policy outputs the action directly; there is no optimization problem with predicted coefficients."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "produces a loss, whose gradient is backpropagated through the simulator and back to the policy: :: min_theta || Sim(s_t, pi_theta(s_t)) - s^hat_{t+1} ||_2^2   (Eqn. 1)",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 3,
+          "section": "3.1",
+          "note": "Only objective written in the paper; see judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "To learn an optimal policy, APG repeatedly rolls out a trajectory from the current policy, and supervises it with a reference expert one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 1,
+          "section": "1 Introduction"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read all 9 pages: no statement that the targets are a fixed function of the agent's inputs, and no passage in which the paper modifies WOMD targets.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An event rate on the lowest-ADE trajectory is reported on its own; nothing is subtracted and no optimum is referenced."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "A share of scenarios; no normalization by any cost, oracle value or reference policy."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)"
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "How an offroad event is detected is not described (presumably the simulator's own check); 'partial' is a defensible alternative."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "An offroad-event rate; the Table 3 header carries a down arrow next to 'min offroad'."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched 'seed' (1 hit, p.5, about the Table 2 ADE only), 'standard deviation' (same single hit), 'average' and 'repeat' (no hit concerning repeated runs). Read Section 4 in full. Nothing says whether Table 3 values are from one run or averaged.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4 Experiments (Metrics)",
+          "note": "The metric is a proportion in [0, 1]; there is no oracle optimal value, and the quantity cannot be negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "There is no data generator: the experiment replays real WOMD scenarios in Waymax. Read Sections 3-4 in full; searched 'synthetic' (0 hits), 'generat' (1 hit, p.4, unrelated). Number of scenarios, split and dataset version are not stated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Field does not really apply to real data; 'no' recorded as the closest closed value."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1",
+          "note": "Min offroad column of Table 3."
+        },
+        "reported_precision": {
+          "value": "0.0001",
+          "evidence_type": "quote",
+          "evidence": "32 1.1414 0.0840 0.1030",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (Waymax simulator)",
+          "evidence_type": "quote",
+          "evidence": "In our experiments we use the Waymax (Gulino et al. 2024) autonomous driving simulator, which is fully differentiable, vectorizable, functional in design, and GPU-accelerated.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction"
+        },
+        "problem_type": {
+          "value": "other (closed-loop ego-vehicle trajectory control in a driving simulator, no route conditioning)",
+          "evidence_type": "quote",
+          "evidence": "Here we realize multiple trajectories from the stochastic policy and report the best one.",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 5,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+          "pdf_file": "SW0072_main.pdf",
+          "page": 2,
+          "section": "1 Introduction",
+          "note": "See E1 and judgment_calls ('real instance' is the alternative)."
+        }
+      },
+      "note": "Same runs as E4, min offroad column of Table 3. Frozen metric_type 'regret-style' kept; see judgment_calls."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "our APG implementation outperforms RL, behavior cloning, sequence prediction methods, as well as the previous APG baseline.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "Table 2 caption"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Covers Table 2 (DQN, BC, Wayformer, APG previous, APG ours) and Table 6 (APG previous vs. planner), both comparisons among methods in the same route-conditioned setup."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rewards",
+        "evidence_type": "quote",
+        "evidence": "In Table 7 we evaluate a model-predictive control setting (described next) where the agent selects those actions to execute that have the lowest predicted inverse state norm.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 7: three scoring signals for MPC action selection (negative distance to next log state, positive distance, negative norm of inverse state)."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 8, column 'Rollouts, (top-k)': 1 (1), 4 (1), 8 (3), 12 (4). The top-k value changes together with the rollout count, and the grid with future steps is not fully crossed."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Future steps",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 8: 1, 10, 20 future steps (10 vs. 20 at 8 and at 12 rollouts)."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "our APG implementation outperforms RL, behavior cloning, sequence prediction methods, as well as the previous APG baseline.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "Table 2 caption"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Overlap column of Tables 2 and 6."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rewards",
+        "evidence_type": "quote",
+        "evidence": "In Table 7 we evaluate a model-predictive control setting (described next) where the agent selects those actions to execute that have the lowest predicted inverse state norm.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Overlap column of Table 7."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Overlap column of Table 8; top-k changes together with the rollout count."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Future steps",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Overlap column of Table 8."
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "our APG implementation outperforms RL, behavior cloning, sequence prediction methods, as well as the previous APG baseline.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "Table 2 caption"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Offroad column of Tables 2 and 6."
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rewards",
+        "evidence_type": "quote",
+        "evidence": "In Table 7 we evaluate a model-predictive control setting (described next) where the agent selects those actions to execute that have the lowest predicted inverse state norm.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Offroad column of Table 7."
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Offroad column of Table 8; top-k changes together with the rollout count."
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "Future steps",
+        "evidence_type": "quote",
+        "evidence": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 7,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Offroad column of Table 8."
+    },
+    {
+      "sweep_id": "S13",
+      "experiment_id": "E4",
+      "axis": "other (evaluation protocol: number of trajectories sampled from the policy, best one reported)",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 3: 1, 4, 16, 32 rollouts. This is the N in best-of-N evaluation, not a learning-method hyperparameter; 'method or hyperparameter' is the alternative axis, see judgment_calls."
+    },
+    {
+      "sweep_id": "S14",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "All methods report the best of 32 modes. Ours is evaluated only on the ego-agent.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "Table 4 caption"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 4: APG (ours) vs. five Waymo Sim Agents challenge methods; the paper says the experimental setups differ (multi-agent vs. ego-only)."
+    },
+    {
+      "sweep_id": "S15",
+      "experiment_id": "E5",
+      "axis": "other (evaluation protocol: number of trajectories sampled from the policy, best one reported)",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Min overlap column of Table 3."
+    },
+    {
+      "sweep_id": "S16",
+      "experiment_id": "E6",
+      "axis": "other (evaluation protocol: number of trajectories sampled from the policy, best one reported)",
+      "parameter_quote": {
+        "value": "Rollouts",
+        "evidence_type": "quote",
+        "evidence": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Min offroad column of Table 3."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 5,
+      "section": "4.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "No number is stated; the level of ADE in Table 2 is read qualitatively as 'accurate'. Borderline, see judgment_calls."
+    },
+    {
+      "quote": "Compared to the previous APG baseline (Nachkov, Paudel, and Van Gool 2025), our training procedure improves ADE by 9%.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 5,
+      "section": "4.1",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Relative gap between APG (ours) 1.8121 and APG (previous) 2.0083 in Table 2."
+    },
+    {
+      "quote": "Table 3 shows that as the number of trajectories rolled out increases, the best one improves in performance.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 5,
+      "section": "4.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of rollouts (trajectories sampled from the policy; best one reported)",
+      "links": [
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "sweep_links": [
+        "S13",
+        "S15",
+        "S16"
+      ],
+      "note": "'Performance' is generic; all three Table 3 columns (min ADE, min overlap, min offroad) are linked."
+    },
+    {
+      "quote": "The more trajectories we sample, the closer is one of them to the historic one",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 5,
+      "section": "Table 3 caption",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of rollouts (trajectories sampled from the policy; best one reported)",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S13"
+      ],
+      "note": "Quote cut mid-sentence before a typographic apostrophe; the sentence continues by saying this means the agent learns action distributions similar to the human expert's. Restates the body-text trend for min ADE."
+    },
+    {
+      "quote": "our APG implementation is competitive to SOTA methods, though differences in the experimental setup limit perfect comparison.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 5,
+      "section": "Table 4 caption",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative size ('competitive') of the min ADE gap to the Sim Agents methods in Table 4. The body text (p.5) repeats it as 'very competitive'."
+    },
+    {
+      "quote": "Table 6 shows that obtaining an optimal planner using a differentiable environment results in strong performance, improving over the baseline APG method on all metrics.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 6,
+      "section": "4.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "No number stated; the level is read as 'strong performance'. The second half is a ranking with no size and is not recorded separately. Borderline, see judgment_calls."
+    },
+    {
+      "quote": "Results show this setup is as accurate as when using the distance to the next log-state, which validates that the inverse state prediction can be used to select the right actions.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 7,
+      "section": "4.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "'As accurate as' read as an ADE statement (Table 7: 1.8138 vs. 1.8136). Table 7's overlap and offroad columns (E2, E3) are also near-identical across rows."
+    },
+    {
+      "quote": "predictions from the inverse state estimation (last row) can be as useful as the explicit rewards for action selection.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 7,
+      "section": "Table 7 caption",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Caption restatement of the previous claim; 'useful' is generic, so all three Table 7 columns are linked."
+    },
+    {
+      "quote": "Increasing the number of imagined trajectories (rollouts) and their lengths (future steps) improves performance compared to the reactive single-rollout case.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 7,
+      "section": "4.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of imagined rollouts and number of future steps in test-time MPC",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S3",
+        "S4",
+        "S7",
+        "S8",
+        "S11",
+        "S12"
+      ],
+      "note": "'Performance' is generic; all three Table 8 columns are linked."
+    },
+    {
+      "quote": "Imagining 8 possible futures for the next 1 second (at 10 timesteps per second) improves over the reactive setting by about 10%.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 7,
+      "section": "4.2",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The metric is not named. In Table 8, about 10% matches ADE for 8 (3) rollouts at 20 future steps (3.2179 vs. 3.5883), which is 2 seconds, not the 1 second stated; at 10 steps the ADE gap is about 3%. Linked to E1 on that basis. See judgment_calls."
+    },
+    {
+      "quote": "increasing the imagined rollouts improves results.",
+      "pdf_file": "SW0072_main.pdf",
+      "page": 7,
+      "section": "Table 8 caption",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of imagined rollouts in test-time MPC",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S3",
+        "S7",
+        "S11"
+      ],
+      "note": "Caption 'Takeaway' restating the body-text trend."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "Fit of the paper to the extraction schema",
+      "readings": "(1) The paper is an autonomous-driving control and world-modelling paper with no predict-then-optimize structure, so prediction_role is 'none' and most decision-focused fields are filled only by analogy. (2) The MPC arm (Tables 7, 8) could be read as predicting an objective, since predicted inverse-state norms score imagined trajectories.",
+      "pages": "3-4, 7",
+      "lean": "Reading (1). The scoring in MPC is a learned heuristic inside the method, not predicted coefficients of a stated optimization problem."
+    },
+    {
+      "about": "objective_in_prediction: 'not affine' vs 'unclear'",
+      "readings": "(1) 'not affine': the only objective written (Eqn. 1) is a squared state error after the action passes through nonlinear bicycle dynamics. (2) 'unclear': the field presupposes a decision objective with a predicted parameter, and none exists here because the predicted quantity is the decision itself.",
+      "pages": "3",
+      "lean": "'not affine', with the caveat recorded in the field note. Either value keeps the paper out of the affine class."
+    },
+    {
+      "about": "Frozen metric_type 'regret-style' for overlap and offroad rates (E2, E3, E5, E6)",
+      "readings": "(1) Keep 'regret-style' as frozen: a cost-like rate of bad events. (2) Neither type fits: it is not a regret, not an objective value of an optimization problem, and not a distance to a reference decision.",
+      "pages": "5",
+      "lean": "Carried on with the frozen value; filled oracle = none, denominator = none, aggregation = indicators. I think reading (2) is closer to the truth."
+    },
+    {
+      "about": "Aggregation of ADE and min ADE across scenarios (E1, E4)",
+      "readings": "(1) 'mean': the paper defines ADE as an average over timesteps, and the table value is presumably a mean over test scenarios. (2) 'unknown': the across-scenario aggregation is never stated.",
+      "pages": "4-5",
+      "lean": "'mean', with the gap flagged in the field note."
+    },
+    {
+      "about": "summary_over_replications for E1",
+      "readings": "(1) 'unknown': the paper gives a standard deviation of ADE over 5 seeds but never says the tabled value is a mean over them. (2) 'mean': reporting a standard deviation over 5 seeds suggests the tabled value is their mean.",
+      "pages": "5",
+      "lean": "'unknown'. The statement covers only the Table 2 ADE, and nothing is said for Tables 6-8 or for the other metrics."
+    },
+    {
+      "about": "data_provenance: real vs semi-synthetic",
+      "readings": "(1) 'real': scenarios, other agents and expert target trajectories are recorded driving logs. (2) 'semi-synthetic': the ego-vehicle's motion is produced by a simulator with a bicycle model, so evaluated trajectories are simulated on a real base.",
+      "pages": "2-3",
+      "lean": "'real'. The targets are not manufactured; only the evaluated decisions are simulated."
+    },
+    {
+      "about": "problem_origin: benchmark instance vs real instance",
+      "readings": "(1) 'benchmark instance': WOMD replayed in Waymax is a public benchmark and simulator library. (2) 'real instance': the scenarios are recorded real-world driving scenes.",
+      "pages": "2",
+      "lean": "'benchmark instance', because the paper takes the scenarios from a named public dataset and simulator rather than from its own application."
+    },
+    {
+      "about": "Axis of the Table 3 'Rollouts' sweep (S13, S15, S16)",
+      "readings": "(1) 'other': the number of sampled trajectories is the N of a best-of-N evaluation protocol, not a hyperparameter of the learning method. (2) 'method or hyperparameter': it is a test-time setting of the stochastic policy.",
+      "pages": "5",
+      "lean": "'other'. For Table 8 the rollouts and future steps are settings of the MPC action-selection procedure, so those are recorded as 'method or hyperparameter'."
+    },
+    {
+      "about": "One 'methods' sweep covering Tables 2 and 6",
+      "readings": "(1) One sweep per experiment: both tables compare methods in the same route-conditioned setup and share the 'APG (previous)' row. (2) Two sweeps, since the planner is a different head and the tables are presented separately.",
+      "pages": "5, 7",
+      "lean": "One sweep, following the rule that separate tables varying the same parameter are equivalent."
+    },
+    {
+      "about": "Qualitative level statements recorded as type (c)",
+      "readings": "(1) Record 'are accurate' (Table 2) and 'results in strong performance' (Table 6) as type (c), interpreted = yes, because they read a level as good in itself. (2) Do not record: no numeric level is stated, and the Table 6 sentence is otherwise a ranking without size.",
+      "pages": "5-6",
+      "lean": "Recorded, with notes, so the later code can filter them."
+    },
+    {
+      "about": "'improves over the reactive setting by about 10%' (Table 8)",
+      "readings": "(1) d2 linked to E1: a relative gap between two MPC settings. The figure matches ADE at 20 future steps (10.3%), not the '1 second' (10 steps, about 3%) stated. (2) Also a type (a) trend claim along the rollouts or future-steps sweep. (3) Could refer to overlap or offroad (4.5% and 7.3% at 10 steps; 14% and 17% at 20 steps), neither of which matches 10% well.",
+      "pages": "7",
+      "lean": "d2 only, linked to E1; the preceding sentence already carries the trend claim."
+    },
+    {
+      "about": "Claims about Table 5 (relative odometry)",
+      "readings": "(1) Not recorded: Table 5's 'ADE' is imagined vs. realized trajectory, a prediction metric outside the frozen experiments, so its claims (p.6 'the odometry is accurate', Table 5 caption on scaling with and without DiffSim) cannot be linked. (2) Record them unlinked.",
+      "pages": "6-7",
+      "lean": "Not recorded; they do not read results through any frozen experiment's metric."
+    },
+    {
+      "about": "Frozen enumeration: Table 8 inside E1-E3",
+      "readings": "(1) Keep as frozen. (2) Table 8's ADEs (3.2-3.6) differ sharply from Tables 2, 6, 7 (1.8-2.0) despite the stated expert-heading conditioning, suggesting an unstated setup difference that might justify a separate experiment.",
+      "pages": "5, 7",
+      "lean": "Carried on with the frozen list; flagged in pass 1 as well."
+    }
+  ],
+  "notes": "Verbatim quotes avoid words where the PDF text layer drops characters in fi/ffi ligatures and avoid special symbols, so some are sentence fragments. No distal claims were found: the abstract, introduction and conclusion make no statement that reads results through a reported metric beyond unsized rankings (e.g. 'improving over relevant baselines'). generator_block is null for all experiments because the data are real. For the two solution-distance experiments (E1, E4) only reference_solution, aggregation and summary_over_replications are filled; the other metric fields are null. No public code was consulted.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01KKUWFQmG9NEUtZWVRraCJF",
+    "custom_id": "SW0072_p2_r2_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 14097,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 31025,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 43916,
+      "output_tokens_details": {
+        "thinking_tokens": 18851
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.metric.metric_definition: null but not nullable",
+      "E1.metric.optimization_sense: null but not nullable",
+      "E1.metric.optimal_value_can_change_sign: null but not nullable",
+      "E4.metric.metric_definition: null but not nullable",
+      "E4.metric.optimization_sense: null but not nullable",
+      "E4.metric.optimal_value_can_change_sign: null but not nullable"
+    ],
+    "fragments_checked": 116,
+    "fragments_failed": 6
+  }
+}

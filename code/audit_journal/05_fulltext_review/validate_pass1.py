@@ -75,6 +75,8 @@ def validate_structure(rec):
             errors.append("header.artifact_urls must be a list")
         else:
             for i, ev in enumerate(urls):
+                if ev.get("evidence_type") == "absence" and ev.get("artifact_kind") is None:
+                    continue            # "none stated": the absence object has no kind
                 if ev.get("artifact_kind") not in ARTIFACT_KINDS:
                     errors.append(f"header.artifact_urls[{i}]: artifact_kind {ev.get('artifact_kind')!r} not in {sorted(ARTIFACT_KINDS)}")
     for i, ex in enumerate(rec.get("non_experiment_exhibits") or []):

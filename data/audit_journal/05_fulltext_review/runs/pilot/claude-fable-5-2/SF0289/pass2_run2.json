@@ -1,0 +1,1148 @@
+{
+  "row_id": "SF0289",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0289_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the pre-projected matrix Y (n×n scores, city × visiting position) output by a Transformer+MLP; LinSAT projects it to the relaxed tour-assignment matrix, so the network outputs the decision itself",
+          "evidence_type": "quote",
+          "evidence": "In both TSP-SE and TSP-PRI, we use a 3-layer Transformer to encode the 2-D coordinates into hidden vectors. Then the hidden vectors are projected into the pre-projected matrix using a 3-layer MLP with ReLU activation.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 18,
+          "section": "Appendix E.1",
+          "note": "Section 4.2-4.3 (p. 7) says the same in notation: the network outputs Y, which is flattened and projected via LinSAT."
+        },
+        "prediction_role": {
+          "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+          "evidence_type": "quote",
+          "evidence": "Note that the neural network itself is a solver to an optimization problem, enforcing the constraint satisfiability by LinSAT is a reasonable choice instead of optimizing some other auxiliary objectives.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.2",
+          "note": "City coordinates, hence the distance matrix D, are given; no problem parameter is predicted."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "quote",
+          "evidence": "Because the objective in Eq. (17) is quadratic w.r.t. X, it is hard for a MIP solver to get a satisfactory solution quickly.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The only thing the model outputs is the (relaxed) decision X, and the tour-length objective Eq. (17) is quadratic in it. No predicted parameter enters the objective. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "As our model is unsupervised, the training set is generated on the fly using the same process.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "Train on generated instances, then evaluate once on a fixed set of 10,000 test instances."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Each instance consists of n = 20 nodes uniformly sampled in the unit square",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "we generate 10,000 2-D Euclidean TSP instances as the testing set",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The costs are Euclidean distances between the coordinates the network takes as input; no noise is added anywhere in Section 4 or Appendix E."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)",
+          "note": "Raw tour length only. Table 2 has rows for exact solvers on TSP-SE (3.648) but no gap or regret is computed."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)",
+          "note": "Tour length is in the problem's own units (unit-square distance); nothing divides it."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)",
+          "note": "In Table 5 the Rounding rows average over feasible rounded solutions only (Appendix C.4, p. 17)."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "TSP-SE can be formulated with the following objective function and constraints :: min_X sum_{i=1}^{n} sum_{j=1}^{n} D_{i,j} sum_{k=1}^{n-1} X_{i,k} X_{j,k+1}  (Eq. 17); the reported tour length is this objective at the post-processed binary X, averaged over the 10,000 test instances",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2",
+          "note": "The paper never writes 'tour length = Eq. (17)'; the link is implied by 'D_{i,j} will be counted into the objective' (p. 7). The averaging is stated only in the Table 2 caption."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "TSP-SE finds the shortest tour starting from city s, visiting other cities exactly once, and ending in city e.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'seed' (0 hits), 'standard deviation' (0 hits), 'std' (0 hits), 'repeat' (only the 'repeat ... until convergence' lines of the algorithm boxes), 'runs' (only hardware/runtime sentences such as 'Our model runs on a single NVIDIA GeForce RTX 2080Ti GPU'). Read Sections 4.3-4.4 and Appendices C.4, E, F, G in full. No statement of how many training runs lie behind each table entry.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4; Appendix E",
+          "note": "Tables 2, 5 and 7 print one number per method with no error bars, which is consistent with a single trained model, but the paper does not say so."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "records the distances between city pairs",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2",
+          "note": "The distance matrix D is declared non-negative (R^{n×n}_{≥0}), so every tour length is positive."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: 2-D Euclidean TSP instances with nodes uniform in the unit square, following Kool et al. (2019) (\"Attention, learn to solve routing problems!\")",
+          "evidence_type": "quote",
+          "evidence": "Following Kool et al. (2019), for both TSP variants, we generate 10,000 2-D Euclidean TSP instances as the testing set.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The paper gives the generator no name; it only cites Kool et al. (2019) for the procedure."
+        },
+        "generator_change": {
+          "value": "functional form changed",
+          "evidence_type": "quote",
+          "evidence": "The starting, ending, and priority cities are randomly selected.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The coordinate generation is as cited; the authors add a random draw of starting and ending cities, which the standard TSP generator does not have. See judgment calls ('parameters only' is the other reading)."
+        },
+        "inspired_by": {
+          "value": "Kool et al. (2019) uniform unit-square TSP instance generator",
+          "evidence_type": "quote",
+          "evidence": "Following Kool et al. (2019), for both TSP variants, we generate 10,000 2-D Euclidean TSP instances as the testing set.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "Each instance consists of n = 20 nodes uniformly sampled in the unit square",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "n, the coordinate distribution and the test-set size (10,000) are stated. The start/end cities are only 'randomly selected' (law not named, presumably uniform), and no seed is given."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "LinSAT (ours) 3.811 19s 3.943 18s",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2)",
+          "note": "Tables 2, 5, 7. Figure 2 only illustrates two individual instances with their tour lengths; it is not a plot of the aggregate metric."
+        },
+        "reported_precision": {
+          "value": "0.001",
+          "evidence_type": "quote",
+          "evidence": "LinSAT (ours) 3.811 19s 3.943 18s",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2)"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'PyEPO' (0 hits), 'predopt' (0 hits), 'library' (0 hits). Software named for this experiment: Gurobi, Concorde, LKH3 (baseline solvers, Sec. 4.4) and a citation to PyTorch autograd (Sec. 3.1). None is stated as a benchmark library the experiment runs on. Sections 4.1-4.4 and Appendix E read in full.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4; Appendix E"
+        },
+        "problem_type": {
+          "value": "TSP or routing",
+          "evidence_type": "quote",
+          "evidence": "We consider 1) TSP with starting and ending cities constraint (TSP-SE); 2) TSP with priority constraint (TSP-PRI).",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "The starting, ending, and priority cities are randomly selected.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "City coordinates are also random (n = 20 nodes uniform in the unit square, same paragraph)."
+        }
+      },
+      "note": "The network outputs the relaxed decision directly and is trained unsupervised on the tour-length objective; no problem parameter is predicted. The metric is raw average tour length after beam-search post-processing."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the pre-projected matrix Y (n×n scores, city × visiting position) output by a Transformer+MLP; LinSAT projects it to the relaxed tour-assignment matrix, so the network outputs the decision itself",
+          "evidence_type": "quote",
+          "evidence": "In both TSP-SE and TSP-PRI, we use a 3-layer Transformer to encode the 2-D coordinates into hidden vectors. Then the hidden vectors are projected into the pre-projected matrix using a 3-layer MLP with ReLU activation.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 18,
+          "section": "Appendix E.1"
+        },
+        "prediction_role": {
+          "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+          "evidence_type": "quote",
+          "evidence": "Note that the neural network itself is a solver to an optimization problem, enforcing the constraint satisfiability by LinSAT is a reasonable choice instead of optimizing some other auxiliary objectives.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.2",
+          "note": "Coordinates, start/end/priority cities and m are all given; no problem parameter is predicted."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "quote",
+          "evidence": "Because the objective in Eq. (17) is quadratic w.r.t. X, it is hard for a MIP solver to get a satisfactory solution quickly.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "TSP-PRI keeps the Eq. (17) objective and adds constraint Eq. (18). The model outputs the relaxed decision, in which the objective is quadratic. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "As our model is unsupervised, the training set is generated on the fly using the same process.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Each instance consists of n = 20 nodes uniformly sampled in the unit square",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "we generate 10,000 2-D Euclidean TSP instances as the testing set",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The costs are Euclidean distances between the input coordinates; no noise is added."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)",
+          "note": "Raw tour length only. Table 2 has no optimal reference for TSP-PRI (the standard-solver rows are '-'). Optimal tours appear only for the two illustrated instances in Figure 3."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Comparison of average tour length and total inference time for 10,000 testing instances on TSP variants with extra constraints.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2 caption)",
+          "note": "In Table 5 the Rounding rows average over feasible rounded solutions only (Appendix C.4, p. 17)."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "We add a new constraint to TSP-SE to formulate TSP-PRI :: sum_{k=1}^{m+1} X_{p,k} = 1  (Eq. 18), added to the TSP-SE formulation whose objective is min_X sum_{i,j} D_{i,j} sum_{k=1}^{n-1} X_{i,k} X_{j,k+1}  (Eq. 17, p. 6); the reported tour length is that objective at the post-processed X, averaged over 10,000 test instances",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.2",
+          "note": "The objective formula itself is on p. 6 (Eq. 17). The averaging is stated only in the Table 2 caption."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "We add a new constraint to TSP-SE to formulate TSP-PRI:",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.2",
+          "note": "TSP-PRI inherits the TSP-SE objective ('finds the shortest tour', Eq. 17 written as a min, p. 6)."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'seed' (0 hits), 'standard deviation' (0 hits), 'std' (0 hits), 'repeat' (only the 'repeat ... until convergence' lines of the algorithm boxes), 'runs' (only hardware/runtime sentences). Read Sections 4.3-4.4 and Appendices C.4, E, F, G in full. No statement of how many training runs lie behind each table entry.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4; Appendix E",
+          "note": "One number per method, no error bars."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "records the distances between city pairs",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2",
+          "note": "The distance matrix D is declared non-negative, so every tour length is positive."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: 2-D Euclidean TSP instances with nodes uniform in the unit square, following Kool et al. (2019) (\"Attention, learn to solve routing problems!\")",
+          "evidence_type": "quote",
+          "evidence": "Following Kool et al. (2019), for both TSP variants, we generate 10,000 2-D Euclidean TSP instances as the testing set.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The paper gives the generator no name; it only cites Kool et al. (2019)."
+        },
+        "generator_change": {
+          "value": "functional form changed",
+          "evidence_type": "quote",
+          "evidence": "The starting, ending, and priority cities are randomly selected. As our model is unsupervised, the training set is generated on the fly using the same process. For TSP-PRI, the number of priority steps is set to m = 5.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "The coordinate generation is as cited; the authors add random start, end and priority cities and the priority horizon m. See judgment calls."
+        },
+        "inspired_by": {
+          "value": "Kool et al. (2019) uniform unit-square TSP instance generator",
+          "evidence_type": "quote",
+          "evidence": "Following Kool et al. (2019), for both TSP variants, we generate 10,000 2-D Euclidean TSP instances as the testing set.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "For TSP-PRI, the number of priority steps is set to m = 5.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4",
+          "note": "n = 20, uniform unit square, 10,000 test instances and m = 5 are stated. The start/end/priority cities are only 'randomly selected' (law not named), and no seed is given."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "LinSAT (ours) 3.811 19s 3.943 18s",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2)",
+          "note": "Tables 2, 5, 7. Figure 3 only illustrates two individual instances."
+        },
+        "reported_precision": {
+          "value": "0.001",
+          "evidence_type": "quote",
+          "evidence": "LinSAT (ours) 3.811 19s 3.943 18s",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4 (Table 2)"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'PyEPO' (0 hits), 'predopt' (0 hits), 'library' (0 hits). Software named for this experiment: Gurobi (MIP baseline, Sec. 4.4) and a citation to PyTorch autograd (Sec. 3.1). None is stated as a benchmark library the experiment runs on. Sections 4.1-4.4 and Appendix E read in full.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4; Appendix E"
+        },
+        "problem_type": {
+          "value": "TSP or routing",
+          "evidence_type": "quote",
+          "evidence": "We consider 1) TSP with starting and ending cities constraint (TSP-SE); 2) TSP with priority constraint (TSP-PRI).",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 6,
+          "section": "4.2"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "The starting, ending, and priority cities are randomly selected. As our model is unsupervised, the training set is generated on the fly using the same process. For TSP-PRI, the number of priority steps is set to m = 5.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 7,
+          "section": "4.4"
+        }
+      },
+      "note": "Same setup as E1 plus the priority constraint Eq. (18). No exact-solver reference appears in Table 2 for this variant."
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "matching score matrix M (n1×n2 node-to-node matching scores between the two graphs)",
+          "evidence_type": "quote",
+          "evidence": "The matching scores are predicted by the neural graph matching network proposed by Wang et al. (2022), finally generating the matching scores M.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.3"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "We replace the original single-set Sinkhorn layer by LinSAT to enforce the constraints in Eq. (19).",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.3",
+          "note": "The predicted scores M enter LinSAT as the linear term W of Eq. (11), and Hungarian + top-φ is run on the projected scores at inference. The constraints (one-to-one, at most φ matches) are known and not predicted. The paper itself frames this as satisfiability with no explicit objective; 'none' is the other reading. See judgment calls."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "Since all constraints are positive linear and the objective is also linear, the solution to Eq. (11) usually lies at the vertices of the feasible space",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 5,
+          "section": "3.2",
+          "note": "Eq. (11): min −tr(WᵀΓ) + τ Σ Γ log Γ, affine in the scores W for a fixed Γ. The inference-time Hungarian assignment (p. 8) is likewise linear in the scores. Depends on the prediction_role reading; see judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We do experiments on Pascal VOC Keypoint dataset (Everingham et al., 2010) with Berkeley annotations (Bourdev & Malik, 2009)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4",
+          "note": "Supervised end-to-end training with permutation loss on a fixed dataset, then evaluation."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "We do experiments on Pascal VOC Keypoint dataset (Everingham et al., 2010) with Berkeley annotations (Bourdev & Malik, 2009)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 5.1-5.4 and Appendix C.4: no statement that the ground-truth correspondences are a fixed function of the image features, and no modification of the benchmark's targets.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; pass-2 rule A2 sets oracle to 'not applicable'.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4"
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; pass-2 rule A2 sets denominator to 'not applicable'.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Mean F1",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4 (Table 3 column header)",
+          "note": "The paper does not say what the mean runs over (object classes or graph pairs). Table 6 (p. 17) labels the same quantity 'Mean F1' on a 0-1 scale."
+        },
+        "metric_definition": null,
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "ground-truth keypoint correspondences between the two graphs of a pair (implied; the paper never names the reference)",
+          "evidence_type": "quote",
+          "evidence": "report the matching F1 scores between graph pairs",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4",
+          "note": "F1 is not defined in the paper. The same sentence defers the 'unfiltered' evaluation setting to Rolínek et al. (2020). The reference is read as the annotated correspondences from the Berkeley keypoint annotations."
+        },
+        "optimization_sense": null,
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'seed' (0 hits), 'standard deviation' (0 hits), 'std' (0 hits), 'runs' (only hardware/runtime sentences). Read Sections 5.3-5.4 and Appendices C.4, F, G in full. No statement of how many training runs lie behind each Table 3 or Table 6 entry.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4",
+          "note": "One number per method, no error bars."
+        },
+        "optimal_value_can_change_sign": null
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We do experiments on Pascal VOC Keypoint dataset (Everingham et al., 2010) with Berkeley annotations (Bourdev & Malik, 2009)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4",
+          "note": "Real data: there is no generating process to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "NGMv2 LinSAT (ours) partial 61.2",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4 (Table 3)",
+          "note": "Tables 3 and 6."
+        },
+        "reported_precision": {
+          "value": "0.1 (percentage points, Table 3); Table 6 gives the same metric as a fraction to 0.0001",
+          "evidence_type": "quote",
+          "evidence": "NGMv2 LinSAT (ours) partial 61.2",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4 (Table 3)"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'PyEPO' (0 hits), 'predopt' (0 hits), 'library' (0 hits). Section 5 names networks (NGMv2, PCA-GM, BBGM, VGG16, SplineConv) but no software library the experiment runs on. Sections 5.1-5.4 and Appendices C.4, F, G read in full.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.3-5.4"
+        },
+        "problem_type": {
+          "value": "matching or assignment",
+          "evidence_type": "quote",
+          "evidence": "Partial GM refers to the realistic case with outliers on both sides so that only a partial set of nodes are matched.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.1"
+        },
+        "problem_origin": {
+          "value": "benchmark instance (library or competition, e.g. TSPLIB, ICON)",
+          "evidence_type": "quote",
+          "evidence": "given (e.g. estimated by another regression model) and focus on the GM networks",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 8,
+          "section": "5.4",
+          "note": "The quote is the tail of 'We assume that the number of inliers φ is given ...'. The only constraint parameters are the graph sizes n1, n2 and the inlier count φ, which come from the annotated Pascal VOC Keypoint benchmark (quoted in data_provenance). 'real instance' is the other reading; see judgment calls."
+        }
+      },
+      "note": "Solution-distance metric: per the pass-2 rule only reference_solution, aggregation and summary_over_replications are filled; oracle and denominator are 'not applicable' and the other regret-style fields are null."
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the portfolio (asset weights), output directly by one branch of the network and projected by LinSAT; a second branch predicts future asset prices as an auxiliary output",
+          "evidence_type": "quote",
+          "evidence": "Our network has two output branches, one predicts future asset prices and the other predicts the portfolio.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.3"
+        },
+        "prediction_role": {
+          "value": "none (the learned model replaces the solver; the context fully determines the problem)",
+          "evidence_type": "quote",
+          "evidence": "is applied to the portfolio prediction branch to enforce constraints in Eq. (20)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.3",
+          "note": "For the LinSAT allocator the network outputs the decision itself; the price branch only supplies an auxiliary loss. The 'context fully determines the problem' half of the label does not hold here, since the realised Sharpe ratio depends on unknown future prices. The 'Gurobi Opt' baseline in Table 4 is a classic two-stage predict-then-optimize arm. See judgment calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "quote",
+          "evidence": "Given historical data of assets, we aim to build a portfolio whose future Sharpe ratio (Sharpe, 1998) is maximized.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.2",
+          "note": "The objective is the Sharpe ratio, (return − rf)/risk, a ratio that is not affine in the output weights or in any predicted quantity."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The training set is built on the real prices of 494 assets from the S&P 500 index from 2018-01-01 to 2020-12-30",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4",
+          "note": "Fixed train period and a later held-out test period (2021-03-01 to 2021-12-30); no online updating is described."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "The training set is built on the real prices of 494 assets from the S&P 500 index from 2018-01-01 to 2020-12-30",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sections 6.1-6.4: future prices are real market data; no statement that they are a fixed function of the historical inputs.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Sharpe ratio of portfolio allocation methods.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4 (Table 4 caption)",
+          "note": "The achieved Sharpe ratio is reported alone; no optimal or hindsight portfolio is computed."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Sharpe ratio of portfolio allocation methods.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4 (Table 4 caption)",
+          "note": "The Sharpe ratio is itself a ratio (excess return over risk), but that division is the objective's own definition, not a normalisation of a cost or regret. See judgment calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Mean Sharpe",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4 (Table 4 column header)",
+          "note": "The paper does not say what the mean runs over (presumably the 120-day test windows in the 2021 test period)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "denotes the risk-free return and is assumed to be 3% (annually)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.2",
+          "note": "The quote is the tail of the inline formula 'Sharpe ratio = (return − rf)/risk'. Missing part (absence): Sections 6.1-6.4 read in full; 'risk' is glossed only as 'the volatility' (6.1), how return and risk are computed or annualised over the 120-day window is not given, and what 'Mean Sharpe' averages over is not stated. 'formula' is the other reading; see judgment calls."
+        },
+        "definition_cited_source": {
+          "value": "Sharpe (1998), \"The sharpe ratio\"",
+          "evidence_type": "quote",
+          "evidence": "Given historical data of assets, we aim to build a portfolio whose future Sharpe ratio (Sharpe, 1998) is maximized.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.2"
+        },
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Given historical data of assets, we aim to build a portfolio whose future Sharpe ratio (Sharpe, 1998) is maximized.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.2"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'seed' (0 hits), 'standard deviation' (0 hits), 'std' (0 hits), 'runs' (only hardware/runtime sentences). Read Sections 6.3-6.4 and Appendices F, G in full. No statement of how many training runs lie behind each Table 4 entry.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4",
+          "note": "One 'Mean Sharpe' per method, no error bars."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "yes",
+          "evidence_type": "quote",
+          "evidence": "denotes the risk-free return and is assumed to be 3% (annually)",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.2",
+          "note": "Structural reading of the formula: (return − rf)/risk is negative whenever the return falls below the 3% risk-free rate, so the value is not sign-constrained. The paper does not discuss this, and all values in Table 4 are positive (2.00-2.42). 'unknown' is the conservative alternative; see judgment calls."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "The training set is built on the real prices of 494 assets from the S&P 500 index from 2018-01-01 to 2020-12-30",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4",
+          "note": "Real data: there is no generating process to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "StemGNN LinSAT (ours) Yes 2.42",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4 (Table 4)"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "StemGNN LinSAT (ours) Yes 2.42",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4 (Table 4)"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched the full text for 'PyEPO' (0 hits), 'predopt' (0 hits), 'library' (0 hits). Section 6 names Gurobi (solver of the two-stage baseline) and the LSTM and StemGNN predictors, but no software library the experiment runs on. Sections 6.1-6.4 and Appendices F, G read in full.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.3-6.4"
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "Predictive portfolio allocation is the process of selecting the best asset allocation based on predictions of future financial markets.",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Without loss of generality, we impose the expert preference that in the period of interest",
+          "pdf_file": "SF0289_main.pdf",
+          "page": 9,
+          "section": "6.4",
+          "note": "The constraints are sum-to-one plus an author-chosen preference: C = six tech stocks, p = 50% ('the preference ratio is set to p = 50%', same paragraph). The asset universe is real (S&P 500), but the constraint parameters are the authors' choice. 'real instance' is the other reading; see judgment calls."
+        }
+      },
+      "note": "The frozen metric (Sharpe ratio) is an achieved objective value, higher is better, with no oracle."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The following baselines are considered with results shown in Table 2:",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 7,
+        "section": "4.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 2, TSP-SE columns: Gurobi (2s/10s limit), four heuristics, three standard solvers, Attention Model, LinSAT."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "τ",
+        "evidence_type": "quote",
+        "evidence": "Using the same trained network, we adjust τ to get different continuous outputs",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 17,
+        "section": "Appendix C.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 5, TSP-SE columns: τ in {0.1, 0.05, 0.01, 0.005} with Rounding, plus τ = 0.1 with Beam Search. The post-processing step changes together with τ in the comparison the authors draw, and Rounding rows report tour length over feasible solutions only."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The study involves two variants of our TSP solver presented in Section 4",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 19,
+        "section": "Appendix E.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 7, TSP-SE column: Random Pre-Projected Matrix / Trainable Pre-Projected Matrix / Transformer Feature Matrix. Ablation variants of the proposed method, kept separate from the Table 2 method comparison (S1)."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The following baselines are considered with results shown in Table 2:",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 7,
+        "section": "4.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 2, TSP-PRI columns; the standard-solver rows are empty for this variant."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "τ",
+        "evidence_type": "quote",
+        "evidence": "Using the same trained network, we adjust τ to get different continuous outputs",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 17,
+        "section": "Appendix C.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 5, TSP-PRI columns; same configurations as S2."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The study involves two variants of our TSP solver presented in Section 4",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 19,
+        "section": "Appendix E.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 7, TSP-PRI column; ablation variants as in S3."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "As there are no one-shot partial GM networks available, we compare with bijective matching",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 8,
+        "section": "5.4",
+        "note": "Quote stops before a word hyphenated across a line break in the PDF."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 3: GM network × constraint technique × matching type (PCA-GM, BBGM, NGMv2 with Sinkhorn, Sinkhorn+post-processing, LinSAT)."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "τ",
+        "evidence_type": "quote",
+        "evidence": "Using the same trained network, we adjust τ to get different continuous outputs",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 17,
+        "section": "Appendix C.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 6: τ in {0.1, 0.05, 0.02, 0.01} with Rounding, plus τ = 0.05 with Hungarian-Top-φ. Mean F1 is on a 0-1 scale here; Rounding rows cover feasible solutions only."
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We build two baselines: 1) A neural network portfolio",
+        "pdf_file": "SF0289_main.pdf",
+        "page": 9,
+        "section": "6.4",
+        "note": "Quote stops before a word hyphenated across a line break in the PDF."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 4: predictor (LSTM, StemGNN) × constraint technique (Softmax, Gurobi Opt, LinSAT)."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "Heuristic methods run much faster and perform well on TSP-SE, but their performances drop greatly on TSP-PRI.",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 7,
+      "section": "4.4",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "TSP-SE versus TSP-PRI (tour length of the heuristic baselines)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Compares raw tour lengths of the same heuristics across the two problem variants."
+    },
+    {
+      "quote": "Finally, our LinSAT can get",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 7,
+      "section": "4.4",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "The sentence crosses the page break; the quote ends at the end of page 7. It continues on page 8: 'near-optimal solutions in a short time on both TSP variants, and it is easy to transfer from TSP-SE to TSP-PRI by adding one single constraint.' The level (tour length) is read as near-optimality."
+    },
+    {
+      "quote": "And the quality of solutions is also not competitive with larger τ with post-processing.",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 17,
+      "section": "Appendix C.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "τ (temperature of the entropic regularizer; small τ with rounding versus larger τ with post-processing)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S2",
+        "S5",
+        "S8"
+      ],
+      "note": "Sits beside Tables 5 and 6, which cover TSP-SE, TSP-PRI and partial GM. The post-processing step changes together with τ. See judgment calls for the d1 reading."
+    },
+    {
+      "quote": "2) Using a larger τ with post-processing steps (as done in our main paper) is a cost-efficient choice considering both efficiency and efficacy.",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 17,
+      "section": "Appendix C.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "τ (temperature of the entropic regularizer, together with the post-processing step)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S2",
+        "S5",
+        "S8"
+      ],
+      "note": "'Efficacy' is read through tour length / F1 in Tables 5 and 6; 'efficiency' refers to runtime, which is not a frozen metric."
+    },
+    {
+      "quote": "Our LinSAT is able to get near-optimal solutions in a short time, especially for TSP-PRI where getting an optimal solution is very time-consuming.",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 20,
+      "section": "Appendix E.4",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Stated beside Figures 2 and 3 (per-instance route plans with optimal tours)."
+    },
+    {
+      "quote": "solver that can reject outliers, yet its performance still has room for improvement.",
+      "pdf_file": "SF0289_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Tail of the sentence about BBGM in the partial-GM problem background (Section 5.1), before the results; the quote starts mid-sentence to avoid an accented author name and a line-break hyphen. It reads the baseline's performance level as leaving remaining improvement and concerns the partial GM problem (E3). See judgment calls on proximal versus distal."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "prediction_role and objective_in_prediction for E1/E2 (TSP)",
+      "readings": "Reading 1: the network is a learned solver; coordinates and constraints are given, so prediction_role = none, and the only objective (Eq. 17) is quadratic in the output decision, so 'not affine'. Reading 2: the pre-projected matrix Y is a score vector fed to LinSAT, whose underlying problem (Eq. 11) is linear in those scores, so Y could be called predicted objective coefficients of the projection layer ('objective coefficients' / 'affine').",
+      "pages": "5, 6, 7",
+      "lean": "Reading 1. The paper says 'the neural network itself is a solver to an optimization problem', and the evaluated objective is the known tour length, not the projection objective."
+    },
+    {
+      "about": "prediction_role for E3 (partial graph matching)",
+      "readings": "Reading 1 (recorded): the predicted matching scores M are the linear objective coefficients of the LinSAT projection (Eq. 11) and of the Hungarian assignment at inference, with known constraints, so 'objective coefficients' / 'affine'. Reading 2: the paper frames the task as satisfiability with no explicit objective and the network+LinSAT as a one-shot solver, so 'none'.",
+      "pages": "2, 5, 8",
+      "lean": "Reading 1, because a discrete solver (Hungarian + top-φ) is run on the predicted scores at inference, the usual structure in the graph-matching decision-focused literature. This is not consistent with E1/E2 if one treats every LinSAT input as 'scores'; the difference is that in TSP the true objective is known and separate from the scores."
+    },
+    {
+      "about": "prediction_role for E4 (portfolio)",
+      "readings": "Reading 1 (recorded): the evaluated LinSAT allocator outputs portfolio weights directly, so 'none'. Reading 2: the experiment also contains a two-stage arm ('Gurobi Opt') in which predicted prices parameterise an optimisation objective, so 'objective coefficients'. Under either reading the context does not fully determine the problem, since the realised Sharpe ratio depends on unknown future prices, so the parenthetical in the 'none' label is only half satisfied.",
+      "pages": "9",
+      "lean": "Reading 1, since the proposed method and the softmax baseline both output the decision directly; the two-stage arm's objective is not written down in the paper."
+    },
+    {
+      "about": "E4 metric: denominator, metric_definition, sign",
+      "readings": "Denominator: 'none' (the division by risk is the objective's own definition) versus 'evaluated policy's cost' (the Sharpe ratio divides by the evaluated portfolio's own risk, which differs across methods). metric_definition: 'partial' (inline formula given, but return, risk and the unit of the 'Mean' are not defined) versus 'formula'. optimal_value_can_change_sign: 'yes' (excess return over a 3% risk-free rate is not sign-constrained) versus 'unknown' (the paper never discusses it and all reported values are positive).",
+      "pages": "9",
+      "lean": "none / partial / yes, as recorded. The frozen metric_type 'regret-style' is carried as given; the quantity is an achieved objective value with no oracle."
+    },
+    {
+      "about": "oracle for E1 (TSP-SE)",
+      "readings": "Reading 1 (recorded): 'none', because only raw average tour length is reported. Reading 2: Table 2 contains exact-solver rows (3.648) and the text calls LinSAT 'near-optimal', an implicit comparison to the per-instance optimum (look-ahead-type reference).",
+      "pages": "7, 8, 20",
+      "lean": "Reading 1: no regret or gap is ever computed or printed. For E2 there is no exact reference in Table 2 at all, although the 'near-optimal' claims cover both variants."
+    },
+    {
+      "about": "generator and generator_change for E1/E2",
+      "readings": "Reading 1 (recorded): generator cited to Kool et al. (2019), with 'functional form changed' because start, end and priority cities are drawn on top of it. Reading 2: 'parameters only' or 'unchanged', since the coordinate/cost generator is exactly as cited and the extra draws only define constraints. Reading 3: 'authors' own', since the paper gives the generator no name.",
+      "pages": "7",
+      "lean": "Reading 1; the costs themselves are generated exactly as cited, so the change concerns the constraint side only."
+    },
+    {
+      "about": "problem_origin for E3 and E4",
+      "readings": "E3: 'benchmark instance' (graphs and inlier counts come from the Pascal VOC Keypoint benchmark) versus 'real instance' (constraints derive from real annotated images). E4: 'generated' (the preference set C and p = 50% are imposed by the authors 'without loss of generality') versus 'real instance' (real S&P 500 assets, standard sum-to-one constraint).",
+      "pages": "8, 9",
+      "lean": "E3 benchmark instance; E4 generated, because the only non-trivial constraint parameter is an arbitrary author choice."
+    },
+    {
+      "about": "summary_over_replications for all experiments",
+      "readings": "'unknown' (the paper never states the number of training runs or seeds) versus 'single run' (each table shows one number per method with no error bars).",
+      "pages": "7, 8, 9, 17, 19",
+      "lean": "unknown, since nothing in the text settles it."
+    },
+    {
+      "about": "Appendix C.4 claim 'not competitive with larger τ with post-processing'",
+      "readings": "Reading 1 (recorded): type (a), a behaviour along the τ sweep. Reading 2: also type (d1), a qualitatively sized gap ('not competitive') between two configurations. A further complication: τ and the post-processing step change together, and Rounding rows report the metric over feasible solutions only.",
+      "pages": "17",
+      "lean": "Recorded as (a) only; 'not competitive' is treated as a ranking rather than a stated size."
+    },
+    {
+      "about": "sentences left out of the claims list",
+      "readings": "(i) 'our LinSAT can recover most feasible solutions with a simple rounding strategy under a small temperature' (p. 17) is a trend in the feasible ratio, which is not a frozen metric. (ii) 'The RL-based Attention Model performs worse than our LinSAT on TSP-PRI', 'Table 3 shows that our method performs the best', the 'inferior performance' remark on bijective BBGM, and the Section 6.4 comparisons are rankings with no size. (iii) Appendix E.3's 'its performance is poor' and 'the necessity of neural networks to get high-quality solutions' are qualitative level readings with no number, and could be recorded as (c). (iv) 'perform well on TSP-SE' in the heuristic sentence could be a second (c) record. (v) 'it is hard for a MIP solver to get a satisfactory solution quickly' could be a (c) difficulty reading.",
+      "pages": "7, 8, 9, 17, 19, 20",
+      "lean": "Excluded: (i) is off-metric, (ii) falls under the not-claims rule, and (iii)-(v) state no level. A stricter reader could add (iii)-(v) as type (c), interpreted = yes."
+    },
+    {
+      "about": "location of the Section 5.1 'room for improvement' claim",
+      "readings": "Distal (it sits in the problem-background subsection, before any result) versus proximal with link E3 (Section 5.1 is inside the case-study section whose Table 3 shows BBGM's F1). It is also arguable that it is not a claim about this paper's results at all, only motivation about prior work.",
+      "pages": "8",
+      "lean": "Recorded as distal, type (c), interpreted = yes, no pointer; the note names E3 as the problem it concerns."
+    },
+    {
+      "about": "sweep granularity for the TSP ablations",
+      "readings": "Table 7 (random / trainable / Transformer pre-projected matrix) is recorded as a second 'methods' sweep per TSP experiment (S3, S6), separate from Table 2 (S1, S4). It could instead be merged into the Table 2 method comparison. In Tables 5 and 6 the post-processing step (Rounding versus Beam Search / Hungarian-Top-φ) could be a separate method sweep rather than a note on the τ sweep.",
+      "pages": "17, 19",
+      "lean": "As recorded: separate sweeps for Table 7; post-processing folded into the τ sweeps."
+    }
+  ],
+  "notes": "All four frozen experiments are filled with the frozen IDs. In this paper the learned model, followed by the LinSAT projection, outputs the decision directly; no experiment has a classic predicted-parameter-then-solver structure except, arguably, the Hungarian step in E3 and the 'Gurobi Opt' baseline arm in E4. No regret or normalised metric appears anywhere: E1/E2 report raw mean tour length, E4 raw mean Sharpe ratio, E3 mean F1. For E3 (solution-distance) the regret-only metric fields are null by the pass-2 rule. Tables 8-11 report time shares and timings only and carry no sweeps or claims on the frozen metrics. Several quotes deliberately start or stop mid-sentence to avoid words hyphenated across line breaks or special glyphs in the PDF text.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01KKUWFQmG9NEUtZWVRraCJF",
+    "custom_id": "SF0289_p2_r2_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 11837,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 66187,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 46904,
+      "output_tokens_details": {
+        "thinking_tokens": 24681
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.scope_and_data.prediction_role: value 'none (the learned model replaces the solver; the context fully determines the problem)' not in vocabulary",
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.scope_and_data.prediction_role: value 'none (the learned model replaces the solver; the context fully determines the problem)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.metric.metric_definition: null but not nullable",
+      "E3.metric.optimization_sense: null but not nullable",
+      "E3.metric.optimal_value_can_change_sign: null but not nullable",
+      "E3.extras.problem_origin: value 'benchmark instance (library or competition, e.g. TSPLIB, ICON)' not in vocabulary",
+      "E4.scope_and_data.prediction_role: value 'none (the learned model replaces the solver; the context fully determines the problem)' not in vocabulary",
+      "E4.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary"
+    ],
+    "fragments_checked": 84,
+    "fragments_failed": 8
+  }
+}

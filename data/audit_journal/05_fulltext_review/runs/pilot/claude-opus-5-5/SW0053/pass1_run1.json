@@ -1,0 +1,181 @@
+{
+  "row_id": "SW0053",
+  "pdf_files": [
+    "SW0053_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": "https://arxiv.org/pdf/2511.11828",
+        "artifact_kind": "other",
+        "evidence_type": "quote",
+        "evidence": "Extended version — https://arxiv.org/pdf/2511.11828",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 1,
+        "section": "Abstract",
+        "note": "This is the paper's own extended version (arXiv), not a code or data repository. No GitHub/GitLab or data URL is printed anywhere in the 8-page file. The search covered 'github', 'http', 'code', 'available' on all pages, plus a read of the Acknowledgements and References."
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Figure 2",
+        "Table 3",
+        "Figure 3"
+      ],
+      "problem_name": {
+        "value": "Cost-effective LLM agent orchestration: minimize API cost subject to a conformal coverage constraint",
+        "evidence_type": "quote",
+        "evidence": "and (ii) cost minimization—i.e., minimize the total monetary cost (e.g., API usage fees).",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 3,
+        "section": "3"
+      },
+      "dataset_name": {
+        "value": "HotpotQA",
+        "evidence_type": "quote",
+        "evidence": "HotpotQA (Yang et al. 2018) is a commonsense QA dataset requiring multi-hop reasoning and often multiple Wikipedia searches to answer each question.",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "metric_name": {
+        "value": "Cost (cents)",
+        "evidence_type": "quote",
+        "evidence": "We evaluate the performance of our method using four primary metrics. “Cost” measures the cumulative",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1",
+        "note": "The sentence continues in the right column after Table 2: 'cost of API usage over the test set.'"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "where J(C, q) denotes the (random) cumulative reward of C given question q (in our setting, it is the cumulative API cost incurred in that episode)",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 3,
+        "section": "3"
+      },
+      "note": "Two base models are used: LLaMA-2-7B (Table 2, Fig. 2) and LLaMA-3.2-3B (Table 3, Fig. 3), with GPT-4o as guide. Both are treated as settings within one experiment. Coverage, average episode length and set size are also reported, but they are not decision-quality metrics in the protocol sense."
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Table 4",
+        "Figure 4",
+        "Table 5",
+        "Figure 5"
+      ],
+      "problem_name": {
+        "value": "Cost-effective LLM agent orchestration: minimize API cost subject to a conformal coverage constraint",
+        "evidence_type": "quote",
+        "evidence": "and (ii) cost minimization—i.e., minimize the total monetary cost (e.g., API usage fees).",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 3,
+        "section": "3"
+      },
+      "dataset_name": {
+        "value": "MMLU",
+        "evidence_type": "quote",
+        "evidence": "MMLU (Hendrycks et al. 2021) is a multiple-choice QA dataset spanning academic and professional subjects such as biology, mathematics, and physics.",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "metric_name": {
+        "value": "Cost (cents)",
+        "evidence_type": "quote",
+        "evidence": "We evaluate the performance of our method using four primary metrics. “Cost” measures the cumulative",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "where J(C, q) denotes the (random) cumulative reward of C given question q (in our setting, it is the cumulative API cost incurred in that episode)",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 3,
+        "section": "3"
+      },
+      "note": "Base models are LLaMA-2-7B (Table 4, Fig. 4) and LLaMA-3.2-3B (Table 5, Fig. 5). MMLU uses CoT without a tool, because the Google API was too costly, whereas HotpotQA uses Wikipedia search as a tool."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether the base LLM (LLaMA-2-7B vs LLaMA-3.2-3B) defines a distinct data source/experiment",
+      "readings": "(a) The base model is part of the environment/agent configuration, so it is a setting within one experiment per dataset. (b) The base model changes the transition/answer-generating mechanism, so each (dataset, base model) pair is a separate experiment, giving four.",
+      "pages": "5, 6, 7",
+      "lean": "(a): the dataset and metric are unchanged, and the paper presents the two base models as parallel model choices."
+    },
+    {
+      "about": "Whether 'Coverage' counts as a separate decision-quality metric",
+      "readings": "(a) Coverage, Pr[Y* in C(Q) or Y* not in Y(Q)], is the constraint-satisfaction rate of the policy's answer set. It is not a regret, an objective value, or a distance to an optimal decision, so it is not listed. (b) It measures a property of the decision (the action/answer set), which would yield sibling experiments sharing runs.",
+      "pages": "5",
+      "lean": "(a): coverage is the reliability constraint rather than the objective; cost is the optimized objective value."
+    },
+    {
+      "about": "Target alpha for LLaMA-3.2-3B",
+      "readings": "Section 5.1 says a stricter alpha = 0.05 is set for LLaMA-3.2-3B. However, Tables 3 and 5 and Figures 3 and 5 are captioned alpha = 0.1, and their coverage values sit near 0.90. This is a possible inconsistency, or the 0.05 results may be in the extended-version appendix.",
+      "pages": "5, 6, 7",
+      "lean": "Record as a later-pass sweep/consistency issue; it does not affect enumeration."
+    },
+    {
+      "about": "Scope of the problem",
+      "readings": "This is an RL/conformal LLM-orchestration cost-minimization problem, not a classical predict-then-optimize problem. It is listed because cost is an achieved objective value.",
+      "pages": "3, 5",
+      "lean": "List it, and leave inclusion to later passes."
+    },
+    {
+      "about": "Whether the arXiv extended-version URL counts as an artifact URL",
+      "readings": "(a) It is not code or data, so artifact_urls should be empty with an absence record. (b) It is a URL the paper prints for its own material, so it is listed as 'other'.",
+      "pages": "1",
+      "lean": "(b), with a note that no code/data URL exists."
+    }
+  ],
+  "notes": "The file is the 8-page AAAI-26 proceedings version (printed page numbers 25446-25453 correspond to PDF pages 1-8). Results for an alternate alpha are said to be 'provided in the appendix', but that appendix is not in this file; it is presumably in the arXiv extended version. Figure 1 (page 1) is a schematic, not results. Table 1 (page 5) is a feature summary of the methods, not results. The extracted text uses ligature-dropped spellings (e.g., 'specifed', 'fnite'), so quotes were chosen to avoid ligature words where possible.",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01WrJDiJoT7o9mFoSwo6gbeW",
+    "custom_id": "SW0053_p1_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 29565,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 29565
+      },
+      "output_tokens": 5237,
+      "output_tokens_details": {
+        "thinking_tokens": 2296
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 9,
+    "fragments_failed": 0
+  }
+}

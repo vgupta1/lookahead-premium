@@ -1,0 +1,759 @@
+{
+  "row_id": "SW0369",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0369_main.pdf",
+    "SW0369_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the consumer's utility for each good (the unknown cost vector c* = -u), learned online through a proxy cost vector",
+          "evidence_type": "quote",
+          "evidence": "The goal of the decision maker is to learn the consumer’s utilities of each product by solving the same sequence of problems.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 16,
+          "section": "6",
+          "note": "There is no feature-to-cost regression here: one fixed vector of d utilities is learned from the expert's observed optimal choices."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "The consumer solves :: max_x u'x  subject to  x'p_t <= b_t,  x in {0,1}^d   (Eq. 15); the unknown u enters only the objective, prices p_t and budget b_t are observed",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "The consumer solves :: max_x u'x  subject to  x'p_t <= b_t,  x in {0,1}^d   (Eq. 15); for fixed x the objective u'x is linear in the learned utility vector u",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        },
+        "setting": {
+          "value": "online or bandit",
+          "evidence_type": "quote",
+          "evidence": "In the end of each period, the decision maker gets to know the consumer true choice.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "The consumer’s unknown utilities for the different goods are drawn as integer numbers from the interval",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "will be fixed but unknown across problems. In turn, the decision maker will be trying to optimize",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 4,
+          "section": "2",
+          "note": "The subject of the quoted sentence is the underlying cost vector c*. The utility vector is drawn once per simulation and then held fixed; the feedback is the consumer's exact optimal choice (page 3: the paper works 'without noise'). Randomness enters only through prices and budgets, which are observed context. See judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6), with x*_t the oracle's optimal action under the true cost c*",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "The comparison action is the consumer's (expert's) own optimal choice in each period under the true cost vector. There is no noise, so realized cost and conditional-mean cost coincide and look-ahead and true-model oracles are the same object here. See judgment_calls."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6); a plain sum with no divisor",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "Figure 6 plots 'Cumulative Regret' in the problem's units. The utility vector itself is rescaled to unit 1-norm before regret is computed (page 17: 'We normalize the utilities using the 1-norm'), so regret is per unit of cost-vector norm, but nothing divides the metric by an oracle or policy cost. See judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "cumulative",
+          "evidence_type": "quote",
+          "evidence": "Average Cumulative Regret over 50 Simulations for EWU, OGD, and the EllipsoidalCones Algorithms",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1 (Figure 6 caption)",
+          "note": "Per-period regret is summed over periods 1..t and the running sum is plotted against the period."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6)",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "Section 6.1 (page 17) restates the per-period regret in words as the suboptimality gap of the decision maker's recommended action with respect to the consumer's action."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "We assume that the consumer chooses goods by maximizing their own utility.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 16,
+          "section": "6.1",
+          "note": "The experiment's problem is printed as a maximization (Eq. 15). The paper maps it into its general minimization framework by setting c* = -u, and regret is computed in that minimization form. See judgment_calls."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Average Cumulative Regret over 50 Simulations for EWU, OGD, and the EllipsoidalCones Algorithms",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1 (Figure 6 caption)",
+          "note": "The figure note adds that shaded bands show one standard deviation around the average."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "Prices and budget changes over time, and each good has a nonnegative valuation for the consumer.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 16,
+          "section": "6.1",
+          "note": "Utilities are positive integers (normalised) and x is binary, so the optimal utility u'x is never negative (never positive in the paper's min form with c* = -u). It can be exactly zero if the budget buys nothing."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: the knapsack / revealed-preferences setup of Bärmann et al. (2017, section 4.1), cited as Bärmann A, Pokutta S, Schneider O (2017) Emulating the expert: Inverse optimization through online learning. Proc. 34th Internat. Conf. on Machine Learn., 400–410",
+          "evidence_type": "quote",
+          "evidence": "et al. (2017) for generating the stochastic knapsack instances.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1",
+          "note": "The sentence begins 'We follow the same setup of Bärmann'; the quote starts after the author name to avoid the diacritic in the extracted text. Page 16 also says the experiments are anchored 'around a setup proposed in' that paper's section 4.1."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "et al. (2017) for generating the stochastic knapsack instances.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1",
+          "note": "The paper states it follows 'the same setup'. Whether the sizes used here (d = 10, T = 1,000; d = 25, T = 5,000) equal the source paper's could not be checked from this PDF. See judgment_calls."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "The consumer’s unknown utilities for the different goods are drawn as integer numbers from the interval",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1",
+          "note": "Page 17 gives the utility distribution (uniform integers on [1, 1,000], 1-norm normalised), the price rule (utility + 100 + uniform integer noise on [-10, 10]), the budget distribution (uniform integer between 1 and the sum of prices minus 1), d, T and the 50 replications. Minor ambiguities: the price rule is indexed i = 1,...,n rather than d, and it is not said explicitly that prices use the raw (pre-normalisation) integer utilities."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Average Cumulative Regret over 50 Simulations for EWU, OGD, and the EllipsoidalCones Algorithms",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1 (Figure 6 caption)",
+          "note": "Results appear only as line plots: Figure 6 (main, page 17) and its log-log replot Figure 10 (supplement, page 32). Neither file contains a results table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read Section 6 (main pp. 16–18) and supplement Appendix C (pp. 31–32) in full and scanned every page of both files for tables: there is no table of numerical results; the simulations are reported only in Figures 6, 7, 10 and 11.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read main Section 6 (pp. 16–18), the endnotes (p. 19) and supplement Appendix C (pp. 31–32) in full, looking for 'PyEPO', 'library', 'package', 'solver', 'Gurobi', 'Python', 'software', 'code': no passage names software used to run the simulations. The one 'implementation' mention (main p. 14) refers to the design of the ConeUpdate algorithm, not to a library.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1"
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "for generating the stochastic knapsack instances.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1",
+          "note": "A 0-1 knapsack with one budget constraint (Eq. 15)."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Finally, the budget constraint bt is also an integer drawn uniformly from the",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.1",
+          "note": "The constraint parameters are prices (utility + 100 + random integer noise) and a randomly drawn budget, both regenerated every period."
+        }
+      },
+      "note": "Methods compared: EllipsoidalCones (the paper's), EWU and OGD. Two configurations are shown: d = 10, T = 1,000 and d = 25, T = 5,000."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the consumer's valuation of each product feature (the unknown cost vector c* = -u, anywhere on the unit sphere), learned online through a proxy cost vector",
+          "evidence_type": "quote",
+          "evidence": "The goal of the decision maker is to recover the consumer’s valuation for each feature of the products.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "the consumer solves the following direct problem: :: max_x x'Z_t u  subject to  x'p_t <= b_t,  x in [0,1]^d   (Eq. 16); the unknown u enters only the objective, features Z_t, prices p_t and budget b_t are observed",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "the consumer solves the following direct problem: :: max_x x'Z_t u  subject to  x'p_t <= b_t,  x in [0,1]^d   (Eq. 16); for fixed x the objective x'Z_t u is linear in the learned vector u",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2"
+        },
+        "setting": {
+          "value": "online or bandit",
+          "evidence_type": "quote",
+          "evidence": "In this case, features, prices and budget constraints are changing over time.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 16,
+          "section": "6",
+          "note": "Same online protocol as Section 6.1: one decision per period, the consumer's optimal action revealed afterwards, and cumulative regret tracked over T periods."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "The utility vector u is sampled from a multivariate gaussian with mean vector of ones",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "goods valuation are given by the inner product of a vector of features with an unknown vector.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 16,
+          "section": "6",
+          "note": "Each product's value is an exact linear function of its features with a fixed vector u (drawn once per simulation); no noise is added to valuations or to the consumer's choice. See judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6), with x*_t the oracle's optimal action under the true cost c*",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "Section 6.2 does not restate the regret; it is the same regret as in Section 6.1 and Eq. (6). With no noise, look-ahead and true-model oracles coincide. See judgment_calls."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6); a plain sum with no divisor",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "Figure 7 plots 'Cumulative Regret' in the problem's units. The utility vector is rescaled to unit L2 norm (page 18), but nothing divides the metric by an oracle or policy cost."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "cumulative",
+          "evidence_type": "quote",
+          "evidence": "Average Cumulative Regret over 50 Simulations for OGD and the ProjectedCones Algorithms",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2 (Figure 7 caption)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "we define the regret over T time periods :: R^pi_T(c*, X_T, f_T) = sum_{t=1}^{T} ( f_t(x^pi_t) - f_t(x*_t) )' c*   (Eq. 6)",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 5,
+          "section": "2.2",
+          "note": "Section 6.2 relies on the general definition; it adds only that the regret is averaged over 50 simulations."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "equation",
+          "evidence": "the consumer solves the following direct problem: :: max_x x'Z_t u  subject to  x'p_t <= b_t,  x in [0,1]^d   (Eq. 16)",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2",
+          "note": "Printed as a maximization; the paper maps it into its minimization framework with c* = -u. See judgment_calls."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "We average the regret over 50 simulations.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "the consumer solves the following direct problem: :: max_x x'Z_t u  subject to  x'p_t <= b_t,  x in [0,1]^d   (Eq. 16)",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2",
+          "note": "Not stated by the paper; my reading of Eq. (16). Individual product values can be negative (page 18 says some components of u may be negative), but x = 0 is feasible whenever prices and budget are positive, so the optimal utility is never below zero. See judgment_calls."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "The instance for each simulation was generated with the following procedure.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        },
+        "generator_change": {
+          "value": "functional form changed",
+          "evidence_type": "quote",
+          "evidence": "The prices and budget are generated in the same fashion as the previous simulation and the product features are sampled from a standard multivariate normal with dimension p.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2",
+          "note": "The Section 6.1 setup is reused for prices and budget, but product features, Gaussian utilities (possibly negative), L2 normalisation and a fractional knapsack are added. See judgment_calls."
+        },
+        "inspired_by": {
+          "value": "the Section 6.1 knapsack setup, itself taken from Bärmann et al. (2017, section 4.1)",
+          "evidence_type": "quote",
+          "evidence": "The prices and budget are generated in the same fashion as the previous simulation and the product features are sampled from a standard multivariate normal with dimension p.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2",
+          "note": "Page 16 describes Section 6.2 as enriching the problem of Section 6.1."
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: how product prices are formed — the Section 6.1 rule adds 100 and noise to each good's utility, but here u is a d-dimensional feature valuation and there are p = 2d products, so it is not said what plays the role of the good's utility; the budget range inherits this gap; the feature draw is described as having 'dimension p' although feature vectors live in R^d)",
+          "evidence_type": "quote",
+          "evidence": "The prices and budget are generated in the same fashion as the previous simulation and the product features are sampled from a standard multivariate normal with dimension p.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2",
+          "note": "Stated: u is Gaussian with mean ones and variance four, L2-normalised; features are standard normal; p = 2d; (p, d, T) = (20, 10, 1,000) and (50, 25, 5,000); 50 simulations."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Average Cumulative Regret over 50 Simulations for OGD and the ProjectedCones Algorithms",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2 (Figure 7 caption)",
+          "note": "Results appear only as line plots: Figure 7 (main, page 18) and its log-log replot Figure 11 (supplement, page 32). Neither file contains a results table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read Section 6 (main pp. 16–18) and supplement Appendix C (pp. 31–32) in full and scanned every page of both files for tables: there is no table of numerical results; the simulations are reported only in Figures 6, 7, 10 and 11.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read main Section 6 (pp. 16–18), the endnotes (p. 19) and supplement Appendix C (pp. 31–32) in full, looking for 'PyEPO', 'library', 'package', 'solver', 'Gurobi', 'Python', 'software', 'code': no passage names software used to run the simulations.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "We solve a fractional knapsack problem for this",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 17,
+          "section": "6.2",
+          "note": "The sentence ends on page 18 ('experiment.'); the quote stops at the page break. A fractional knapsack with one budget constraint (Eq. 16)."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "The prices and budget are generated in the same fashion as the previous simulation and the product features are sampled from a standard multivariate normal with dimension p.",
+          "pdf_file": "SW0369_main.pdf",
+          "page": 18,
+          "section": "6.2"
+        }
+      },
+      "note": "Methods compared: ProjectedCones (the paper's) and OGD; EWU is stated to be inapplicable. Two configurations: p = 20, d = 10, T = 1,000 and p = 50, d = 25, T = 5,000."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Because the utilities of the goods are nonnegative, this allow us to compare our EllipsoidalCones algorithm (Algorithm 2) with exponential weights update (EWU) proposed in",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 16,
+        "section": "6"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "EllipsoidalCones, EWU and OGD; Figure 6 (main p. 17) and Figure 10 (supp p. 32)."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "d",
+        "evidence_type": "quote",
+        "evidence": "when the dimensionality increased from 10 to 25, the regret is about five times higher for EWU and Ellipsoidal cones and about eight times higher for OGD.",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 17,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "d (number of goods, equal to the dimension of the cost vector) takes the values 10 (Figure 6(a)) and 25 (Figure 6(b)). The horizon changes with it (T = 1,000 vs 5,000), and the paper's algorithm is tuned with epsilon = d/T, so the two panels differ in more than d; the paper compares them at period 1,000."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "other (time period t within the horizon T of the online run)",
+      "parameter_quote": {
+        "value": "T",
+        "evidence_type": "quote",
+        "evidence": "we compare the cumulative regret of our algorithm with OGD and EWU for",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 17,
+        "section": "6.1",
+        "note": "The sentence continues with the values of d and T; the quote stops before the equals signs. The figure's x-axis is labelled 'Period'."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Cumulative regret is plotted against the period in Figure 6 and, on log-log axes with a T^(1/2) reference line, in supplement Figure 10. This axis is the online analogue of training-set size; see judgment_calls."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare the ProjectedCones (Algorithm 4) with OGD because EWU is not applicable in this case.",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 16,
+        "section": "6"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "ProjectedCones and OGD; Figure 7 (main p. 18) and Figure 11 (supp p. 32)."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "d",
+        "evidence_type": "quote",
+        "evidence": "the increase in the dimension had an impact of about 10 times in both algorithms.",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 18,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "d (number of features) takes the values 10 (Figure 7(a)) and 25 (Figure 7(b)). The number of products moves with it (p = 2d: 20 and 50), as does the horizon (T = 1,000 vs 5,000)."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "other (time period t within the horizon T of the online run)",
+      "parameter_quote": {
+        "value": "T",
+        "evidence_type": "quote",
+        "evidence": "Average Cumulative Regret over 50 Simulations for OGD and the ProjectedCones Algorithms",
+        "pdf_file": "SW0369_main.pdf",
+        "page": 18,
+        "section": "6.2 (Figure 7 caption)",
+        "note": "The figure's x-axis is labelled 'Period'."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Cumulative regret is plotted against the period in Figure 7 and, on log-log axes with a T^(1/2) reference line, in supplement Figure 11. Online analogue of training-set size; see judgment_calls."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "Although all the methods achieve sublinear regret, we can also see from the simulations that the dimensionality increase has a large impact in the cumulative regret in all of them.",
+      "pdf_file": "SW0369_main.pdf",
+      "page": 17,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "d (dimensionality, 10 vs 25)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S2"
+      ],
+      "note": "The sentence carries two trends; this record is the one along d. The trend along the period is recorded separately with the same quote."
+    },
+    {
+      "quote": "Although all the methods achieve sublinear regret, we can also see from the simulations that the dimensionality increase has a large impact in the cumulative regret in all of them.",
+      "pdf_file": "SW0369_main.pdf",
+      "page": 17,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "time period / horizon T (growth of cumulative regret over periods)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S3"
+      ],
+      "note": "Second record for the same sentence: the 'sublinear regret' part is a trend along the period. If the period axis is treated as training-set size this record should be dropped; see judgment_calls."
+    },
+    {
+      "quote": "when the dimensionality increased from 10 to 25, the regret is about five times higher for EWU and Ellipsoidal cones and about eight times higher for OGD.",
+      "pdf_file": "SW0369_main.pdf",
+      "page": 17,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "d (dimensionality, 10 vs 25), read at period 1,000",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S2"
+      ],
+      "note": "The sentence opens 'For instance, when T = 1,000, and'; the quote starts after that to avoid the equals sign in the extracted text."
+    },
+    {
+      "quote": "the increase in the dimension had an impact of about 10 times in both algorithms.",
+      "pdf_file": "SW0369_main.pdf",
+      "page": 18,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "d (dimension, 10 vs 25, with p = 2d), read at period 1,000",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S5"
+      ],
+      "note": "The sentence opens 'For T = 1,000,'; the quote starts after that to avoid the equals sign in the extracted text."
+    },
+    {
+      "quote": "Therefore, the fact that our theoretical bounds have a explicit polynomial dependence on the dimension does not seem to be worst than what happens with OGD even though the latter has in theory, a better dependence on the dimension.",
+      "pdf_file": "SW0369_main.pdf",
+      "page": 18,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "d (dimension): how the two methods' regret scales with it",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S5"
+      ],
+      "note": "Reads the empirical d-trend of ProjectedCones against that of OGD."
+    },
+    {
+      "quote": "We can see that our algorithms appear to achieve logarithmic regret when the time horizon is",
+      "pdf_file": "SW0369_supp.pdf",
+      "page": 31,
+      "section": "Online Appendix C",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "time period / horizon T (growth rate of cumulative regret)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S3",
+        "S6"
+      ],
+      "note": "The sentence ends 'sufficiently long.'; the quote stops before that word because its ligature is garbled in the extracted text. Refers to the log-log Figures 10 and 11. Drop if the period axis is treated as training-set size; see judgment_calls."
+    },
+    {
+      "quote": "by the dimension of the problem, which is also observed for the competing methods.",
+      "pdf_file": "SW0369_supp.pdf",
+      "page": 31,
+      "section": "Online Appendix C",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "d (dimension of the problem): effect on the transition regime before the logarithmic rate",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S2",
+        "S5"
+      ],
+      "note": "Tail of the sentence that begins 'It is worth noticing that the transition regime (before achieving the logarithmic regret rate) can be affected'; the quote starts after 'affected' because its ligature is garbled in the extracted text."
+    },
+    {
+      "quote": "Interestingly, for both OGD and EWU, we observe over the numerics that these seem to achieve regret rates better than",
+      "pdf_file": "SW0369_supp.pdf",
+      "page": 31,
+      "section": "Online Appendix C",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "time period / horizon T (growth rate of the benchmarks' cumulative regret)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S3",
+        "S6"
+      ],
+      "note": "The sentence continues 'O(sqrt(T)) for the stochastic case.'; the quote stops before the formula. EWU appears only in E1, OGD in both. Drop if the period axis is treated as training-set size; see judgment_calls."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "oracle: look-ahead vs true-model (E1, E2)",
+      "readings": "Reading 1: look-ahead — regret is measured each period against the consumer's own optimal action under the cost actually in force, the per-instance optimum. Reading 2: true-model — the paper calls c* the 'true cost vector' and the oracle is 'all-knowing' about the model. The experiments have no noise, so the realized cost and the conditional-mean cost are the same and the two oracles coincide.",
+      "pages": "main p. 1 (abstract), p. 5 (Eq. 6), p. 17",
+      "lean": "look-ahead, because the regret has the per-instance form c·(z(c-hat) − z*(c)) with c the cost in force. Nothing downstream should differ between the two readings here."
+    },
+    {
+      "about": "y_given_x = deterministic (E1, E2)",
+      "readings": "Reading 1: deterministic — the learned vector is fixed within a run, product values are exact functions of the context, and feedback is the exact optimum (the paper says it works 'without noise'). Reading 2: unknown or not applicable — there is no feature-to-cost regression in E1 (a single fixed vector is learned), and the paper calls the instances 'stochastic' (random prices, budgets and features).",
+      "pages": "main p. 3, p. 4, p. 16, p. 17, p. 18",
+      "lean": "deterministic; the randomness is in the observed context only, not in the target given the context."
+    },
+    {
+      "about": "period / horizon axis (S3, S6) and the trends recorded along it",
+      "readings": "Reading 1: the period t of an online run is the number of feedback observations seen so far, i.e. training-set size; under the protocol, trends in training-set size are not claims and the three T-axis records (the 'sublinear regret' half-sentence on main p. 17, and the 'logarithmic regret' and 'better than O(sqrt(T))' sentences on supp p. 31) should be dropped. Reading 2: the paper's parameter is the time horizon T, cumulative regret's growth in T is the paper's central result, and the axis is not a training set in the paper's terms, so it is an 'other' axis and the trends are type (a).",
+      "pages": "main p. 17, p. 18; supp pp. 31–32",
+      "lean": "Reading 2, recorded as axis 'other' with each affected claim flagged in its note so the records can be removed mechanically if Reading 1 is ruled."
+    },
+    {
+      "about": "optimization_sense (E1, E2)",
+      "readings": "Reading 1: maximize — the experiment's problems are printed as 'max' (Eqs. 15, 16) and the consumer is said to maximize utility. Reading 2: minimize — the paper's framework is arg min f(x)'c and the experiments are cast into it with c* = −u; regret is computed in that form.",
+      "pages": "main p. 4 (Eq. 1), pp. 16–17 (Eqs. 15, 16)",
+      "lean": "maximize, following the problem as printed in the experiment section; regret is nonnegative either way."
+    },
+    {
+      "about": "denominator = none although the cost vector is normalised (E1, E2)",
+      "readings": "Reading 1: none — cumulative regret is a plain sum (Eq. 6) and the figures show it in the problem's units. Reading 2: the utility vector is rescaled to unit norm (1-norm in E1, L2 in E2) before regret is computed, and the paper says its bounds are 'per unit of the true cost vector norm', so the regret is implicitly divided by the norm of u — a normalisation that matches none of the closed-vocabulary denominators.",
+      "pages": "main p. 4, p. 17, p. 18",
+      "lean": "none; the rescaling is part of the data generation, not of the metric."
+    },
+    {
+      "about": "E1 generator_change: unchanged vs parameters only vs unclear",
+      "readings": "Reading 1: unchanged — the paper says 'We follow the same setup' of the cited paper and re-describes its distributions. Reading 2: parameters only — the sizes (d = 10/25, T = 1,000/5,000) are chosen here and may differ from the source. Reading 3: unclear — identity with the source cannot be confirmed from this PDF.",
+      "pages": "main p. 16, p. 17, p. 19 (endnotes 3–4)",
+      "lean": "unchanged, on the paper's own statement; flagged because the source's sizes were not checked."
+    },
+    {
+      "about": "E2 generator: authors' own with functional form changed",
+      "readings": "Reading 1: authors' own — the procedure (Gaussian feature valuations, standard-normal product features, fractional knapsack) is introduced here with no citation. Reading 2: the cited knapsack setup of Section 6.1 with functional form changed — page 16 says Section 6.2 'enriches' that problem and page 18 reuses its price and budget rules.",
+      "pages": "main p. 16, p. 18",
+      "lean": "generator = authors' own, with generator_change = functional form changed and inspired_by pointing to the Section 6.1 setup, so both readings are recoverable."
+    },
+    {
+      "about": "E2 optimal_value_can_change_sign = no",
+      "readings": "Reading 1: no — x = 0 is feasible in Eq. (16) when prices and budget are positive, so the optimal utility is never negative even though individual product values can be. Reading 2: unknown — the paper never discusses the sign of the optimum, and the price rule for E2 is not fully specified, so positivity of prices is itself inferred.",
+      "pages": "main p. 17 (Eq. 16), p. 18",
+      "lean": "no, with the reasoning in the field's note; a strict reader could set unknown."
+    },
+    {
+      "about": "axis of the d sweeps (S2, S5): problem instance or size vs DGP parameter",
+      "readings": "Reading 1: problem instance or size — d is the number of goods (E1) or features (E2, with p = 2d products), i.e. the size of the optimization problem. Reading 2: DGP parameter — d is also the dimension of the generated utility vector. The comparison is further confounded because T, and with it the tuning epsilon = d/T, changes between panels.",
+      "pages": "main p. 17, p. 18",
+      "lean": "problem instance or size."
+    }
+  ],
+  "notes": "The frozen enumeration and metric types look right; no objection. Results are shown only as plots, so no numeric levels appear in prose and there are no type (c), (d1), (d2), (e) or (b) claims. Ranking-only statements were read and not recorded as claims: abstract p. 1 ('our proposed algorithms outperform previous methods from the literature'), introduction p. 3 ('enjoy good empirical performance and outperform the benchmarks in all instances tested'), Section 6.1 p. 17 ('EllipsoidalCones outperforms both of the alternatives') and Section 6.2 p. 18 ('performs empirically better than the benchmarks for stochastic generated instances'); none states or characterises a size. The conclusion (p. 18) makes only theoretical claims. Several quotes are deliberately started or stopped mid-sentence to avoid characters that are garbled in the extracted text (equals signs, the diacritic in Bärmann, ligatures in the supplement); each such case is flagged in the record's note. Supplement Figures 10 and 11 replot Figures 6 and 7 on log-log axes and are covered by the same sweeps.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01AB81FvZLu29KRG7yLNxWGg",
+    "custom_id": "SW0369_p2_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 10115,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 155759,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 36253,
+      "output_tokens_details": {
+        "thinking_tokens": 21188
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "claims[1]: duplicate (quote, claim_type) — one record per type, types distinct"
+    ],
+    "fragments_checked": 53,
+    "fragments_failed": 2
+  }
+}

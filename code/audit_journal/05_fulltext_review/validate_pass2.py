@@ -12,7 +12,7 @@ reference_solution, generator_block, deterministic-needs-quote, authors_describe
 sweeps and claim links reference frozen IDs; every quote/equation fragment appears on its
 cited page (quotecheck.py engine). Writes <pass2>.verify.csv; exit 0 only if fully clean.
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 
 from quotecheck import QuoteChecker, parse_pdf_args
@@ -43,14 +43,14 @@ VOCAB = {
     "optimization_sense": ({"minimize", "maximize"}, ()),
     "summary_over_replications": ({"mean", "median", "distribution plot", "single run",
                                    "unknown"}, ()),
-    "optimal_value_can_change_sign": ({"yes", "no", "unknown"}, ()),
+    "optimal_value_can_change_sign": ({"yes", "no", "unknown", "not applicable"}, ()),
     "generator": ({"E&G shortest path", "E&G portfolio", "PyEPO shortest path",
                    "PyEPO knapsack", "PyEPO TSP", "PyEPO portfolio", "authors' own",
                    "unknown"}, ("other named generator",)),
     "generator_change": ({"unchanged", "parameters only", "functional form changed",
                           "unclear"}, ()),
     "generator_specified": ({"fully", "no"}, ("partially",)),
-    "results_reported_as": ({"table", "plot only", "both"}, ()),
+    "results_reported_as": ({"table", "plot only", "both", "prose only"}, ()),   # prose only: added 2026-12-14
     "library": ({"PyEPO", "predopt-benchmarks", "none stated"}, ("other named",)),
     "problem_type": ({"shortest path", "knapsack (incl. multi-dimensional)",
                       "TSP or routing", "matching or assignment", "portfolio",
@@ -74,13 +74,60 @@ BLOCKS = {
 NULLABLE = {"ref_policy", "definition_cited_source", "reference_solution", "inspired_by",
             "reported_precision"}
 CLAIM_TYPES = {"a", "b", "c", "d1", "d2", "e"}
+NA = "not applicable"
+MIXED_PRECISION = "mixed or stated in words"
+# fields a solution-distance metric may leave empty (the prompt asks only for the reference
+# solution, the aggregation and the summary over replications)
+SOLUTION_DISTANCE_OPTIONAL = {"metric_definition", "optimization_sense", "optimal_value_can_change_sign"}
+_PRECISION = re.compile(r"^(\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*(?:$|[(;,])")
+
+
+def canonical_value(field, value):
+    """The vocabulary value a recorded value stands for (added 2026-12-14, from the model pilot).
+
+    Models often copy a label together with the gloss the prompt prints after it
+    ("generated (stylized structure, parameters random or arbitrary)" for "generated"), or
+    add their own remark in parentheses. Those are the same answer and must be compared as
+    one value. Rules, in order: an exact vocabulary value; the longest vocabulary value the
+    text begins with, when a space or punctuation follows it; the one vocabulary value that
+    begins with the text followed by " ("; a listed prefix ("other", "partially"). Anything
+    else is returned unchanged. `reported_precision` is reduced to its leading number
+    ("0.01", "1e-04" -> "0.0001", "1 (integers)" -> "1"); a precision given in words, or one
+    that differs across tables, is MIXED_PRECISION."""
+    if value is None or not isinstance(value, str):
+        return value
+    v = value.strip()
+    if field == "reported_precision":
+        m = _PRECISION.match(v)
+        if not m:
+            return MIXED_PRECISION
+        x = float(m.group(1))
+        return str(int(x)) if x >= 1 and x == int(x) else format(x, ".12f").rstrip("0").rstrip(".")
+    if field not in VOCAB or v == INSUF:
+        return v
+    vals, prefixes = VOCAB[field]
+    if v in vals:
+        return v
+    hits = [x for x in vals if v.startswith(x) and v[len(x):len(x) + 1] in (" ", "(", ":", ";", ",")]
+    if hits:
+        return max(hits, key=len)
+    longer = [x for x in vals if x.startswith(v + " (")]
+    if len(longer) == 1:
+        return longer[0]
+    for p in prefixes:
+        if v.startswith(p):
+            return p
+    if field == "results_reported_as" and "prose" in v.lower():
+        return "prose only"
+    return v
 
 
 def vocab_ok(field, value):
     if field not in VOCAB or value == INSUF:
         return True
     vals, prefixes = VOCAB[field]
-    return value in vals or any(str(value).startswith(p) for p in prefixes)
+    c = canonical_value(field, value)
+    return c in vals or c in prefixes
 
 
 class V:
@@ -100,6 +147,8 @@ class V:
         if not isinstance(ev, dict):
             self.err(f"{loc}.{field}: not an evidence object")
             return
+        if ev.get("value") == NA and "evidence_type" not in ev:
+            return                      # a bare "not applicable" needs no evidence
         missing = EV_KEYS - ev.keys()
         if missing:
             self.err(f"{loc}.{field}: evidence missing {sorted(missing)}")
@@ -127,7 +176,8 @@ def validate(rec, frozen_ids, frozen_types):
                 v.err(f"{eid}: missing block {block}")
                 continue
             for f in fields:
-                v.field(f"{eid}.{block}", f, b.get(f))
+                v.field(f"{eid}.{block}", f, b.get(f), nullable=(
+                    frozen_types.get(eid) == "solution-distance" and f in SOLUTION_DISTANCE_OPTIONAL))
         sd = exp.get("scope_and_data") or {}
         met = exp.get("metric") or {}
         gen = exp.get("generator_block")
@@ -162,7 +212,7 @@ def validate(rec, frozen_ids, frozen_types):
                 if val(met, f) != "not applicable":
                     v.err(f"{eid}.metric.{f}: must be 'not applicable' for solution-distance")
         elif mt == "regret-style":
-            if (val(met, "denominator") in ("reference policy's look-ahead regret",
+            if (canonical_value("denominator", val(met, "denominator")) in ("reference policy's look-ahead regret",
                                             "reference policy's true-model regret",
                                             "reference policy's cost")
                     and met.get("ref_policy") is None):

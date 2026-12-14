@@ -1,0 +1,1842 @@
+{
+  "row_id": "SF0270",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0270_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "objective function coefficients (edge costs of the grid shortest path)",
+          "evidence_type": "quote",
+          "evidence": "Since PyEPO tackles predict-then-optimize with unknown objective function coefficients, it is necessary to instantiate an optimization model, optModel, with fixed constraints and variable coefficients.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 18,
+          "section": "4.3"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Since PyEPO tackles predict-then-optimize with unknown objective function coefficients, it is necessary to instantiate an optimization model, optModel, with fixed constraints and variable coefficients.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 18,
+          "section": "4.3"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "that aims to customize and train end-to-end predict-then-optimize for optimization problems with linear objective functions, such as linear and integer programming.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 3,
+          "section": "1",
+          "note": "The objective is written as min c^T w in Eq. (1)-(2) on PDF page 9."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "to generate 10 distinct training/validation/test",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "We generate synthetic datasets using the parameters outlined in Table 4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "y_given_x": {
+          "value": "mixed arms",
+          "evidence_type": "quote",
+          "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "The noise half-width is swept over {0.0, 0.5} (Sect. 6.1). The quote avoids the math symbols in the sentence that lists the values."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "Formally, it is represented as: :: L_Regret(c_hat, c) = c^T w*(c_hat) - z*(c), with c the true coefficients of the instance and z*(c) their optimal objective value (Eq. 6)",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 11,
+          "section": "3.3.1",
+          "note": "c is the generated coefficient vector, which includes the multiplicative noise in the noisy arms. The paper never mentions evaluating against the noise-free conditional mean."
+        },
+        "denominator": {
+          "value": "look-ahead oracle cost",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "ratio of sums",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "goal is to find the shortest path [36] from the northwest to the southeast.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1.1"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "summarizing the test set normalized regret results across the 10 different experiments; lower is better.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Fig. 7 and Fig. 12 show boxplots over the 10 repetitions. Fig. 13 instead plots the average over the 10 repetitions (Sect. 6.5, PDF page 34)."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "is almost the same as in [16], and is generated :: c^i_j = [ (1/3.5^deg) * ( (1/sqrt(p)) * (B x^i)_j + 3 )^deg + 1 ] * eps^i_j, with B_ij in {0,1} and eps^i_j in [1 - eps_bar, 1 + eps_bar]",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.1",
+          "note": "Derived from the equation, not stated by the paper. For the even degrees (2, 4, 6) every cost is strictly positive. For deg = 1 a cost is negative only if (Bx)_j/sqrt(p) < -6.5, which is negligible for standard Gaussian features. So the shortest-path optimum is positive."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "PyEPO shortest path",
+          "evidence_type": "quote",
+          "evidence": "The following code generates data for the shortest path on the grid network:",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.1",
+          "note": "The library call shown is pyepo.data.shortestpath.genData. This is the paper that introduces the generator."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "PyEPO provides functions for generating these data with adjustable",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1",
+          "note": "Unchanged relative to the PyEPO generator itself, which this paper defines. Relative to Elmachtoub and Grigas the paper says the coefficients are 'almost the same as in [16]' (PDF page 26); see judgment_calls."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "We generate synthetic datasets using the parameters outlined in Table 4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Eq. (10) on PDF page 26 gives the functional form. Sect. 5.1 gives the feature, B and noise distributions. Table 4 (PDF page 13) gives the 5 x 5 grid, feature size 5 and label size 40. Sect. 6.1 gives n, deg and the noise half-width."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "We use boxplots to summarize the statistical outcomes.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read all tables (Tables 1-5, PDF pages 5, 6, 12, 13, 28): they hold the methodology comparison, computational cost, method descriptions and problem parameters. None reports results. All results are in Figs. 7-15.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "The version of PyEPO is v0.2.4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "goal is to find the shortest path [36] from the northwest to the southeast.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Following Elmachtoub and Grigas [16], we consider a h × w grid network, and the goal is to find the shortest path [36] from the northwest to the southeast.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1.1",
+          "note": "A stylized 5 x 5 grid (Table 4, PDF page 13), not an application instance."
+        }
+      }
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "objective function coefficients (item values of the knapsack)",
+          "evidence_type": "quote",
+          "evidence": "Assuming that the uncertain coefficients exist only in the objective function, the weights of the items and the capacity of resources remain fixed throughout the data.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Assuming that the uncertain coefficients exist only in the objective function, the weights of the items and the capacity of resources remain fixed throughout the data.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "that aims to customize and train end-to-end predict-then-optimize for optimization problems with linear objective functions, such as linear and integer programming.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 3,
+          "section": "1",
+          "note": "Integer program with a linear objective in the predicted item values."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "to generate 10 distinct training/validation/test",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "We generate synthetic datasets using the parameters outlined in Table 4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "y_given_x": {
+          "value": "mixed arms",
+          "evidence_type": "quote",
+          "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Noise half-width swept over {0.0, 0.5}. The relaxation and regularization studies (Figs. 11-14) use only the 0.5 arm."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "Formally, it is represented as: :: L_Regret(c_hat, c) = c^T w*(c_hat) - z*(c), with c the true coefficients of the instance and z*(c) their optimal objective value (Eq. 6)",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 11,
+          "section": "3.3.1",
+          "note": "Eq. (6) is written for minimization. The knapsack is a maximization problem and the paper does not print the sign-adjusted form. c is the generated (noisy) coefficient vector."
+        },
+        "denominator": {
+          "value": "look-ahead oracle cost",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "ratio of sums",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "It maximizes the value of the selected items under multiple resource constraints.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "summarizing the test set normalized regret results across the 10 different experiments; lower is better.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Figs. 8, 11 and 12 are boxplots over repetitions. Figs. 13-14 plot averages over the 10 repetitions."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "is calculated according to Equation (10) :: c_ij = [ (1/3.5^deg) * ( (1/sqrt(p)) * (B x^i)_j + 3 )^deg + 1 ] * eps^i_j",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2",
+          "note": "Derived, not stated by the paper. Item values are positive (strictly for even degrees, with overwhelming probability for deg = 1), so the knapsack optimum is positive."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "PyEPO knapsack",
+          "evidence_type": "quote",
+          "evidence": "To generate k-dimensional knapsack data, a user simply executes the following:",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2",
+          "note": "The library call shown is pyepo.data.knapsack.genData. This is the paper that introduces the generator."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "PyEPO provides functions for generating these data with adjustable",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1",
+          "note": "Unchanged relative to the PyEPO generator itself, which this paper defines."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the sampling distribution of the item weights between 3 and 8)",
+          "evidence_type": "quote",
+          "evidence": "are sampled from 3 to 8 with a precision of one decimal place.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2",
+          "note": "The value coefficients are fully specified by Eq. (10) and Table 4 (2 resources, 32 items, capacity 20, feature size 5). Only the weight distribution is unnamed, presumably uniform. A reader could reasonably call this 'fully'; see judgment_calls."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "We use boxplots to summarize the statistical outcomes.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read all tables (Tables 1-5, PDF pages 5, 6, 12, 13, 28): none reports results. All results are in Figs. 7-15.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "The version of PyEPO is v0.2.4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "The multi-dimensional knapsack problem [32] is one of the most well-known integer programming models.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "are sampled from 3 to 8 with a precision of one decimal place.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.2",
+          "note": "Item weights are randomly sampled. Capacity 20, 2 resources and 32 items are set in Table 4 (PDF page 13)."
+        }
+      }
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "objective function coefficients (edge costs / distances of the TSP)",
+          "evidence_type": "quote",
+          "evidence": "PyEPO generates costs from a distance matrix, where the distance is composed of two parts: one derived from the Euclidean distance, and the other from a polynomial function of the features.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Since PyEPO tackles predict-then-optimize with unknown objective function coefficients, it is necessary to instantiate an optimization model, optModel, with fixed constraints and variable coefficients.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 18,
+          "section": "4.3"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "that aims to customize and train end-to-end predict-then-optimize for optimization problems with linear objective functions, such as linear and integer programming.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 3,
+          "section": "1",
+          "note": "TSP solved as an integer program (DFJ, MTZ or GG formulation) with a linear objective in the predicted costs."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "to generate 10 distinct training/validation/test",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "We generate synthetic datasets using the parameters outlined in Table 4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "y_given_x": {
+          "value": "mixed arms",
+          "evidence_type": "quote",
+          "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Noise half-width swept over {0.0, 0.5}. Figs. 11, 13 and 14 use only the 0.5 arm."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "Formally, it is represented as: :: L_Regret(c_hat, c) = c^T w*(c_hat) - z*(c), with c the true coefficients of the instance and z*(c) their optimal objective value (Eq. 6)",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 11,
+          "section": "3.3.1",
+          "note": "c is the generated (noisy) cost vector. The paper never mentions evaluating against the noise-free conditional mean."
+        },
+        "denominator": {
+          "value": "look-ahead oracle cost",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "ratio of sums",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Additionally, we define the normalized (unambiguous) regret by :: sum_{i=1..n_test} L_Regret(c_hat^i, c^i) / sum_{i=1..n_test} |z*(c^i)|",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "4.7"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "salesperson problem (TSP) seeks to determine the shortest possible tour that visits every node exactly once.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "summarizing the test set normalized regret results across the 10 different experiments; lower is better.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1",
+          "note": "Figs. 9 and 11 are boxplots over repetitions. Figs. 13-14 plot averages over the 10 repetitions."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not state the sign or range of the TSP costs.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3",
+          "note": "Examined Sect. 5.1.3. The feature-dependent part can be negative for deg = 1, because B is Bernoulli(0.5) times U(-2, 2). How it is combined with the positive Euclidean part is not written as a formula, so the sign of the optimal tour cost cannot be established from the text. The normalization uses |z*(c)|."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "PyEPO TSP",
+          "evidence_type": "quote",
+          "evidence": "An example of a TSP data generation is as follows:",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3",
+          "note": "The library call shown is pyepo.data.tsp.genData. This is the paper that introduces the generator."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "PyEPO provides functions for generating these data with adjustable",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 25,
+          "section": "5.1",
+          "note": "Unchanged relative to the PyEPO generator itself, which this paper defines."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the mixture proportions of the Gaussian/uniform coordinate distribution; the exact rule combining the Euclidean-distance part with the polynomial feature part)",
+          "evidence_type": "quote",
+          "evidence": "For the Euclidean distance, two-dimensional coordinates are created from the mixture of the Gaussian distribution",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3",
+          "note": "The polynomial kernel, the B distribution, 20 nodes, feature size 10 and label size 190 are given (Sect. 5.1.3, Table 4). The distance is only said to be 'composed of two parts'."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "We use boxplots to summarize the statistical outcomes.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read all tables (Tables 1-5, PDF pages 5, 6, 12, 13, 28): none reports results. All results are in Figs. 7-15.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "The version of PyEPO is v0.2.4",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "6"
+        },
+        "problem_type": {
+          "value": "TSP or routing",
+          "evidence_type": "quote",
+          "evidence": "salesperson problem (TSP) seeks to determine the shortest possible tour that visits every node exactly once.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Here, we introduce the symmetric TSP (the distance between two nodes is the same in both directions) with the number of nodes to be visited",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 26,
+          "section": "5.1.3",
+          "note": "The constraint structure is a complete symmetric graph on 20 nodes (Table 4, PDF page 13) with randomly generated coordinates. It is not a TSPLIB or application instance."
+        }
+      }
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "travelling costs of the terrain grid cells (objective coefficients of the shortest path), predicted from the map image",
+          "evidence_type": "quote",
+          "evidence": "the respective weights is a matrix indicating traveling costs",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2 (Fig. 6 caption)"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Since PyEPO tackles predict-then-optimize with unknown objective function coefficients, it is necessary to instantiate an optimization model, optModel, with fixed constraints and variable coefficients.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 18,
+          "section": "4.3"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "designed for linear objective functions, including linear programming and (mixed) integer programming.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 36,
+          "section": "8",
+          "note": "Shortest path with a linear objective in the predicted costs. The relative regret formula on PDF page 35 uses c^T w*(c_hat)."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The CNN is trained over 50 epochs with batches of size 70.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "Evaluated on a separate test set of 1000 instances (Sect. 7)."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "With the PyEPO framework, we generate three synthetic datasets and incorporate one image dataset from the literature.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 37,
+          "section": "8",
+          "note": "An external benchmark dataset, which the paper contrasts with its own 'synthetic datasets'. The maps come from a video game, so 'semi-synthetic' or 'synthetic' is a defensible alternative; see judgment_calls."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sect. 5.2, the Fig. 6 caption and Sect. 7: the paper says each image has 'respective weights' but never states that the costs are a fixed function of the terrain, and it does not modify the benchmark's targets.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "See judgment_calls: the Fig. 6 caption could be read as a deterministic image-to-cost mapping."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "To evaluate our methods, we compute :: relative regret = ( c^T w*(c_hat) - z*(c) ) / z*(c), per instance on the test set, with c the instance's true costs",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "To evaluate our methods, we compute :: relative regret = ( c^T w*(c_hat) - z*(c) ) / z*(c), per instance on the test set",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "quote",
+          "evidence": "the box plot demonstrates the distribution of relative regret and path accuracy on the test set.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 36,
+          "section": "7 (Fig. 15 caption)",
+          "note": "Per-instance ratios are shown as a distribution over the 1000 test instances, with no cross-instance aggregate stated. The learning-curve panel must aggregate over instances, but the paper does not say how, and its y-axis is labelled 'Normalized Regret'. See judgment_calls."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "To evaluate our methods, we compute :: relative regret = ( c^T w*(c_hat) - z*(c) ) / z*(c), per instance on the test set",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Read Sect. 5.2 (PDF page 27) and Sect. 7 (PDF pages 35-36) in full, looking for 'repeat', 'seed', 'trial' and 'times': 0 hits. No statement of how many training runs were performed for the Warcraft experiment.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "The Fig. 15 boxplots show the distribution over test instances, not over replications. A single training run is likely but not stated."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not state the range of the Warcraft travelling costs in text.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "The example cost matrix drawn in Fig. 6 shows only positive costs (image content, not quotable text). Travelling costs are presumably positive, but this is not stated."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "proposed a dataset of maps from the popular video game Warcraft (see Fig. 6), designed for learning the shortest path from RGB terrain images.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "An external dataset from reference [40]. The paper gives no data-generating process for it."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "the box plot demonstrates the distribution of relative regret and path accuracy on the test set.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 36,
+          "section": "7 (Fig. 15 caption)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read all tables (Tables 1-5): Table 5 (PDF page 28) lists the Warcraft methods but no results. Results appear only in Fig. 15.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "7"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "With the PyEPO framework, we generate three synthetic datasets and incorporate one image dataset from the literature.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 37,
+          "section": "8"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2"
+        },
+        "problem_origin": {
+          "value": "benchmark instance (library or competition, e.g. TSPLIB, ICON)",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "The 12 x 12 grid structure comes with the Warcraft benchmark of reference [40]."
+        }
+      },
+      "note": "The left panel of Fig. 15 (learning curve) has a y-axis labelled 'Normalized Regret' although the caption says it shows relative regret."
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "travelling costs of the terrain grid cells (objective coefficients of the shortest path), predicted from the map image",
+          "evidence_type": "quote",
+          "evidence": "the respective weights is a matrix indicating traveling costs",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2 (Fig. 6 caption)"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Since PyEPO tackles predict-then-optimize with unknown objective function coefficients, it is necessary to instantiate an optimization model, optModel, with fixed constraints and variable coefficients.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 18,
+          "section": "4.3"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "designed for linear objective functions, including linear programming and (mixed) integer programming.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 36,
+          "section": "8"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The CNN is trained over 50 epochs with batches of size 70.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "With the PyEPO framework, we generate three synthetic datasets and incorporate one image dataset from the literature.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 37,
+          "section": "8",
+          "note": "Same call as E4; see judgment_calls."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Sect. 5.2, the Fig. 6 caption and Sect. 7: no statement that the costs are a fixed function of the terrain image, and no modification of the benchmark's targets.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "Same call as E4; see judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2: for a frozen solution-distance metric, oracle and denominator are set to 'not applicable'.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A2: for a frozen solution-distance metric, oracle and denominator are set to 'not applicable'.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "equation",
+          "evidence": "the test set; the latter is simply the proportion of edges in the :: path accuracy = (1/d) * sum_{j=1..d} 1( z*(c)_j = z*(c_hat)_j ), per instance on the test set",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "A mean of edge-level match indicators within each instance. Across instances the values are shown as a boxplot (Fig. 15, right panel), with no cross-instance aggregate stated."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "the test set; the latter is simply the proportion of edges in the :: path accuracy = (1/d) * sum_{j=1..d} 1( z*(c)_j = z*(c_hat)_j ), per instance on the test set",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "The printed formula uses z* (the optimal objective value) inside the indicator, where the prose implies w* (the solution). Transcribed as printed."
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "the optimal solution under the true costs of the instance (the 'given optimal' path)",
+          "evidence_type": "quote",
+          "evidence": "also appear in the optimal solution.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "The full sentence reads: the proportion of edges in the 'predicted' solution that also appear in the optimal solution. The quote is cut to avoid the mixed quotation marks around 'predicted'."
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "Sense of the underlying problem. For path accuracy itself, higher is better (Fig. 15 caption)."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Read Sect. 5.2 (PDF page 27) and Sect. 7 (PDF pages 35-36) in full, looking for 'repeat', 'seed', 'trial' and 'times': 0 hits. No statement of how many training runs were performed for the Warcraft experiment.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 35,
+          "section": "7",
+          "note": "The boxplot is over test instances, not replications."
+        },
+        "optimal_value_can_change_sign": null
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "proposed a dataset of maps from the popular video game Warcraft (see Fig. 6), designed for learning the shortest path from RGB terrain images.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2",
+          "note": "An external dataset from reference [40]. The paper gives no data-generating process for it."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "the box plot demonstrates the distribution of relative regret and path accuracy on the test set.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 36,
+          "section": "7 (Fig. 15 caption)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Read all tables (Tables 1-5): none reports results. Path accuracy appears only in Fig. 15.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 28,
+          "section": "7"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "PyEPO",
+          "evidence_type": "quote",
+          "evidence": "With the PyEPO framework, we generate three synthetic datasets and incorporate one image dataset from the literature.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 37,
+          "section": "8"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2"
+        },
+        "problem_origin": {
+          "value": "benchmark instance (library or competition, e.g. TSPLIB, ICON)",
+          "evidence_type": "quote",
+          "evidence": "we utilize 96 × 96 RGB images for determining the shortest path on 12 × 12 grid networks.",
+          "pdf_file": "SF0270_main.pdf",
+          "page": 27,
+          "section": "5.2"
+        }
+      }
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1",
+        "note": "Finding #3 (PDF page 33) also refers to how nonlinear 'the true coefficients-generating function' is."
+      },
+      "presented": "yes",
+      "note": "Fig. 7, deg in {1, 2, 4, 6}."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "ε̄",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1",
+        "note": "The symbol is the 'noise half-width', with values 0.0 and 0.5."
+      },
+      "authors_describe_as": {
+        "value": "noise",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "presented": "yes",
+      "note": "Fig. 7, left versus right column."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "Each row of figures is for a training set size in increasing order.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 7 rows (100, 1000, 5000). Fig. 13 uses 100 and 1000."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The methods in the experiment include two-stage approaches with linear regression",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 29,
+        "section": "6.1 (Fig. 7 caption)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "2-stage LR / RF / Auto, SPO+, PFYL, DBB in Fig. 7. The same method comparison reappears in Fig. 13."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "φ1",
+        "evidence_type": "quote",
+        "evidence": "logarithmically from 0.001 to 10. For the experiments, we use the same instances, model, and hyperparameters as before",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 33,
+        "section": "6.4",
+        "note": "The quote starts after the math symbols; the full sentence names the l1 regularization parameter φ1 and the l2 parameter φ2."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 12, 'L1 Parameter' panels for the shortest path, with n = 1000, deg = 4, noise half-width 0.5."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "φ2",
+        "evidence_type": "quote",
+        "evidence": "logarithmically from 0.001 to 10. For the experiments, we use the same instances, model, and hyperparameters as before",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 33,
+        "section": "6.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 12, 'L2 Parameter' panels for the shortest path."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "presented": "yes",
+      "note": "Fig. 8, and Fig. 11 top row."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "ε̄",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": {
+        "value": "noise",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "presented": "yes",
+      "note": "Fig. 8, left versus right column."
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E2",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "Each row of figures is for a training set size in increasing order.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 8 rows. Figs. 11 and 13 use 100 and 1000."
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The methods in the experiment include two-stage approaches with linear regression",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 30,
+        "section": "6.1 (Fig. 8 caption)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 8. The method comparison reappears in Figs. 13 and 14."
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "relaxation",
+        "evidence_type": "quote",
+        "evidence": "To this end, we compare the performance of end-to-end approaches with their relaxation using the 2D knapsack and TSP as case studies.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 31,
+        "section": "6.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 11 top row: SPO+/PFYL/DBB trained with the exact integer program versus the linear relaxation ('Rel'). Recorded separately from the main method comparison; see judgment_calls."
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "φ1",
+        "evidence_type": "quote",
+        "evidence": "logarithmically from 0.001 to 10. For the experiments, we use the same instances, model, and hyperparameters as before",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 33,
+        "section": "6.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 12, 'L1 Parameter' panels for the 2D knapsack."
+    },
+    {
+      "sweep_id": "S13",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "φ2",
+        "evidence_type": "quote",
+        "evidence": "logarithmically from 0.001 to 10. For the experiments, we use the same instances, model, and hyperparameters as before",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 33,
+        "section": "6.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 12, 'L2 Parameter' panels for the 2D knapsack. Fig. 14 also shows SPO+ L2 and PFYL L2 (φ2 = 1.0) against the unregularized versions."
+    },
+    {
+      "sweep_id": "S14",
+      "experiment_id": "E3",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "Within each figure, the degree of the polynomial that generates the coefficients from the feature vector increases from left to right.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "presented": "yes",
+      "note": "Fig. 9, and Fig. 11 bottom row."
+    },
+    {
+      "sweep_id": "S15",
+      "experiment_id": "E3",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "ε̄",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": {
+        "value": "noise",
+        "evidence_type": "quote",
+        "evidence": "The left column is for noise-free coefficients (easier), while the right column includes noise.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "presented": "yes",
+      "note": "Fig. 9, left versus right column."
+    },
+    {
+      "sweep_id": "S16",
+      "experiment_id": "E3",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "Each row of figures is for a training set size in increasing order.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 28,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 9 rows. Figs. 11 and 13 use 100 and 1000."
+    },
+    {
+      "sweep_id": "S17",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "the experiment include two-stage approaches with linear regression, random forest, and Auto-Sklearn and",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 31,
+        "section": "6.1 (Fig. 9 caption)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 9. The method comparison reappears in Figs. 13 and 14."
+    },
+    {
+      "sweep_id": "S18",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "relaxation",
+        "evidence_type": "quote",
+        "evidence": "MTZ and GG for relaxation to investigate the effect of the quality of the solution on",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 32,
+        "section": "6.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 11 bottom row: exact training with the DFJ formulation versus relaxed training with the GG and MTZ formulations, so the variation combines relaxation with formulation tightness."
+    },
+    {
+      "sweep_id": "S19",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "φ2",
+        "evidence_type": "quote",
+        "evidence": "refering to these as SPO+ L2 and PFYL L2.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 34,
+        "section": "6.5",
+        "note": "The preceding clause sets the l2 regularization parameter φ2 = 1.0 for SPO+ and PFYL."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 14 TSP panel shows SPO+ and PFYL without regularization and with φ2 = 1.0. That is two values only, and the unregularized value is implied rather than labelled. Fig. 12 has no TSP panel."
+    },
+    {
+      "sweep_id": "S20",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "methods in the experiment include a two-stage neural network, SPO+, DBB, DPO, and PFYL.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 36,
+        "section": "7 (Fig. 15 caption)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 15, learning-curve and relative-regret panels."
+    },
+    {
+      "sweep_id": "S21",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "methods in the experiment include a two-stage neural network, SPO+, DBB, DPO, and PFYL.",
+        "pdf_file": "SF0270_main.pdf",
+        "page": 36,
+        "section": "7 (Fig. 15 caption)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Fig. 15, path-accuracy panel."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "The two-stage linear regression (2-stage LR) performs well at lower polynomial degrees but loses its advantage at higher polynomial degrees.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "polynomial degree (deg)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S1",
+        "S7",
+        "S14"
+      ]
+    },
+    {
+      "quote": "The two-stage random forest (2-stage RF) is robust at high polynomial degrees but requires a large amount of training data.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "polynomial degree (deg)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S1",
+        "S7",
+        "S14"
+      ],
+      "note": "The second half is a training-set-size trend and is not recorded as a claim."
+    },
+    {
+      "quote": "However, as the output dimensions increase (e.g. TSP in Fig. 9), Auto-Sklearn struggles to remain competitive.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "output dimension (label size) across problems: TSP (190) versus shortest path (40) and knapsack (32)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "A cross-problem comparison of how one method fares, not of regret levels; see judgment_calls."
+    },
+    {
+      "quote": "These methods are comparable to linear regression at low polynomial degrees and depend less on the sample size than a random forest.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "'These methods' are SPO+ and PFYL. 'Comparable' is a qualitative gap size."
+    },
+    {
+      "quote": "These methods are comparable to linear regression at low polynomial degrees and depend less on the sample size than a random forest.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "polynomial degree (deg)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S1",
+        "S7",
+        "S14"
+      ],
+      "note": "Same sentence as the d1 record, read here as behaviour in the low-degree regime of the degree sweep."
+    },
+    {
+      "quote": "At high polynomial degrees, SPO+ and PFYL outperform Auto-Sklearn, exposing the limitations of the two-stage approach.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 29,
+      "section": "6.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "polynomial degree (deg)",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S1",
+        "S7",
+        "S14"
+      ]
+    },
+    {
+      "quote": "SPO+ and PFYL can robustly achieve relatively good decisions under different scenarios, often outperforming two-stage baselines.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 30,
+      "section": "6.1 (Finding #1)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "scenarios: polynomial degree, noise half-width and training-set size",
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S1",
+        "S2",
+        "S3",
+        "S7",
+        "S8",
+        "S9",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "note": "Borderline: read as a robustness-across-sweeps statement, but it could be read as a plain ranking; see judgment_calls."
+    },
+    {
+      "quote": "Sklearn can achieve low regret.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 30,
+      "section": "6.2",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "The full sentence is 'Despite these constraints, Auto-Sklearn can achieve low regret.' The quote starts after the line-break hyphen in 'Auto-Sklearn' so it matches the page text. It is a qualitative level ('low') with no number."
+    },
+    {
+      "quote": "As shown in Fig. 11, the impact on the performance of the knapsack is almost negligible.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 32,
+      "section": "6.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Gap between exact and relaxed training, characterized qualitatively. 'negligible' is hyphenated across a line break in the PDF."
+    },
+    {
+      "quote": "End-to-end predict-then-optimize with relaxation has excellent potential to improve computation efficiency at a slight degradation in performance, particularly when the true coefficients-generating function is not very nonlinear.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 33,
+      "section": "6.3 (Finding #3)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "'Slight degradation' is the qualitative gap between relaxed and exact training. 'particularly' is hyphenated across a line break in the PDF."
+    },
+    {
+      "quote": "End-to-end predict-then-optimize with relaxation has excellent potential to improve computation efficiency at a slight degradation in performance, particularly when the true coefficients-generating function is not very nonlinear.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 33,
+      "section": "6.3 (Finding #3)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "polynomial degree (nonlinearity of the coefficient-generating function)",
+      "links": [
+        "E2",
+        "E3"
+      ],
+      "sweep_links": [
+        "S7",
+        "S14"
+      ]
+    },
+    {
+      "quote": "In terms of regret, the impact on SPO+ and PFYL is minor, while more regularization of DBB has the potential to produce improvements.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 33,
+      "section": "6.4",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "regularization parameter (φ1, φ2)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S5",
+        "S6",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "quote": "In terms of regret, the impact on SPO+ and PFYL is minor, while more regularization of DBB has the potential to produce improvements.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 33,
+      "section": "6.4",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "'Minor' is the qualitative gap between regularized and unregularized SPO+/PFYL."
+    },
+    {
+      "quote": "regularizations are considered appealing techniques for enhancing prediction accuracy while simultaneously preserving decision quality.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 33,
+      "section": "6.4 (Finding #4)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "The quote starts after the subscripted 'l1 and l2'. 'Preserving decision quality' is read as a no-gap statement on regret; borderline."
+    },
+    {
+      "quote": "The circles of DBB have been removed as they are located far in the top right corner and perform significantly worse than other methods.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 34,
+      "section": "6.5",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "The prose says Fig. 13 is 'on the shortest path', but the figure has shortest path, knapsack and TSP panels, so it is linked to all three. The DBB results are not shown in Fig. 13."
+    },
+    {
+      "quote": "Figure 13 shows that SPO+ and PFYL can reach low decision errors, particularly with large training sets, at the cost of higher prediction errors.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 34,
+      "section": "6.5",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "A qualitative level ('low decision errors') with no number. The training-set-size part is not recorded as a trend claim. Linked to all three problems shown in Fig. 13."
+    },
+    {
+      "quote": "However, in our experiments, compared to regret, DBB using the Hamming distance is only sensible for the shortest path problem but leads to much worse decisions in knapsack and TSP.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 27,
+      "section": "6",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "The gap between two DBB loss choices, sized qualitatively ('much worse'). The Hamming-loss DBB results are not shown in any figure for these experiments."
+    },
+    {
+      "quote": "As shown in Fig. 15, the two-stage method, SPO+ and PFYL achieve comparable performance in predicting the shortest path on the Warcraft terrain.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 36,
+      "section": "7",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "However, it is noteworthy that PFYL, despite the lack of knowledge of the true coefficients, produces a competitive result.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 36,
+      "section": "7",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "'Competitive' is read as a qualitative gap size; borderline against a plain ranking."
+    },
+    {
+      "quote": "Moreover, the study highlights that PFYL can achieve impressive performance levels even without access to labeled coefficients during training.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 36,
+      "section": "7 (Finding #6)",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "A qualitative level ('impressive performance levels') with no number."
+    },
+    {
+      "quote": "The performance of different methods across various datasets demonstrate the competitiveness of end-to-end learning and highlight the surprising effect of relaxations and regularization.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 3,
+      "section": "1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "across various datasets",
+      "axis": null,
+      "links": null,
+      "sweep_links": null,
+      "note": "A vague qualitative gap ('competitiveness') between end-to-end and other methods; borderline."
+    },
+    {
+      "quote": "The results show that the end-to-end methods achieved excellent improvement in decision quality over two-stage methods in many cases.",
+      "pdf_file": "SF0270_main.pdf",
+      "page": 37,
+      "section": "8",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": null,
+      "sweep_links": null,
+      "note": "No pointer inside the sentence. The preceding sentence refers to 'these datasets' (three synthetic datasets and the image dataset)."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "E4/E5 data_provenance (Warcraft)",
+      "readings": "(i) real: an external image benchmark from the literature, which the paper contrasts with its own 'three synthetic datasets'. (ii) semi-synthetic or synthetic: the maps come from a video game and the costs are assigned per terrain type, so nothing is real-world data. Under (ii) a generator block naming the Warcraft dataset of [40], unchanged, would apply.",
+      "pages": "27, 37",
+      "lean": "real. The paper treats it as a pre-existing dataset and gives no generating process. generator_block is therefore null."
+    },
+    {
+      "about": "E4/E5 y_given_x (Warcraft)",
+      "readings": "(i) deterministic: the Fig. 6 caption says each terrain image has 'the respective weights ... a matrix indicating traveling costs', and the costs in this benchmark are known to be fixed per terrain type. (ii) presumed stochastic by protocol rule: the paper never states that the costs are a fixed function of the image, and the caption only says each image comes with a cost matrix, which is true of any labelled dataset.",
+      "pages": "27",
+      "lean": "(ii), adjudication. The caption does not state functional dependence explicitly, and the paper does not modify the benchmark's targets. A reviewer who accepts the caption as sufficient should switch both experiments to deterministic."
+    },
+    {
+      "about": "E4 aggregation and the Fig. 15 learning-curve axis",
+      "readings": "(i) mean of ratios: relative regret is computed per instance with a per-instance denominator, so any summary is over per-instance ratios. (ii) unknown: the boxplot shows the per-instance distribution with no aggregate, and the learning-curve panel is labelled 'Normalized Regret' (a ratio of sums under Sect. 4.7) while the caption calls it relative regret. Under (ii) the frozen metric name 'relative regret' may not describe the learning-curve panel.",
+      "pages": "35, 36",
+      "lean": "unknown for aggregation, with per-instance realized cost as denominator. The frozen metric_name and metric_type are kept."
+    },
+    {
+      "about": "Oracle for E1-E3 in the noisy arms",
+      "readings": "(i) look-ahead: regret is defined against z*(c) with c the generated coefficients, which include the multiplicative noise, and the normalizer is the sum of |z*(c^i)|. (ii) true-model: would require evaluating against noise-free expected costs, which the paper never mentions.",
+      "pages": "11, 25, 26",
+      "lean": "look-ahead. The paper does not say in so many words that the test costs are the noisy realizations, but the dataset's c includes the noise term and nothing else is described."
+    },
+    {
+      "about": "generator_change for E1-E3",
+      "readings": "(i) unchanged: these are the PyEPO generators as defined by this paper. (ii) relative to Elmachtoub and Grigas, the shortest-path generator is described as 'almost the same as in [16]', i.e. an unstated difference from the E&G generator. That would be 'unclear' or 'functional form changed' if the reference point were E&G.",
+      "pages": "25, 26",
+      "lean": "(i). The closed vocabulary lists 'PyEPO shortest path' as its own generator and this paper is its source, so inspired_by is left null."
+    },
+    {
+      "about": "generator_specified for E2",
+      "readings": "(i) fully: weights 'sampled from 3 to 8 with a precision of one decimal place' plus Table 4 is enough if uniform sampling is assumed. (ii) partially: the weight distribution is not named.",
+      "pages": "13, 26",
+      "lean": "partially, with the single missing item listed. The value coefficients themselves are fully specified."
+    },
+    {
+      "about": "optimal_value_can_change_sign",
+      "readings": "E1/E2 'no' is derived from Eq. (10) (positive costs up to a negligible-probability event at deg = 1), not stated by the paper. E3 could be 'no' if the Euclidean part dominates, but the combination rule is not printed and the feature part can be negative at deg = 1. E4 costs look positive in Fig. 6, but that is image content only.",
+      "pages": "26, 27",
+      "lean": "E1/E2 no (equation-derived); E3 and E4 unknown."
+    },
+    {
+      "about": "Sweep granularity",
+      "readings": "Relaxation (exact versus Rel, and GG versus MTZ for TSP) could be folded into the 'methods' sweep or kept as its own method-axis sweep. φ1 and φ2 could be one 'regularization' sweep or two. The E3 φ2 sweep rests only on Fig. 14 (unregularized versus φ2 = 1.0).",
+      "pages": "31, 32, 33, 34, 35",
+      "lean": "Separate sweeps: S11/S18 for relaxation, φ1 and φ2 separately, and S19 for the two-value TSP regularization comparison."
+    },
+    {
+      "about": "Claims: rankings skipped versus recorded",
+      "readings": "Skipped as size-free rankings or non-metric statements: Finding #2 (two-stage 'performs worse than SPO+'); the random forest being best with 5000 samples; 'a tighter bound does reduce the regret more' and 'DBB Rel with GG formulation shows advantages over DBB' (p. 32); DPO excluded for 'consistently subpar performance' (p. 27); 'occasionally even reducing regret more' for Fig. 14 (sentence crosses pp. 34-35); Finding #5 'good decisions'; training-time and MSE statements. Recorded although borderline: Finding #1 as (a), the Auto-Sklearn/output-dimension sentence as (b), 'competitive result' and 'preserving decision quality' as d1.",
+      "pages": "27, 29-36",
+      "lean": "As recorded. A stricter reader could drop Finding #1 and the 'competitive' and 'preserving' d1 records. A looser one could add the DPO 'subpar' sentence and the tighter-relaxation sentence, as d1 and (a) on S18 respectively."
+    },
+    {
+      "about": "Qualitative levels as type (c)",
+      "readings": "'can achieve low regret', 'can reach low decision errors' and 'impressive performance levels' state no number. They are either (c) with interpreted = yes (the level is read as good or near-optimal) or not claims at all.",
+      "pages": "30, 34, 36",
+      "lean": "Recorded as (c), interpreted yes, each with a note that no numeric level is given. The paper states no numeric regret level in prose anywhere."
+    },
+    {
+      "about": "E5 metric formula",
+      "readings": "The printed path-accuracy formula compares z*(c)_j with z*(c_hat)_j, although z* is the optimal objective value. The prose ('proportion of edges in the predicted solution that also appear in the optimal solution') implies w*. The prose also describes a precision-like quantity, whereas the formula is an element-wise match rate over all d entries.",
+      "pages": "35",
+      "lean": "Kept the frozen solution-distance type; reference solution is the true-cost optimal path. The formula/prose mismatch is noted, not resolved."
+    }
+  ],
+  "notes": "No results table exists anywhere in the paper; all experiment results are in figures. The paper reports no numeric regret values in prose. Fig. 13 is linked to E1-E3 by its panel titles, although the Section 6.5 prose mentions only the shortest path. Figs. 13 and 14 plot averages over 10 repetitions, whereas Figs. 7-9, 11 and 12 show boxplots. MSE panels, training-time figures (Figs. 5, 10) and the Fig. 3 metric-validation exhibit carry no sweeps or claims here. Several quotes are deliberately cut to avoid math symbols, subscripts, curly quotes or line-break hyphens that may not survive text extraction; 'negligible' and 'particularly' are quoted in their de-hyphenated form as they appear in the extracted page text.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01QCsrqc9w2PmeFJkXutfv4w",
+    "custom_id": "SF0270_p2_r5_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 14265,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 96064,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 53760,
+      "output_tokens_details": {
+        "thinking_tokens": 23963
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E4.extras.problem_origin: value 'benchmark instance (library or competition, e.g. TSPLIB, ICON)' not in vocabulary",
+      "E5.metric.optimal_value_can_change_sign: null but not nullable",
+      "E5.extras.problem_origin: value 'benchmark instance (library or competition, e.g. TSPLIB, ICON)' not in vocabulary"
+    ],
+    "fragments_checked": 137,
+    "fragments_failed": 3
+  }
+}

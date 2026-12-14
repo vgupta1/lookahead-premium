@@ -1,0 +1,180 @@
+{
+  "row_id": "SW0072",
+  "pdf_files": [
+    "SW0072_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": "",
+        "artifact_kind": "other",
+        "evidence_type": "absence",
+        "evidence": "I read all 9 pages in full, including the abstract, introduction footnotes, the end of Section 1, the Acknowledgements and the References. I searched the text for 'http', 'github', 'code', 'available' and 'repository'. The only URL is https://github.com/nvidia/warp in the reference list (Macklin 2022), which is a cited third-party tool. No code or data URL is printed for the paper's own work.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 8,
+        "section": "References"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "4",
+        "4.1",
+        "4.2"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Table 6",
+        "Table 7",
+        "Table 8"
+      ],
+      "problem_name": {
+        "value": "optimal control (driving policy of the ego-vehicle, route/heading-conditioned)",
+        "evidence_type": "quote",
+        "evidence": "For optimal control, we evaluate the policy head of our driving agent.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD) replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic,",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1",
+        "note": "The sentence continues: 'large-scale Waymo Open Motion Dataset (WOMD)'. The quote was truncated at the line break."
+      },
+      "metric_name": {
+        "value": "ADE (average displacement error)",
+        "evidence_type": "quote",
+        "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 4,
+        "section": "4"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 4,
+        "section": "4",
+        "note": "ADE measures the distance between the trajectory realized by the agent's chosen actions and the expert (reference) trajectory, so I classified it as a solution-distance metric. Overlap and offroad rates are also reported alongside it."
+      },
+      "note": "Folds together four tables that use the same problem, data and metric: Table 2 (APG policy vs baselines, heading-conditioned), Table 6 (state planner vs previous APG; the APG row 2.0083 is identical to Table 2), Table 7 (MPC with different scoring rewards) and Table 8 (MPC rollouts/top-k/future steps, conditioned on expert heading). Methods and MPC settings are treated as sweeps."
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "4",
+        "4.1"
+      ],
+      "figures_tables": [
+        "Table 3",
+        "Table 4"
+      ],
+      "problem_name": {
+        "value": "optimal control without route conditioning (driving like a human with no intended destination)",
+        "evidence_type": "quote",
+        "evidence": "Our second optimal control experiment validates not whether the agent can reach a specifc destination",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD) replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic,",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1"
+      },
+      "metric_name": {
+        "value": "min ADE",
+        "evidence_type": "quote",
+        "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "This measures whether the learned policy can cover any reasonable expert trajectory",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4"
+      },
+      "note": "Table 4 compares the 32-rollout minADE against multi-agent Sim Agents methods, which are evaluated on all agents rather than only the ego vehicle. I treat this as part of the same experiment."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether ADE / min ADE against the human expert trajectory counts as a decision-quality metric at all, and whether this paper is in audit scope",
+      "readings": "(a) ADE is the distance between the trajectory produced by the agent's decisions (actions) and the expert reference trajectory, i.e. a distance-to-reference decision metric, so these are experiments. (b) ADE is a trajectory-forecasting accuracy metric, and the paper has no predict-then-optimize optimization problem, so there are no experiments.",
+      "pages": "4, 5, 7",
+      "lean": "(a). I listed the experiments because the protocol says inclusion is decided later. Scope is likely out (autonomous-driving control, not decision-focused learning)."
+    },
+    {
+      "about": "Overlap and offroad rates",
+      "readings": "These could be treated as additional decision metrics, which would create sibling experiments sharing runs. Alternatively they are safety/feasibility rates rather than regret or distance-to-optimal metrics.",
+      "pages": "4-7",
+      "lean": "Not treated as separate experiments. They fit none of the listed decision-quality metric types."
+    },
+    {
+      "about": "Whether route-conditioned (E1) and no-route-conditioning (E2) are one experiment or two",
+      "readings": "(a) They are the same driving problem and dataset, differing only in conditioning, which would be a setting. (b) They are split because the reported metric definition changes from single-trajectory ADE to min ADE over N rollouts.",
+      "pages": "5",
+      "lean": "Two experiments. The metric definition changes."
+    },
+    {
+      "about": "Whether Tables 6, 7 and 8 (planner, MPC scoring, MPC rollouts) are separate experiments",
+      "readings": "(a) They are the same problem, data and ADE metric with a different method or action-selection scheme, so they fold into E1. (b) The planner and MPC are distinct task setups. Table 8's 1-rollout ADE (~3.59) is far from Table 2's 1.81, which suggests a different setup ('condition on the expert heading').",
+      "pages": "5, 7",
+      "lean": "(a). Method and conditioning variants are treated as sweeps, and the problem, data source and metric definition are unchanged."
+    },
+    {
+      "about": "Table 5 (relative odometry ADE vs time horizon, with/without DiffSim)",
+      "readings": "It measures the distance between the imagined (predicted) trajectory and the realized one. That is a prediction-accuracy metric, not decision quality. It could be argued to be a trajectory-distance metric.",
+      "pages": "7",
+      "lean": "Excluded as a metric of the prediction."
+    }
+  ],
+  "notes": "Page numbers printed on the pages (24467-24475) differ from PDF page positions (1-9). The extracted text uses ligature-dropped spellings (e.g. 'specifc', 'fnal'); quotes preserve these. Figures 3, 4 and 5 are qualitative only (odometry imagination, planner trajectories, inverse-state norm) and report no decision metric. There is no appendix or supplement.",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01RFe3wHfrnPup7gUHriuP8C",
+    "custom_id": "SW0072_p1_r3_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 31025,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4851,
+      "output_tokens_details": {
+        "thinking_tokens": 2263
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 8,
+    "fragments_failed": 0
+  }
+}

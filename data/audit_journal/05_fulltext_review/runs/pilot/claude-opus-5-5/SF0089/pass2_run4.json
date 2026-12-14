@@ -1,0 +1,1004 @@
+{
+  "row_id": "SF0089",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0089_main.pdf",
+    "SF0089_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the cost vector (edge costs) of the shortest-path problem, one component per edge (d = 40)",
+          "evidence_type": "quote",
+          "evidence": "A random-forests approach that independently trains d different random-forest models for each component of the cost vector",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6",
+          "note": "The general setup on page 4 says the unknown is the objective cost vector c, predicted from features x."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In this paper, we focus on predicting unknown parameters of a contextual stochastic optimization problem, where the parameters appear linearly in the objective function—that is, the cost vector of any linear, convex, or integer optimization problem.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 2,
+          "section": "1"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "Nominal (downstream) optimization problem, which is of the form :: P(c): z*(c) := min_w c^T w s.t. w ∈ S",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 5,
+          "section": "2",
+          "note": "Shortest path is an LP with network-flow constraints. The objective is linear in the predicted cost c."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "Furthermore, we use a validation-set approach, where we train the 10 different models on a training set of size n and then use an independent validation set of size n/4 to pick the model that performs best with respect to the SPO loss.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "In this section, we present computational results of synthetic data experiments, wherein we empirically examine the quality of the SPO+ loss function",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 13,
+          "section": "6"
+        },
+        "y_given_x": {
+          "value": "mixed arms",
+          "evidence_type": "quote",
+          "evidence": "we vary the noise half-width parameter ε¯ ∈ {0, 0.5}",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 15,
+          "section": "6.1.2",
+          "note": "When ε̄ = 0, the multiplicative noise is uniform on [1, 1], so c is a fixed function of x. When ε̄ = 0.5, c is stochastic given x."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "quote",
+          "evidence": "After the decision w∗(cˆ) is implemented, the cost incurred is with respect to the cost vector c that is actually realized.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 6,
+          "section": "3",
+          "note": "The SPO loss is c^T w*(ĉ) − z*(c), with c the realized test cost vector c̃_i (Definition 1/2, page 6). In the ε̄ = 0 arm the look-ahead and true-model oracles coincide."
+        },
+        "denominator": {
+          "value": "look-ahead oracle cost",
+          "evidence_type": "quote",
+          "evidence": "Note that we naturally normalize by the total optimal cost of the test set given full information, which with high probability will be a positive number for the examples studied herein.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "ratio of sums",
+          "evidence_type": "equation",
+          "evidence": "then we define the normalized test SPO loss of a previously trained model :: NormSPOTest(f̂) := Σ_{i=1}^{n_test} ℓ_SPO(f̂(x̃_i), c̃_i) / Σ_{i=1}^{n_test} z*(c̃_i)",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "then we define the normalized test SPO loss of a previously trained model :: NormSPOTest(f̂) := Σ_i ℓ_SPO(f̂(x̃_i), c̃_i) / Σ_i z*(c̃_i), with ℓ_SPO(ĉ,c) := max_{w∈W*(ĉ)} c^T w − z*(c)",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "We consider a shortest-path problem on a 5 × 5 grid network, where the goal is to go from the northwest corner to the southeast corner, and the edges only go south or east.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1",
+          "note": "The nominal problem (2) is a minimization of c^T w."
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "Figure 4 summarizes our findings, and note that the box plot for each configuration of the parameters is across the 50 independent trials.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 15,
+          "section": "6.1.2"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "yes",
+          "evidence_type": "quote",
+          "evidence": "Note that we naturally normalize by the total optimal cost of the test set given full information, which with high probability will be a positive number for the examples studied herein.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6",
+          "note": "For even deg, c_ij = [(·+3)^deg + 1]·ε > 0 always. For deg = 1, an edge cost becomes negative only if (B*x)_j/√p < −4, which is possible but has negligible probability. The authors' own 'with high probability' hedge acknowledges this. See judgment_calls."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G shortest path",
+          "evidence_type": "equation",
+          "evidence": "Then, the cost vector ci is generated according :: c_ij = [((1/√p)(B*x_i)_j + 3)^deg + 1]·ε_ij, ε_ij ~ U[1−ε̄, 1+ε̄], x_i ~ N(0, I_p), B* entries Bernoulli(0.5)",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1.1",
+          "note": "This paper is the originating source of the E&G shortest-path generator."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "adjudication",
+          "evidence": "Generator is defined in this paper itself (Section 6.1.1), i.e., the source of 'E&G shortest path'; nothing is modified relative to itself.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1.1"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "First, we generate a random matrix B∗ ∈ Rd×p that encodes the parameters of the true model, whereby each entry of B∗ is a Bernoulli random variable that is equal to 1 with probability 0.5.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1.1",
+          "note": "Every generator element is given: B*, the x distribution, the cost formula, the noise distribution, p = 5, d = 40, and the values of n, deg and ε̄ (page 15)."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Normalized Test Set SPO Loss for the SPO+, Least Squares, Absolute Loss, and Random-Forests Methods on Shortest-Path Problem Instances",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 15,
+          "section": "6.1.2",
+          "note": "Results are shown only as Figure 4 box plots. No results table appears in the paper or supplement."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Searched main and supplement for 'Table': no results table exists; Sections 6, 6.1, 6.2 and Appendix D read in full. Results appear only in Figures 4 and 5.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 15,
+          "section": "6.1.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named: JuMP (Julia) with Gurobi solver",
+          "evidence_type": "quote",
+          "evidence": "Specifically, we use the JuMP package in Julia (Dunning et al. 2017) with the Gurobi solver to implement Problem (14).",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "We consider a shortest-path problem on a 5 × 5 grid network, where the goal is to go from the northwest corner to the southeast corner, and the edges only go south or east.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We consider a shortest-path problem on a 5 × 5 grid network, where the goal is to go from the northwest corner to the southeast corner, and the edges only go south or east.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6.1",
+          "note": "The constraints are a stylized grid network flow. The costs come from the synthetic generator."
+        }
+      },
+      "note": "Regularization (ℓ1, λ tuned over 10 log-spaced values) is used for n ∈ {100, 1,000} and not for n = 5,000. This is grid tuning and is not recorded as a sweep."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "cost vector = negative of the incremental asset returns (d = 50 assets)",
+          "evidence_type": "quote",
+          "evidence": "the cost vector c in (2) represents the negative of the incremental returns of the assets",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "we presume that there are auxiliary features that may be used to predict the returns of d different assets, but that the covariance matrix of the asset returns does not depend on the auxiliary features.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "Only the returns (the objective) are predicted. Σ and γ in the constraint are fixed and known."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "then the feasible region S in (2) is given by :: min_w c^T w s.t. w ∈ S := {w : w^T Σ w ≤ γ, e^T w ≤ 1, w ≥ 0}, c = −r̃",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "The objective is linear in the predicted returns. The risk enters only as a known constraint."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "For each combination of these two parameters, we again ran 50 independent trials and used a test set of size 10,000.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "In this experiment, we set the number of assets d = 50 and the return vectors and features are synthetically generated according to a similar process as before.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 9,
+          "section": "D"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "2. The observed return vector :: r̃_i := r̄_i + L f + 0.01 τ ε, f ~ N(0, I_4), ε ~ N(0, I_50), τ ∈ {1, 2}",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D",
+          "note": "τ is never 0, so every arm has noise."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "quote",
+          "evidence": "After the decision w∗(cˆ) is implemented, the cost incurred is with respect to the cost vector c that is actually realized.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 6,
+          "section": "3",
+          "note": "Figure 5 reports the same normalized test SPO loss defined in Section 6 for all experiments. z*(c̃_i) uses the realized returns."
+        },
+        "denominator": {
+          "value": "look-ahead oracle cost",
+          "evidence_type": "quote",
+          "evidence": "Note that we naturally normalize by the total optimal cost of the test set given full information, which with high probability will be a positive number for the examples studied herein.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6",
+          "note": "For the portfolio, w = 0 is feasible, so z*(c) ≤ 0. The literal denominator is therefore nonpositive, yet Figure 5 plots positive percentages. The paper never says how the sign is handled. See judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "ratio of sums",
+          "evidence_type": "equation",
+          "evidence": "then we define the normalized test SPO loss of a previously trained model :: NormSPOTest(f̂) := Σ_i ℓ_SPO(f̂(x̃_i), c̃_i) / Σ_i z*(c̃_i)",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "then we define the normalized test SPO loss of a previously trained model :: NormSPOTest(f̂) := Σ_i ℓ_SPO(f̂(x̃_i), c̃_i) / Σ_i z*(c̃_i)",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 14,
+          "section": "6",
+          "note": "The formula is shared with E1. Its sign handling for a negative z* in the portfolio case is not stated."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "the cost vector c in (2) represents the negative of the incremental returns of the assets",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "Return maximization is cast as minimizing c^T w with c = −r̃."
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "For each combination of these two parameters, we again ran 50 independent trials and used a test set of size 10,000.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D",
+          "note": "Figure 5 (main page 16) shows box plots across the trials."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "then the feasible region S in (2) is given by :: S := {w : w^T Σ w ≤ γ, e^T w ≤ 1, w ≥ 0}; w = 0 ∈ S, so z*(c) ≤ 0 for every c",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2",
+          "note": "z* is always nonpositive (zero only if all incremental returns are ≤ 0), so it never changes sign. It is, however, never positive, which conflicts with the paper's 'positive number' remark."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G portfolio",
+          "evidence_type": "equation",
+          "evidence": "The conditional mean :: r̄_ij := ((0.05/√p)(B*x_i)_j + (0.1)^{1/deg})^deg; r̃_i := r̄_i + L f + 0.01 τ ε; c_i := −r̃_i",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D",
+          "note": "This paper is the originating source of the E&G portfolio generator."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "adjudication",
+          "evidence": "Generator is defined in this paper itself (Appendix D), i.e., the source of 'E&G portfolio'; nothing is modified relative to itself.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 9,
+          "section": "D"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "each entry of L is uniformly distributed on [−0.0025τ, 0.0025τ ] independently of everything else.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 9,
+          "section": "D",
+          "note": "Specified: B*, L, x, the r̄ and r̃ formulas, Σ = LL^T + (0.01τ)^2 I, γ = 2.25·w̄^TΣw̄ with w̄ = e/10, p = 5, and d = 50. The SGD training hyperparameters (step size, batch size, iterations) are not given, but these belong to the method, not the generator."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Normalized Test Set SPO Loss for the SPO+, Least-Squares, Absolute-Loss, and Random-Forests Methods on Portfolio-Optimization Instances",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Searched main and supplement for 'Table': no results table exists; results appear only as Figure 5 box plots.",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named: Gurobi (baselines); SPO+ trained with authors' SGD (Algorithm 1)",
+          "evidence_type": "quote",
+          "evidence": "and in the same manner as before we directly solve the optimization problems of methods (2.) and (3.) using Gurobi.",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D"
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "Here, we consider a simple portfolio-selection problem based on the classical Markowitz model (Markowitz 1952).",
+          "pdf_file": "SF0089_main.pdf",
+          "page": 16,
+          "section": "6.2"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We set the risk level parameter γ, which is part of the definition of the feasible region S, to",
+          "pdf_file": "SF0089_supp.pdf",
+          "page": 10,
+          "section": "D",
+          "note": "γ := 2.25·w̄^TΣw̄, with Σ built from the randomly generated L. The constraint parameters are synthetic."
+        }
+      },
+      "note": "w̄ := e/10 with d = 50 sums to 5. It is used only to set γ."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "we vary the parameter deg ∈ {1, 2, 4, 6, 8}",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 15,
+        "section": "6.1.2"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "and the parameter deg dictates the degree of the polynomial.",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 14,
+        "section": "6.1.1",
+        "note": "The authors also say deg 'controls the amount of model misspecification'."
+      },
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "ε̄",
+        "evidence_type": "quote",
+        "evidence": "we vary the noise half-width parameter ε¯ ∈ {0, 0.5}",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 15,
+        "section": "6.1.2"
+      },
+      "authors_describe_as": {
+        "value": "noise",
+        "evidence_type": "quote",
+        "evidence": "is a multiplicative noise term that is generated independently at random from the uniform distribution",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 14,
+        "section": "6.1.1"
+      },
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "We vary the training-set size n ∈ {100, 1,000, 5,000}",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 15,
+        "section": "6.1.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare the performance of four different methods",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 14,
+        "section": "6"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "deg",
+        "evidence_type": "quote",
+        "evidence": "the parameter deg ∈ {1, 4, 8, 16}",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 10,
+        "section": "D"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "Note that the particular functional form of the conditional mean returns in step (1.) above is also a polynomial function of the features x",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 10,
+        "section": "D"
+      },
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "τ",
+        "evidence_type": "quote",
+        "evidence": "and the noise level parameter τ ∈ {1, 2}",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 10,
+        "section": "D",
+        "note": "Figure 5 labels this facet 'Noise Factor'."
+      },
+      "authors_describe_as": {
+        "value": "noise",
+        "evidence_type": "quote",
+        "evidence": "for some noise level parameter τ ≥ 0, we generate a factor loading matrix",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 9,
+        "section": "D"
+      },
+      "presented": "yes",
+      "note": "τ also scales Σ and, through γ, the feasible region. The authors call it a noise level."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E2",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "We varied the training set size n ∈ {100, 1000}",
+        "pdf_file": "SF0089_supp.pdf",
+        "page": 10,
+        "section": "D"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Normalized Test Set SPO Loss for the SPO+, Least-Squares, Absolute-Loss, and Random-Forests Methods on Portfolio-Optimization Instances",
+        "pdf_file": "SF0089_main.pdf",
+        "page": 16,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    }
+  ],
+  "claims": [
+    {
+      "quote": "Numerical experiments on shortest-path and portfolio-optimization problems show that the SPO framework can lead to significant improvement under the predict-then-optimize paradigm, in particular, when the prediction model being trained is misspecified.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "shortest-path and portfolio-optimization problems",
+      "axis": "model misspecification (polynomial degree deg)",
+      "links": null,
+      "sweep_links": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "quote": "Numerical experiments on shortest-path and portfolio-optimization problems show that the SPO framework can lead to significant improvement under the predict-then-optimize paradigm, in particular, when the prediction model being trained is misspecified.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "shortest-path and portfolio-optimization problems",
+      "axis": null,
+      "links": null,
+      "sweep_links": null,
+      "note": "Qualitative gap size: 'significant improvement'."
+    },
+    {
+      "quote": "We find that linear models trained using SPO+ loss tend to dominate random-forest algorithms, even when the ground truth is highly nonlinear.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "nonlinearity of ground truth (polynomial degree deg)",
+      "links": null,
+      "sweep_links": [
+        "S1",
+        "S5"
+      ],
+      "note": "Borderline: this could be read as a pure ranking. See judgment_calls."
+    },
+    {
+      "quote": "However, when the ultimate goal is to solve a downstream optimization task, the SPO+ loss is the natural choice, as it is tailored to the optimization problem and works significantly better in practice than LS.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 2,
+      "section": "1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": null,
+      "sweep_links": null
+    },
+    {
+      "quote": "Empirically, we observe that, even when the prediction task is challenging due to model misspecification, the SPO framework can still yield near-optimal decisions.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 2,
+      "section": "1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": null,
+      "sweep_links": null
+    },
+    {
+      "quote": "Generally, the value of our SPO framework increases as the degree of model misspecification increases.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 3,
+      "section": "1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "degree of model misspecification (deg)",
+      "links": null,
+      "sweep_links": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "quote": "This is precisely due to the fact the SPO framework makes “better” wrong predictions, essentially “tricking” the optimization problem into finding near-optimal solutions.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 3,
+      "section": "1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": null,
+      "sweep_links": null
+    },
+    {
+      "quote": "Remarkably, a linear model trained using SPO+ even dominates a state-of-the-art random-forests algorithm, even when the ground truth is highly nonlinear.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 3,
+      "section": "1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "nonlinearity of ground truth (polynomial degree deg)",
+      "links": null,
+      "sweep_links": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "quote": "From Figure 4, we can see that for small values of the deg parameter—that is, deg ∈ {1, 2}—the absoluteloss, least-squares, and SPO+ methods perform comparably, with the least-squares method slightly dominating in the case of noise",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The quote is truncated before 'with ε̄ = 0.5', whose symbols extract poorly. The PDF prints 'absolute-loss', hyphenated at a line break."
+    },
+    {
+      "quote": "From Figure 4, we can see that for small values of the deg parameter—that is, deg ∈ {1, 2}—the absoluteloss, least-squares, and SPO+ methods perform comparably, with the least-squares method slightly dominating in the case of noise",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg (small values) and noise half-width ε̄",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1",
+        "S2"
+      ],
+      "note": "This is the regime-dependent behaviour along deg and ε̄ (least squares leads when there is noise)."
+    },
+    {
+      "quote": "The slight dominance of least squares (and sometimes the absolute loss as well) in these cases might be explained by some inherent robustness properties of the least-squares loss.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "On the other hand, as the parameter deg grows and the degree of model misspecification increases, then the SPO+ approach generally begins to perform best across all instances, except when n = 5,000, in which case random forests performs comparably to SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ]
+    },
+    {
+      "quote": "On the other hand, as the parameter deg grows and the degree of model misspecification increases, then the SPO+ approach generally begins to perform best across all instances, except when n = 5,000, in which case random forests performs comparably to SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "'performs comparably' at n = 5,000."
+    },
+    {
+      "quote": "This behavior suggests that the SPO+ loss is better than the competitors at leveraging additional data and stronger nonlinear signals.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg (strength of nonlinear signal)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "The 'additional data' part is a training-set-size trend and is not a claim. Only the deg reading is recorded."
+    },
+    {
+      "quote": "It is interesting to point out that random forests generally does not perform well, except when n = 5,000, in which case it performs comparably to SPO+, which uses a much simpler linear hypothesis class.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 15,
+      "section": "6.1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The n-dependence is a training-set-size trend and is not recorded as (a)."
+    },
+    {
+      "quote": "Indeed, when n ∈ {100, 1,000}, random forests almost always performs worst, except for when n = 1,000 and deg ∈ {6, 8}, in which case random forests outperforms least squares, performs comparably to the absolute-loss method, and is strongly dominated by SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "Indeed, when n ∈ {100, 1,000}, random forests almost always performs worst, except for when n = 1,000 and deg ∈ {6, 8}, in which case random forests outperforms least squares, performs comparably to the absolute-loss method, and is strongly dominated by SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.1.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "The random forests' relative position changes at deg ∈ {6, 8}."
+    },
+    {
+      "quote": "Generally, we observe similar patterns as in the shortest-path experiment, although comparatively larger values of deg are needed to demonstrate the relative superiority of SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "deg",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S5"
+      ]
+    },
+    {
+      "quote": "Generally, we observe similar patterns as in the shortest-path experiment, although comparatively larger values of deg are needed to demonstrate the relative superiority of SPO+.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "portfolio optimization vs shortest path (deg at which SPO+ superiority appears)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "In summary, across all of our experiments, our results indicate that as long as there is some degree of model misspecification, then SPO+ tends to offer significant value over competing approaches, and this value is further strengthened in cases where more data are available.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "degree of model misspecification (deg)",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S1",
+        "S5"
+      ],
+      "note": "The 'more data' clause is a training-set-size trend and is not recorded."
+    },
+    {
+      "quote": "In summary, across all of our experiments, our results indicate that as long as there is some degree of model misspecification, then SPO+ tends to offer significant value over competing approaches, and this value is further strengthened in cases where more data are available.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "The SPO+ approach is either always close to the best approach or dominating all other approaches, making it a fairly suitable choice across all parameter regimes.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 16,
+      "section": "6.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "Thus, least squares performs well when the ground truth is near linear, although, at least empirically, SPO+ strongly outperforms all approaches when there is model misspecification.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 17,
+      "section": "7",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "degree of model misspecification (deg)",
+      "links": null,
+      "sweep_links": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "quote": "Thus, least squares performs well when the ground truth is near linear, although, at least empirically, SPO+ strongly outperforms all approaches when there is model misspecification.",
+      "pdf_file": "SF0089_main.pdf",
+      "page": 17,
+      "section": "7",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": null,
+      "sweep_links": null
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "E2 denominator sign",
+      "readings": "(i) The Section 6 formula divides by Σ z*(c̃_i). For the portfolio, z* ≤ 0 because w = 0 is feasible, so the literal ratio would be ≤ 0, yet Figure 5 shows positive percentages. The authors presumably normalize by |Σ z*| or the magnitude of the optimal return. (ii) Some other unstated denominator was used.",
+      "pages": "main 14 (definition and 'positive number' remark), main 16 (S definition, Figure 5)",
+      "lean": "Record 'look-ahead oracle cost' with ratio of sums (the shared definition) and flag the unstated sign handling."
+    },
+    {
+      "about": "E1 optimal_value_can_change_sign",
+      "readings": "'no': costs are positive by construction for even deg and practically positive for deg = 1. 'yes': for deg = 1 an edge cost can be negative when (B*x)_j/√p < −4, and the authors hedge that the denominator is positive only 'with high probability'.",
+      "pages": "main 14",
+      "lean": "yes (possible in principle, negligible probability)"
+    },
+    {
+      "about": "Abstract/intro 'SPO+ dominates random forests even when ground truth is highly nonlinear'",
+      "readings": "Read as a pure ranking (not a claim), or as behaviour along the deg sweep (type a).",
+      "pages": "main 1, 3",
+      "lean": "Type (a). The 'even when highly nonlinear' qualifier ties the ranking to the deg axis."
+    },
+    {
+      "about": "Claims excluded",
+      "readings": "Excluded: the Section 3.1 illustrative-example statements ('SPO lines have zero training error') and the page-2 sentence pointing to Section 3.1, because they concern an illustrative example, not a frozen experiment. Also excluded: the 'outperforms LS in several experimental settings' sentences on pages 11–12, which are rankings with no size. Also excluded: the page-16 interpretive sentence 'least squares is prone to outliers ... SPO+ is best able to adapt' (rankings and training-set-size reasoning). Any of these could alternatively be recorded as (c), (a) or d1.",
+      "pages": "main 2, 8–9, 11, 12, 16",
+      "lean": "exclude"
+    },
+    {
+      "about": "Oracle in the E1 ε̄ = 0 arm",
+      "readings": "With zero noise, the look-ahead and true-model oracles coincide.",
+      "pages": "main 14–15",
+      "lean": "look-ahead (the definition uses realized costs)"
+    }
+  ],
+  "notes": "The frozen enumeration (E1 shortest path, E2 portfolio) looks correct. This paper is the originating source of both E&G generators. The E2 SPO+ model is trained by SGD (Algorithm 1) without early stopping. Its step-size, batch-size and iteration settings are not reported, even though Appendix C says Section 6 describes them. All results are box plots only. There are no tables.",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01VG596oiQ34dqcPQzJbgAVL",
+    "custom_id": "SF0089_p2_r4_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 9331,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 91296,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 33865,
+      "output_tokens_details": {
+        "thinking_tokens": 18544
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 74,
+    "fragments_failed": 11
+  }
+}

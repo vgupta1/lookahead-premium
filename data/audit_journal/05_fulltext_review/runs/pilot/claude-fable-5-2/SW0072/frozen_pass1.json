@@ -1,0 +1,540 @@
+{
+  "row_id": "SW0072",
+  "pdf_files": [
+    "SW0072_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": null,
+        "artifact_kind": null,
+        "evidence_type": "absence",
+        "evidence": "Read all 9 PDF pages in full (abstract, Sections 1-5, Acknowledgements, References), looking for any code or data release statement and for the strings 'http', 'github', 'www', 'code', 'supplement', 'open-source', 'available'. 'http'/'github' occur only in the reference list on p.8 (Macklin 2022, the third-party Warp repository https://github.com/nvidia/warp). 'www' occurs only in the AAAI copyright footer on p.1. 'open-source' occurs only in a cited paper's title (p.8). 'available' occurs only in statements about simulator dynamics and inverse kinematics, never about releasing code or data. 'supplement' has no hits. The paper prints no URL for its own code or data.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": null,
+        "section": null,
+        "note": "The list holds only this absence record; no artifact URL is stated by the paper."
+      }
+    ],
+    "alignment": {
+      "appendix_start_page": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": null,
+          "2": null,
+          "3": null
+        }
+      },
+      "separate_supplement": {
+        "value": false,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": false,
+          "2": false,
+          "3": false
+        }
+      }
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Table 6",
+        "Table 7",
+        "Table 8"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle, route-conditioned (the paper's sub-headings: 'Optimal control', 'Optimal planners', 'Model Predictive Control (MPC)')",
+        "evidence_type": "quote",
+        "evidence": "Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1",
+        "note": "The paper has no single name for the decision problem. I treat the APG policy head (Table 2), the state planner with inverse kinematics (Table 6) and test-time MPC (Tables 7, 8) as methods for the same closed-loop driving problem; see judgment_calls."
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "ADE (average displacement error of a single realized trajectory against the expert trajectory)",
+        "evidence_type": "quote",
+        "evidence": "Whenever route conditioning is used and the agent knows the intended destination, we only realize a single trajectory and report its ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments (Metrics)"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "To evaluate the quality of realized trajectories, we compute the average (over timesteps) displacement error (ADE) of a realized trajectory compared to the expert one.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 4,
+        "section": "4 Experiments (Metrics)",
+        "note": "ADE is the distance between the executed trajectory and the expert (log) trajectory, which the paper treats as the optimal reference. It is not a regret or an objective value in the predict-then-optimize sense."
+      },
+      "shares_runs_with": [
+        "E2",
+        "E3"
+      ],
+      "note": "[run 1] Table 6 repeats Table 2's 'APG (previous)' row with identical numbers (2.0083 / 0.0800 / 0.0282), which supports reading the planner as another method under the same evaluation setup. Table 7 does not state its route conditioning; its ADEs (about 1.81) match Table 2's 'APG (ours)'. Table 8 is stated to 'condition on the expert heading', yet its ADEs (3.2-3.6) are far from Table 7's and close to Table 3's single-rollout no-route value (3.5725); its setup may differ in unstated ways. Figure 4 is qualitative only (planner trajectories against ground truth). The same tables also report overlap and offroad rates, which are not listed as separate experiments (see judgment_calls). [run 2] Single-trajectory, route-conditioned setting (page 5 says that with route conditioning only one trajectory is realized and its ADE reported). Table 2 = APG policy vs baselines; Table 6 = planner vs previous APG; Tables 7 and 8 = MPC action selection. Figure 4 (planner trajectories vs ground truth) and Figure 5 are qualitative and report no metric value, so they are not listed. Table 5 also uses the label 'ADE' but measures imagined vs realized trajectory (a prediction metric) and is excluded; see judgment_calls. Table 8's values (about 3.2-3.6) are far from Tables 2 and 7 (about 1.81) although the text says it conditions on the expert heading; see judgment_calls. [run 3] Table 2 = policy head (APG) vs. baselines; Table 6 = planner head vs. previous APG; Tables 7 and 8 = MPC action selection at test time. Figure 4 shows qualitative planner trajectories (no metric) and is not listed. Table 8's ADE values (3.2-3.6) are far from those of Tables 2/6/7 (about 1.8-2.0) although the text says the agent is conditioned on the expert heading; the setup difference is not explained (see judgment_calls).",
+      "alignment": {
+        "agreement": "unanimous",
+        "run_ids": {
+          "1": "E1",
+          "2": "E1",
+          "3": "E1"
+        }
+      }
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Table 6",
+        "Table 7",
+        "Table 8"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle (autonomous driving: realize a trajectory close to the expert one)",
+        "evidence_type": "quote",
+        "evidence": "Optimal control. For optimal control, we evaluate the policy head of our driving agent. Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "overlap (overlap rate: proportion of scenarios with at least one collision in the realized trajectory)",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "The paper defines the rate only in its 'minimum' form. In the single-trajectory tables (2, 6, 7, 8) the column is labelled just 'overlap', and the lowest-ADE trajectory is the only one realized."
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "Neither category fits cleanly. It is a cost-like rate of undesirable events for the realized trajectory, not a distance to a reference decision and not a regret against an oracle. Whether it counts as a decision-quality metric at all is flagged in judgment_calls."
+      },
+      "shares_runs_with": [
+        "E1",
+        "E3"
+      ],
+      "note": "[run 2] Same runs and tables as E1, reported under the overlap column. [run 3] Same runs as E1, reported under the overlap (collision) rate.",
+      "alignment": {
+        "agreement": "majority",
+        "run_ids": {
+          "2": "E2",
+          "3": "E2"
+        }
+      }
+    },
+    {
+      "experiment_id": "E3",
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "figures_tables": [
+        "Table 2",
+        "Table 6",
+        "Table 7",
+        "Table 8"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle (autonomous driving: realize a trajectory close to the expert one)",
+        "evidence_type": "quote",
+        "evidence": "Optimal control. For optimal control, we evaluate the policy head of our driving agent. Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1"
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "offroad (offroad rate: proportion of scenarios with at least one offroad event in the realized trajectory)",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "The paper defines the rate only in its 'minimum' form. In the single-trajectory tables (2, 6, 7, 8) the column is labelled just 'offroad'."
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "Neither category fits cleanly. It is a cost-like rate of undesirable events for the realized trajectory, not a distance to a reference decision. See judgment_calls."
+      },
+      "shares_runs_with": [
+        "E1",
+        "E2"
+      ],
+      "note": "[run 2] Same runs and tables as E1, reported under the offroad column. [run 3] Same runs as E1, reported under the offroad rate.",
+      "alignment": {
+        "agreement": "majority",
+        "run_ids": {
+          "2": "E3",
+          "3": "E3"
+        }
+      }
+    },
+    {
+      "experiment_id": "E4",
+      "sections": [
+        "4.1"
+      ],
+      "figures_tables": [
+        "Table 3",
+        "Table 4"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle without route conditioning (second optimal control experiment)",
+        "evidence_type": "quote",
+        "evidence": "whether it can drive similar to a human without being provided with an intended destination (i.e. no route conditioning).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1",
+        "note": "The quote is the tail of the sentence that introduces the 'second optimal control experiment'. The start of that sentence is left out because it contains a ligature word that may not survive the text check."
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "min ADE (minimum ADE among multiple realized trajectories; 'MinADE' in Table 4)",
+        "evidence_type": "quote",
+        "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments (Metrics)"
+      },
+      "metric_type": {
+        "value": "solution-distance",
+        "evidence_type": "quote",
+        "evidence": "In those cases we realize multiple trajectories and report the minimum ADE among them (min ADE). This measures whether the learned policy can cover any reasonable expert trajectory (Montali et al. 2024).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments (Metrics)"
+      },
+      "shares_runs_with": [
+        "E5",
+        "E6"
+      ],
+      "note": "[run 1] Table 3 varies the number of rollouts (1, 4, 16, 32). Table 4 compares the 32-rollout min ADE with numbers for multi-agent Sim Agents challenge methods; the paper itself says the setups differ (ego-agent only versus all agents). Table 3 also reports min overlap and min offroad rates, which are not listed as separate experiments (see judgment_calls). [run 2] Table 3 varies the number of rollouts (1, 4, 16, 32). Table 4 compares the 32-rollout minADE with multi-agent Sim Agents challenge methods; the paper itself says the setups differ (its method is evaluated on the ego-agent only). [run 3] Table 3 varies the number of rollouts (1, 4, 16, 32). Table 4 compares the 32-rollout min ADE with multi-agent Sim Agents methods that predict for all traffic participants, whereas this paper evaluates the ego-agent only; the paper itself says the comparison is imperfect.",
+      "alignment": {
+        "agreement": "unanimous",
+        "run_ids": {
+          "1": "E2",
+          "2": "E4",
+          "3": "E4"
+        }
+      }
+    },
+    {
+      "experiment_id": "E5",
+      "sections": [
+        "4.1"
+      ],
+      "figures_tables": [
+        "Table 3"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle (autonomous driving), without route conditioning",
+        "evidence_type": "quote",
+        "evidence": "Optimal control. For optimal control, we evaluate the policy head of our driving agent. Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1",
+        "note": "Same decision problem as E1; this is the no-route-conditioning 'second optimal control experiment' on page 5."
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "min overlap (overlap rate within the lowest-ADE trajectory among multiple rollouts)",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "Neither category fits cleanly: a cost-like event rate on the selected trajectory. See judgment_calls."
+      },
+      "shares_runs_with": [
+        "E4",
+        "E6"
+      ],
+      "note": "[run 3] Same runs as E4 (Table 3), reported under the min overlap rate.",
+      "alignment": {
+        "agreement": "majority",
+        "run_ids": {
+          "2": "E5",
+          "3": "E5"
+        }
+      }
+    },
+    {
+      "experiment_id": "E6",
+      "sections": [
+        "4.1"
+      ],
+      "figures_tables": [
+        "Table 3"
+      ],
+      "problem_name": {
+        "value": "Optimal control of the ego-vehicle (autonomous driving), without route conditioning",
+        "evidence_type": "quote",
+        "evidence": "Optimal control. For optimal control, we evaluate the policy head of our driving agent. Table 2 shows that our trajectories obtained from rolling out a policy trained with APG are accurate.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4.1",
+        "note": "Same decision problem as E1; this is the no-route-conditioning 'second optimal control experiment' on page 5."
+      },
+      "dataset_name": {
+        "value": "Waymo Open Motion Dataset (WOMD), replayed in the Waymax simulator",
+        "evidence_type": "quote",
+        "evidence": "It is also data-driven, as it replays scenarios from the realistic, large-scale Waymo Open Motion Dataset (WOMD) (Ettinger et al. 2021).",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      "metric_name": {
+        "value": "min offroad (offroad rate within the lowest-ADE trajectory among multiple rollouts)",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "We also report the minimum overlap and offroad rates. They equal the proportion of scenarios in which at least one collision or offroad event occurs within the trajectory of lowest ADE.",
+        "pdf_file": "SW0072_main.pdf",
+        "page": 5,
+        "section": "4 Experiments",
+        "note": "Neither category fits cleanly: a cost-like event rate on the selected trajectory. See judgment_calls."
+      },
+      "shares_runs_with": [
+        "E4",
+        "E5"
+      ],
+      "note": "[run 3] Same runs as E4 (Table 3), reported under the min offroad rate.",
+      "alignment": {
+        "agreement": "majority",
+        "run_ids": {
+          "2": "E6",
+          "3": "E6"
+        }
+      }
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether the overlap (collision) and offroad rates in Tables 2, 3, 6, 7 and 8 are decision-quality metrics that should be separate experiments",
+      "readings": "Reading A: they describe the executed trajectory but are not a regret, an achieved objective value, or a distance to an optimal decision, so they are not listed. Reading B: they are costs incurred by the decision (a regret-style 'cost'), so each table would yield two more sibling experiments sharing runs with E1 or E2 (E1-overlap, E1-offroad, E2-min-overlap, E2-min-offroad).",
+      "pages": "p.5 (Metrics paragraph, Tables 2-3), p.7 (Tables 6-8)",
+      "lean": "Reading A. The training objective (Eqns. 1, 4) is distance to the expert state, and overlap/offroad fit neither metric_type cleanly. If the audit counts safety-event rates as decision costs, add the siblings with shares_runs_with.",
+      "run": 1
+    },
+    {
+      "about": "Whether the policy (Table 2), planner (Table 6) and MPC (Tables 7, 8) evaluations are one experiment or several",
+      "readings": "Reading A (adopted): one decision problem (drive the ego-vehicle to reproduce the expert trajectory, route-conditioned), one data source (WOMD/Waymax), one metric (single-trajectory ADE); policy head, planner plus inverse kinematics, and MPC are methods. Reading B: the paper frames 'optimal control' (state to action), 'state planning' (state to next state) and MPC action selection as separate tasks with 'separate, independent experiments', which would give three experiments (Table 2; Table 6 with Figure 4; Tables 7-8).",
+      "pages": "p.2 (separate, independent experiments), p.4 (Sec. 3.3, agent architecture), p.5-7 (Sec. 4.1-4.2)",
+      "lean": "Reading A. Table 6 reuses Table 2's 'APG (previous)' row verbatim as its comparator, and all four tables report the same ADE against the same expert logs. Table 8's very different ADE level (3.2-3.6 versus about 1.81 in Table 7) hints at an unstated setup difference that could justify splitting it out.",
+      "run": 1
+    },
+    {
+      "about": "Whether route-conditioned ADE (Table 2) and no-route-conditioning min ADE (Tables 3, 4) are one experiment or two",
+      "readings": "Reading A (adopted): two experiments, because the metric definition changes (minimum over several sampled trajectories versus a single trajectory) and the task input changes (no destination given). Reading B: one experiment, with route conditioning and number of rollouts as swept settings, since min ADE with one rollout equals ADE.",
+      "pages": "p.4-5 (Metrics), p.5 (Tables 2-4)",
+      "lean": "Reading A. The paper defines min ADE as a distinct quantity and calls this its 'second optimal control experiment'.",
+      "run": 1
+    },
+    {
+      "about": "Whether Table 5 (relative odometry, 'ADE [m] vs time horizon', with versus without DiffSim) is an experiment",
+      "readings": "Reading A (adopted): not an experiment. Its ADE is the distance between the world model's imagined trajectory and the realized trajectory, which is a metric of the prediction. Reading B: it is an ADE table and could be listed as a solution-distance experiment.",
+      "pages": "p.5-6 (Relative odometry), p.7 (Table 5)",
+      "lean": "Reading A. No decision is evaluated; the actions come from the trained policy and only the next-state predictor's accuracy is measured. Figure 3 (odometry) and Figure 5 (inverse-state norm) are likewise qualitative views of predictions and are not listed.",
+      "run": 1
+    },
+    {
+      "about": "Whether ADE against the human expert log counts as a decision-quality metric at all",
+      "readings": "Reading A (adopted): yes, as a solution-distance, because the paper treats the expert trajectory as the optimal reference ('optimal next state') and ADE measures how far the executed trajectory is from it. Reading B: no, because this is imitation and trajectory-tracking error with no downstream optimization problem, so the paper has no experiments in the audit's sense.",
+      "pages": "p.3 (Notation, Eqn. 1), p.4 (Metrics)",
+      "lean": "Reading A, listing the experiments and leaving inclusion to the later scope decision.",
+      "run": 1
+    },
+    {
+      "about": "Whether this paper has any decision-quality metric at all in the audit's sense",
+      "readings": "(a) ADE of the realized, closed-loop trajectory against the expert trajectory is a distance between the agent's decision and a reference decision, so it is solution-distance, and overlap/offroad rates are cost-like outcomes of the decision. (b) This is an imitation / autonomous-driving paper with no optimization oracle, no regret and no objective value; ADE-to-expert is an imitation metric and overlap/offroad are safety statistics, so nothing qualifies and the paper has zero experiments.",
+      "pages": "4-5 (Metrics), 5 (Tables 2-4), 7 (Tables 6-8)",
+      "lean": "(a), over-inclusively, because the instructions say to list out-of-scope problems and leave inclusion to a later stage. The realized trajectory is the outcome of the agent's actions, not a parameter prediction.",
+      "run": 2
+    },
+    {
+      "about": "Overlap and offroad rates as separate experiments, and their metric_type",
+      "readings": "(a) Each is a differently defined metric on the same runs, so each is a sibling experiment (E2, E3, E5, E6), typed 'regret-style' as a cost of the realized decision. (b) They are auxiliary safety statistics, not a regret, objective value or distance to a reference decision; they should not be listed, leaving only E1 and E4.",
+      "pages": "5 (definition and Tables 2, 3), 7 (Tables 6-8)",
+      "lean": "(a), weakly. Neither metric_type option fits well; 'regret-style' was chosen only because they are cost-like and not a distance to a reference.",
+      "run": 2
+    },
+    {
+      "about": "Policy (APG), state planner and MPC: one decision problem or three",
+      "readings": "(a) One problem (drive the ego-vehicle in Waymax/WOMD scenarios to match the expert), with the policy head, planner + inverse kinematics, and MPC over world models as methods; Tables 2, 6, 7, 8 fold into E1-E3. (b) Three problems, since the paper presents them as separate tasks ('Optimal control', 'Optimal planners', 'Model Predictive Control') with 'separate, independent experiments', giving separate experiments per table group.",
+      "pages": "2, 4-7",
+      "lean": "(a). Table 6 compares the planner directly against 'APG (previous)' using the same numbers as Table 2, so the paper itself treats them as comparable on the same task and metric.",
+      "run": 2
+    },
+    {
+      "about": "ADE vs min ADE (and overlap/offroad vs min overlap/min offroad): metric change or sweep",
+      "readings": "(a) min ADE (best of N sampled trajectories, no route conditioning) is defined differently from single-trajectory ADE (route-conditioned), so E4-E6 are separate from E1-E3. (b) Route conditioning and number of rollouts are settings of one experiment; with 1 rollout min ADE equals ADE (Table 3, first row), so these are sweeps within E1-E3.",
+      "pages": "5 (Metrics paragraph; Tables 2, 3, 4)",
+      "lean": "(a), because the paper defines and names the two metrics separately and ties each to a different conditioning setting.",
+      "run": 2
+    },
+    {
+      "about": "Table 5 ('ADE [m] vs time horizon') excluded as a prediction metric",
+      "readings": "(a) It measures the distance between the odometry head's imagined trajectory and the realized trajectory, i.e. the accuracy of a state prediction, so it is not an experiment. (b) It carries the same name 'ADE' and could be read as another metric on the same agent; if listed it would be a distinct experiment because the reference is the realized, not the expert, trajectory.",
+      "pages": "5-6 (Relative odometry), 7 (Table 5)",
+      "lean": "(a). It is a metric of the prediction, not of the decision. Figure 3 (the qualitative version) is excluded for the same reason.",
+      "run": 2
+    },
+    {
+      "about": "Which setting Tables 7 and 8 belong to (route-conditioned E1-E3 vs unconditioned E4-E6)",
+      "readings": "(a) Both are single executed trajectories under heading conditioning (the text for Table 8 says 'we condition on the expert heading'; Table 7's values of about 1.81 match Table 2), so both go to E1-E3. (b) Table 8's ADE values (3.22-3.60) are far from Tables 2 and 7 and close to the unconditioned single-rollout value in Table 3 (3.5725), suggesting a different, unstated setup.",
+      "pages": "7 (Tables 7, 8; Section 4.2)",
+      "lean": "(a), following the stated text and the column label 'ADE' (not 'min ADE'). Table 7's conditioning is not stated explicitly, and the Table 8 discrepancy is unexplained in the paper.",
+      "run": 2
+    },
+    {
+      "about": "Table 4 comparison setup",
+      "readings": "(a) Fold into E4 as a method comparison under minADE (best of 32). (b) The compared methods are multi-agent Waymo Sim Agents entries evaluated on all agents, so the metric population differs and the table is not a like-for-like part of E4.",
+      "pages": "5 (Table 4 and following paragraph)",
+      "lean": "(a). The paper's own result in Table 4 (1.141) is the 32-rollout row of Table 3, and the caption itself warns that the comparison is imperfect.",
+      "run": 2
+    },
+    {
+      "about": "Whether the paper contains any 'optimization problem' / decision-quality metric in the audit's sense",
+      "readings": "Reading A: the decision is the ego-vehicle's action sequence and ADE against the logged expert trajectory is a distance to a reference ('optimal') decision, so the driving evaluations are experiments. Reading B: this is imitation/trajectory tracking with no explicit optimization problem or oracle; ADE vs. a human log is an imitation error, so the paper has no qualifying experiments.",
+      "pages": "4-5, 7",
+      "lean": "Reading A. The paper repeatedly calls the expert states 'optimal' and the metric is computed on executed decisions, not on predicted parameters. Listed so inclusion can be decided downstream.",
+      "run": 3
+    },
+    {
+      "about": "Overlap and offroad rates as decision-quality metrics (E2, E3, E5, E6)",
+      "readings": "Reading A: collision and offroad rates are outcome metrics of the executed decision, cost-like, and differently defined from ADE, so each is a sibling experiment. Reading B: they are neither a regret, an objective value, nor a distance to an optimal decision, so they are secondary safety statistics and only the ADE / min ADE experiments (E1, E4) should be listed.",
+      "pages": "5, 7",
+      "lean": "Reading A, weakly. Listed as separate siblings with metric_type 'regret-style' as the nearest fit; drop E2, E3, E5, E6 if Reading B is adopted.",
+      "run": 3
+    },
+    {
+      "about": "Policy head (Table 2), planner head (Table 6) and MPC action selection (Tables 7, 8): one problem or three",
+      "readings": "Reading A: all three choose actions for the same heading-conditioned ego-driving task on the same data with the same metrics (Table 6 reuses the 'APG (previous)' row of Table 2), so they are methods within one experiment per metric. Reading B: the paper presents 'optimal control', 'optimal planners' (state planning) and 'model predictive control' as distinct tasks with 'separate, independent experiments', so each is its own problem.",
+      "pages": "2, 4-7",
+      "lean": "Reading A. The decision being evaluated (ego action sequence against the expert trajectory) and the data are unchanged; only the action-selection mechanism differs.",
+      "run": 3
+    },
+    {
+      "about": "Table 8 setup vs. Tables 2/6/7",
+      "readings": "Reading A: Table 8 is the same heading-conditioned setup as Table 7, as the text states ('In Table 8 we condition on the expert heading'), and belongs to E1-E3. Reading B: Table 8 is a different, unstated setup, because its ADE values (3.22-3.60) are roughly double those of Tables 2/6/7 (1.81-2.01) and its single-rollout row (3.5883) resembles Table 3's 1-rollout no-route-conditioning value (3.5725).",
+      "pages": "5, 7",
+      "lean": "Reading A, following the stated text; the discrepancy is unexplained in the paper and is noted on E1.",
+      "run": 3
+    },
+    {
+      "about": "Route-conditioned single-trajectory ADE (E1-E3) vs. no-route-conditioning min ADE (E4-E6)",
+      "readings": "Reading A: min ADE over N sampled trajectories is a differently defined metric and the paper calls this a 'second optimal control experiment', so it is a separate experiment. Reading B: min ADE is ADE with a number-of-rollouts parameter (N=1 coincides) and route conditioning is just an input setting, so Tables 2 and 3 are one experiment with sweeps.",
+      "pages": "4-5",
+      "lean": "Reading A. The paper distinguishes the two metrics explicitly and uses them in disjoint settings.",
+      "run": 3
+    },
+    {
+      "about": "Relative odometry evaluation (Table 5, Figure 3) not listed",
+      "readings": "Reading A: Table 5's 'ADE' is the distance between the imagined (predicted) trajectory and the realized one, i.e. a metric of the prediction, so it is not an experiment. Reading B: it is an ADE table on the same data and could be read as another experiment.",
+      "pages": "5-7",
+      "lean": "Reading A. It measures world-model prediction accuracy, not the quality of a decision. Figure 3 is qualitative.",
+      "run": 3
+    },
+    {
+      "about": "Table 4 comparability of min ADE",
+      "readings": "Reading A: Table 4 reports the same best-of-32 min ADE as Table 3's last row and belongs to E4. Reading B: the compared methods' numbers are computed over all traffic participants in the Sim Agents challenge, so the metric definition differs across columns and the table is a loose external comparison.",
+      "pages": "5",
+      "lean": "Reading A for the paper's own number (1.141 matches Table 3's 1.1414); the cross-method caveat is noted on E4.",
+      "run": 3
+    }
+  ],
+  "notes": "[run 1] PDF pages 1-9 correspond to printed pages 24467-24475. There is no appendix and no supplement. The paper is about differentiable-simulation world models for autonomous driving, not predict-then-optimize; 'problem' and 'metric' are mapped as closed-loop ego-vehicle driving and displacement error against expert logs. The embedded text drops the 'fi' and 'fl' ligatures (e.g. 'final' extracts as 'fnal'), so all evidence quotes were chosen to avoid such words. All experiments use the Waymax bicycle dynamics on WOMD scenarios, with the other agents replayed from the logs. Table 4's comparator numbers come from other papers' multi-agent submissions. [run 2] Domain: differentiable-simulation world models for autonomous driving (Waymax / WOMD). This is not a predict-then-optimize paper, so scope is for the later inclusion stage. PDF pages 1-9 correspond to printed pages 24467-24475; there is no appendix and no supplement. The text layer drops 'fi'/'ffi' ligatures (e.g. 'traffc', 'effcient', 'fnal', 'specifc'), so evidence quotes were chosen to avoid such words, but some span line breaks where the PDF hyphenates words. Figures 1 and 2 are schematics; Figures 3, 4, 5 are qualitative and report no metric values. [run 3] Printed page numbers are 24467-24475; PDF pages are 1-9 and all `page` values use PDF positions. No appendix and no supplement. The PDF text layer drops 'fi'/'ffi'/'fl' ligatures (e.g. 'fnal', 'traffc', 'effcient'), so quotes were chosen to avoid such words. The Metrics paragraph begins on page 4 and continues on page 5. Figures 3, 4 and 5 are qualitative and attached to no experiment. All experiments use real logged data (WOMD) with a single controlled ego-vehicle and other agents replayed from logs; baseline rows in Table 2 (DQN, BC, Wayformer, APG previous) and Table 4 appear to be taken from prior work. Table 7 varies the MPC scoring reward (distance to next log state vs. norm of the predicted inverse state); Table 8 varies rollouts, top-k and imagined horizon.",
+  "alignment": {
+    "n_runs": 3,
+    "runs_voting": [
+      1,
+      2,
+      3
+    ],
+    "status": "frozen",
+    "log": [],
+    "run_files": [
+      "pass1_run1.json",
+      "pass1_run2.json",
+      "pass1_run3.json"
+    ]
+  }
+}

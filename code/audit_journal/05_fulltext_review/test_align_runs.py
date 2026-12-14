@@ -127,6 +127,26 @@ def test_pass1_reordered_relabelled_run():
     assert (e4["metric_type"]["value"], e5["metric_type"]["value"]) == ("regret-style", "solution-distance")
 
 
+def test_pass1_panel_letters_and_experiments_without_figures():
+    """Found in the model pilot: one run writes 'Figure 3b' where another writes 'Figure 3', and an
+    experiment reported only in prose is given different section names by different runs."""
+    assert A.label_key("Figure 3b") == A.label_key("Fig. 3") == ("figure", "3")
+    assert A.label_key("Figure A1(a)") == A.label_key("Figure A1") == ("figure", "a1")
+    assert A.label_key("Table 2") != A.label_key("Figure 2") and A.label_key("Figure 10c") != A.label_key("Figure 1")
+    p1, _, loc = load("EG")
+    r2, r3 = copy.deepcopy(p1), copy.deepcopy(p1)
+    for e in r2["experiments"]:
+        e["figures_tables"] = [x + "b" for x in e["figures_tables"]]
+    fz = A.align_pass1([copy.deepcopy(p1), r2, r3], loc)
+    assert [e["alignment"]["agreement"] for e in fz["experiments"]] == ["unanimous", "unanimous"]
+    runs = three(p1)
+    for k, r in enumerate(runs):                 # no figure, and every run names the section differently
+        r["experiments"][1]["figures_tables"] = []
+        r["experiments"][1]["sections"] = [f"Appendix, wording {k}"]
+    fz = A.align_pass1(runs, loc)
+    assert len(fz["experiments"]) == 2 and fz["experiments"][1]["alignment"]["agreement"] == "unanimous"
+
+
 def test_pass1_majority_and_single_run_experiments():
     p1, _, loc = load("JAIR")
     r2, r3 = copy.deepcopy(p1), copy.deepcopy(p1)
@@ -266,6 +286,35 @@ def test_other_text_votes_on_category():
         set_value(r, "E1", "extras", "problem_type", text)
     s = slot(A.align_pass2(p1, runs, loc), "E1", "extras", "problem_type")
     assert s["agreement"] == "unanimous" and s["value"] == "other (grid routing)"
+
+
+def test_label_copied_with_its_gloss_is_the_same_answer():
+    """Found in the model pilot: runs write 'generated (stylized structure, ...)' for 'generated',
+    or describe a precision in different words. These are one answer, not a disagreement."""
+    from validate_pass2 import canonical_value as cv, vocab_ok, MIXED_PRECISION
+    assert cv("problem_origin", "generated (stylized structure, parameters random or arbitrary)") == "generated"
+    assert cv("prediction_role", "none (the learned model replaces the solver)") == "none"
+    assert cv("aggregation", "mean of ratios (per instance)") == "mean of ratios" and cv("aggregation", "mean (over instances)") == "mean"
+    assert cv("denominator", "not stated (normalized, by what is not said)") == "not stated"
+    assert cv("problem_type", "knapsack") == "knapsack (incl. multi-dimensional)"
+    assert cv("generator", "authors' own (MNIST rendering)") == "authors' own"
+    assert cv("axis", "other: training epochs") == "other" and cv("results_reported_as", "prose only (no table)") == "prose only"
+    assert [cv("reported_precision", x) for x in ("0.01", "1e-04 (scientific)", "1 (integers)", "0.0001 (Table 3); 0.001 (Table 4)")] == ["0.01", "0.0001", "1", "0.0001"]
+    assert cv("reported_precision", "3 significant figures in scientific notation") == MIXED_PRECISION
+    assert vocab_ok("problem_origin", "real instance (constraints and parameters from the application)")
+    assert not vocab_ok("problem_origin", "synthetic")
+    p1, p2, loc = load("EG")
+    runs = three(p2)
+    set_value(runs[1], "E1", "extras", "problem_origin",
+              p2["experiments"][0]["extras"]["problem_origin"]["value"] + " (stylized structure, parameters random or arbitrary)")
+    old = p2["experiments"][0]["correction_feasibility"]["reported_precision"]
+    for r, text in zip(runs, ("0.01", "0.01 (two decimals)", "1e-02")):
+        r["experiments"][0]["correction_feasibility"]["reported_precision"] = {**(old or p2["experiments"][0]["extras"]["problem_origin"]), "value": text}
+    v = A.align_pass2(p1, runs, loc)
+    s = slot(v, "E1", "extras", "problem_origin")
+    assert s["agreement"] == "unanimous" and s["value"] == p2["experiments"][0]["extras"]["problem_origin"]["value"]
+    s = slot(v, "E1", "correction_feasibility", "reported_precision")
+    assert s["agreement"] == "unanimous" and s["value"] == "0.01"
 
 
 def test_conditional_field_voted_among_parent_majority():
@@ -435,6 +484,15 @@ def test_quote_with_dropped_ligatures_verifies():
     assert off == normalize(page).index("the agent can reach")
     assert check_fragment("reach a specific destination", page)[2] == "exact"
     assert not check_fragment("reach a terrific destination", page)[0]
+    from quotecheck import locate_fragment
+    # pdftotext drops the glyphs of a displayed formula into the sentence, and writes accents apart
+    page2 = "then we define the normalized test SPO loss of a previously trained ∑ntest \x02SPO (f̂ (x̃i ),c̃i ) model f̂ by Norm"
+    ok, start, end, variant = locate_fragment("then we define the normalized test SPO loss of a previously trained model", page2)
+    assert ok and variant == "words_in_order" and normalize(page2)[start:end].endswith("model") and start == 0
+    assert locate_fragment("adopted from the work of Pogančić et al. (2020)", "was adopted from the work of Poganˇci´c et al. (2020).")[3] == "spacing_and_symbols"
+    assert locate_fragment("considering different sectors of the market", "by considering di\x16erent sectors of the market")[3] == "spacing_and_symbols"
+    assert not locate_fragment("then we define the normalized test loss of a newly trained model", page2)[0]
+    assert not locate_fragment("SPO loss model", page2)[0]                 # too short for the loose variants
     text, starts = drop_f_ligatures("office file")
     assert text == "ofce fe" and starts == [0, 1, 4, 5, 6, 7, 10, 11]
     assert drop_f_ligatures("ofine")[0] == drop_f_ligatures("offline")[0] == "ofne"

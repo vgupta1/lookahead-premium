@@ -1,0 +1,3582 @@
+{
+  "row_id": "SF0292",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0292_main.pdf",
+    "SF0292_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns the full graph is given and nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The unobserved graph A enters only the objective f(x, A); the feasible set (partitions into K groups) does not depend on A. See judgment_calls for the 'none' reading."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "The degrees d_u, d_v and the edge count m are themselves functions of the adjacency matrix A, so the term d_u d_v/(2m) and the 1/(2m) prefactor make the objective non-affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "We use several standard graph datasets: cora [40] (a citation network with 2,708 nodes),",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret and no optimal value appear anywhere in the paper."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "The 1/(2m) factor inside modularity is part of the objective's definition, not a normalisation of a regret; see judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 1 gives one value per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset, so there is nothing stated to aggregate over. See judgment_calls."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "The reported value is this objective evaluated on the full graph (main p.8)."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; tables show one number per cell with no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation from the formula, not a statement in the paper: putting all nodes in one community gives Q = 0, so the maximum is never negative. All reported values are between 0.00 and 0.80. See judgment_calls."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We use several standard graph datasets: cora [40] (a citation network with 2,708 nodes),",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify. The 60/40 edge hold-out is described but its seed or procedure is not."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Performance on the community detection task",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.54 0.55 0.29 0.49 0.30 0.72 0.73 0.52 0.58 0.76",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code",
+          "note": "The same paragraph names pygcn for the GCNs, Networkx 2.3 for graph operations and igraph 0.7.1 for shortest paths. No decision-focused-learning benchmark library is used."
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "The only constraint parameter is the number of groups K, set by the authors to 5 and 10 with no application source. The graph itself is a standard real dataset; see judgment_calls."
+        }
+      },
+      "note": "Table 1 'cora' columns (K = 5) and Supplement Table 1 (K = 10); both the 'Learning + optimization' and 'Optimization' column groups."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "citeseer [40] (a citation network with 3,327 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Modularity's 1/(2m) is part of the objective, not a regret normalisation."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 1 gives one value per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "citeseer [40] (a citation network with 3,327 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Performance on the community detection task",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.54 0.55 0.29 0.49 0.30 0.72 0.73 0.52 0.58 0.76",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 1 'cite.' columns; same layout as E1."
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "protein [14] (a protein interaction network with 3,133 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Modularity's 1/(2m) is part of the objective, not a regret normalisation."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 1 gives one value per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "protein [14] (a protein interaction network with 3,133 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Performance on the community detection task",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.54 0.55 0.29 0.49 0.30 0.72 0.73 0.52 0.58 0.76",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 1 'prot.' columns; same layout as E1."
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "adol [12] (an adolescent social network with 2,539 vertices)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Modularity's 1/(2m) is part of the objective, not a regret normalisation."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 1 gives one value per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "adol [12] (an adolescent social network with 2,539 vertices)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Performance on the community detection task",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.54 0.55 0.29 0.49 0.30 0.72 0.73 0.52 0.58 0.76",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 1 'adol' columns. In Supplement Table 1 (K = 10) the GCN-2stage-Newman cell is '-' (could not be run)."
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "fb [13, 32] (an online social network with 2,888 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Modularity's 1/(2m) is part of the objective, not a regret normalisation."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 1 gives one value per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "fb [13, 32] (an online social network with 2,888 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Performance on the community detection task",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.54 0.55 0.29 0.49 0.30 0.72 0.73 0.52 0.58 0.76",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 1 'fb' columns; same layout as E1."
+    },
+    {
+      "experiment_id": "E6",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2Stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set (subsets of at most K nodes) does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "We use several standard graph datasets: cora [40] (a citation network with 2,708 nodes),",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Facility location uses the largest connected component of the graph (main p.7)."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value (maximum distance to a facility) is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Values are raw hop distances."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 2 gives one integer per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset. The integer values look like a single evaluation but the paper does not say so."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "The reported value is max_v d(v, S) for the chosen S, evaluated on the full graph."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative, so the optimal value cannot be negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We use several standard graph datasets: cora [40] (a citation network with 2,708 nodes),",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2: Performance on the facility location task.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        },
+        "reported_precision": {
+          "value": "1 (integers)",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 10 14 6 6 4 9 14 6 5 3",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); the paper frames it as selecting a subset of K nodes. See judgment_calls for the 'other' reading."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "The only constraint parameter is the budget K, set by the authors to 5 and 10 with no application source. The graph is a standard real dataset; see judgment_calls."
+        }
+      },
+      "note": "Table 2 'cora' columns (K = 5) and Supplement Table 2 (K = 10); both column groups. Lower is better."
+    },
+    {
+      "experiment_id": "E7",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2Stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "citeseer [40] (a citation network with 3,327 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Facility location uses the largest connected component of the graph (main p.7)."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Values are raw hop distances."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 2 gives one integer per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "citeseer [40] (a citation network with 3,327 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2: Performance on the facility location task.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        },
+        "reported_precision": {
+          "value": "1 (integers)",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 10 14 6 6 4 9 14 6 5 3",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 2 'cite.' columns; same layout as E6."
+    },
+    {
+      "experiment_id": "E8",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2Stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "protein [14] (a protein interaction network with 3,133 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Facility location uses the largest connected component of the graph (main p.7)."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Values are raw hop distances."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 2 gives one integer per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "protein [14] (a protein interaction network with 3,133 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2: Performance on the facility location task.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        },
+        "reported_precision": {
+          "value": "1 (integers)",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 10 14 6 6 4 9 14 6 5 3",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 2 'prot.' columns; same layout as E6."
+    },
+    {
+      "experiment_id": "E9",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2Stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "adol [12] (an adolescent social network with 2,539 vertices)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Facility location uses the largest connected component of the graph (main p.7)."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Values are raw hop distances."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 2 gives one integer per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "adol [12] (an adolescent social network with 2,539 vertices)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2: Performance on the facility location task.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        },
+        "reported_precision": {
+          "value": "1 (integers)",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 10 14 6 6 4 9 14 6 5 3",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 2 'adol' columns; same layout as E6."
+    },
+    {
+      "experiment_id": "E10",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the held-out edges of the graph are present (link prediction of the full adjacency matrix A from the observed training edges)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Only the GCN-2Stage baselines predict edges explicitly; ClusterNet and GCN-e2e map the observed graph directly to a decision. In the 'Optimization' columns nothing is predicted."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each of the experiments, we hold out 60% of the edges in the graph, with 40% observed during training.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "fb [13, 32] (an online social network with 2,888 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Facility location uses the largest connected component of the graph (main p.7)."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Section 5 and Supplement Section 2: no statement that the held-out edges are a fixed function of the node features, and no modification of the dataset's targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Only the achieved objective value is reported; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 1 shows the objective value obtained by each approach on the full graph for community detection, with Table 2 showing facility location.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Values are raw hop distances."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The dataset is a single graph and Table 2 gives one integer per method; Sections 5 and 5.1 and Supplement Sections 2-3 do not say whether values are combined over edge splits or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2-3 in full; one test instance per dataset."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No number of runs, seeds or edge splits is stated for the single-graph experiments in Sections 5 and 5.1 or Supplement Section 2.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "Read Sections 5, 5.1 and Supplement 2 in full; one number per table cell, no spread."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "fb [13, 32] (an online social network with 2,888 nodes)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2: Performance on the facility location task.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        },
+        "reported_precision": {
+          "value": "1 (integers)",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 10 14 6 6 4 9 14 6 5 3",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 6,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "K is set by the authors with no application source; the graph is a standard real dataset. See judgment_calls."
+        }
+      },
+      "note": "Table 2 'fb' columns; same layout as E6."
+    },
+    {
+      "experiment_id": "E11",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the unobserved edges of each test graph are present (link prediction from the 40% of edges revealed at test time)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Section 5.2 (p.9) says only 40% of the edges of each test graph are revealed, matching the Learning + optimization setup. Only the 2Stage baselines predict edges explicitly."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We use 20 training graphs, 10 validation, and 30 test.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "First, a synthetic generator introduced by [48], which is based on the spatial preferential attachment model [7] (details in the appendix).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Supplement 2.2 says the node attributes are 'demographic features simulated from real population data'; the graphs themselves are generated. See judgment_calls for the semi-synthetic reading."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "node i forms a connection to node j with probability proportional to",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "Edges are drawn at random given the node attributes; the methods do not observe the attributes and use role2vec features instead."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Table 3 reports the average objective value ('Avg.') and a top-performance fraction ('%'); no regret and no optimal value."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "The 'Avg.' column is a plain average of modularity; modularity's 1/(2m) is part of the objective."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "No finetune Avg. % Avg. %",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3",
+          "note": "The only statement of the aggregation is the 'Avg.' column header of Table 3; read as the mean modularity over the 30 test graphs."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "The per-graph objective has a formula; the averaging over test graphs is given only by the 'Avg.' header. See judgment_calls for the 'partial' reading."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Section 5.2 and Supplement Sections 2.1-2.2 give the numbers of training, validation and test graphs but no number of repeated runs or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Read Section 5.2 and Supplement 2 in full. The 'Avg.' is over test graphs (instances), recorded under aggregation, not over replications."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator (synthetic generator of Wilder, Ou, de la Haye and Tambe, 'Optimizing network structure for preventative health', AAMAS 2018 [48], based on the spatial preferential attachment model [7])",
+          "evidence_type": "quote",
+          "evidence": "First, a synthetic generator introduced by [48], which is based on the spatial preferential attachment model [7] (details in the appendix).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "generator_change": {
+          "value": "parameters only",
+          "evidence_type": "quote",
+          "evidence": "We took ρ = 0.025 to obtain a high degree of homophily",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "The paper says it uses the generator of [48] and reports only its choice of rho and 500 nodes per graph. It withholds the attributes y from the models and uses role2vec features instead, which changes the features, not the graph generator. See judgment_calls for the 'unclear' reading."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the distribution or source of the node attributes y_i; the number of connections each node forms or the normalisation of the connection probability; the node arrival order; role2vec feature settings)",
+          "evidence_type": "quote",
+          "evidence": "node i forms a connection to node j with probability proportional to",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "Supplement 2.2 gives the connection-probability form, rho = 0.025 and 500 nodes per graph, and defers the rest to [48]."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3: Inductive results.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.57 26/30 0.30 7/8 ClusterNet 7.90 25/30 7.88 3/8",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "This sentence is from Section 5.1; Section 5.2 and Supplement 2.1 do not restate K for the inductive experiments. Whatever its value, K is an author-chosen parameter with no application source. See judgment_calls."
+        }
+      },
+      "note": "Table 3, community detection block, 'synthetic' columns ('Avg.')."
+    },
+    {
+      "experiment_id": "E12",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the unobserved edges of each test graph are present (link prediction from the 40% of edges revealed at test time)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Section 5.2 (p.9) says only 40% of the edges of each test graph are revealed. Only the 2Stage baselines predict edges explicitly."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph A enters only the objective; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "d_u, d_v and m are functions of A, so the objective is not affine in A."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We fix 10 training graphs, 2 validation, and 8 test.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "Second, a dataset obtained by splitting the pubmed graph into 20 components using metis [27].",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Sections 5 and 5.2 and Supplement Section 2: the pubmed graph is only partitioned with metis; no statement that edges are a fixed function of features and no modification of targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Table 3 reports the average objective value and a top-performance fraction; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Plain average of modularity."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "No finetune Avg. % Avg. %",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3",
+          "note": "The only statement of the aggregation is the 'Avg.' column header; read as the mean modularity over the 8 test graphs."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Per-graph objective has a formula; the averaging is given only by the 'Avg.' header. See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Section 5.2 and Supplement Section 2.1 give the numbers of training, validation and test graphs but no number of repeated runs or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Read Section 5.2 and Supplement 2 in full. The 'Avg.' is over test graphs, recorded under aggregation."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Formally, the objective is to find a partition maximizing the modularity [37], defined as :: Q(r) = (1/(2m)) * sum_{u,v in V} sum_{k=1..K} [A_uv - d_u d_v/(2m)] r_uk r_vk",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "My derivation, not a paper statement: a single community gives Q = 0, so the maximum is never negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "Second, a dataset obtained by splitting the pubmed graph into 20 components using metis [27].",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3: Inductive results.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.57 26/30 0.30 7/8 ClusterNet 7.90 25/30 7.88 3/8",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "other (community detection: partitioning the graph into K groups to maximize modularity)",
+          "evidence_type": "quote",
+          "evidence": "First, community detection aims to partition the nodes of the graph into K distinct subgroups which are dense internally, but with few edges across groups.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "From Section 5.1; Section 5.2 does not restate K for the inductive experiments. K is author-chosen with no application source. See judgment_calls."
+        }
+      },
+      "note": "Table 3, community detection block, 'pubmed' columns ('Avg.')."
+    },
+    {
+      "experiment_id": "E13",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the unobserved edges of each test graph are present (link prediction from the 40% of edges revealed at test time)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Section 5.2 (p.9) says only 40% of the edges of each test graph are revealed. Only the 2Stage baselines predict edges explicitly."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We use 20 training graphs, 10 validation, and 30 test.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "First, a synthetic generator introduced by [48], which is based on the spatial preferential attachment model [7] (details in the appendix).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Node attributes are 'demographic features simulated from real population data' (Supplement 2.2); the graphs are generated. See judgment_calls."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "node i forms a connection to node j with probability proportional to",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "Edges are drawn at random given the node attributes; the methods do not observe the attributes."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Table 3 reports the average objective value and a top-performance fraction; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Plain average of the maximum hop distance."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "No finetune Avg. % Avg. %",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3",
+          "note": "The only statement of the aggregation is the 'Avg.' column header; read as the mean objective over the 30 test graphs."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Per-graph objective has a formula; the averaging is given only by the 'Avg.' header. See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Section 5.2 and Supplement Sections 2.1-2.2 give the numbers of training, validation and test graphs but no number of repeated runs or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Read Section 5.2 and Supplement 2 in full. The 'Avg.' is over test graphs, recorded under aggregation."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator (synthetic generator of Wilder, Ou, de la Haye and Tambe, 'Optimizing network structure for preventative health', AAMAS 2018 [48], based on the spatial preferential attachment model [7])",
+          "evidence_type": "quote",
+          "evidence": "First, a synthetic generator introduced by [48], which is based on the spatial preferential attachment model [7] (details in the appendix).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "generator_change": {
+          "value": "parameters only",
+          "evidence_type": "quote",
+          "evidence": "We took ρ = 0.025 to obtain a high degree of homophily",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "The paper says it uses the generator of [48] and reports only its choice of rho and 500 nodes per graph; role2vec features replace the attributes y as model inputs. See judgment_calls for the 'unclear' reading."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the distribution or source of the node attributes y_i; the number of connections each node forms or the normalisation of the connection probability; the node arrival order; role2vec feature settings)",
+          "evidence_type": "quote",
+          "evidence": "node i forms a connection to node j with probability proportional to",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.2 Synthetic graph generation",
+          "note": "Supplement 2.2 gives the connection-probability form, rho = 0.025 and 500 nodes per graph, and defers the rest to [48]."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3: Inductive results.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.57 26/30 0.30 7/8 ClusterNet 7.90 25/30 7.88 3/8",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "From Section 5.1; Section 5.2 does not restate K for the inductive experiments. K is author-chosen with no application source. See judgment_calls."
+        }
+      },
+      "note": "Table 3, facility location block, 'synthetic' columns ('Avg.'). Lower is better."
+    },
+    {
+      "experiment_id": "E14",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "whether the unobserved edges of each test graph are present (link prediction from the 40% of edges revealed at test time)",
+          "evidence_type": "quote",
+          "evidence": "The learning task is to use the training edges to predict whether the remaining edges are present, after which we will solve an optimization problem on the predicted graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Section 5.2 (p.9) says only 40% of the edges of each test graph are revealed. Only the 2Stage baselines predict edges explicitly."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In domains we consider, the motivation for performing link prediction, is to solve a decision problem for which the objective depends on the full graph.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 3,
+          "section": "3",
+          "note": "The graph enters the objective through shortest-path distances; the feasible set does not depend on it. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "A max of shortest-path lengths is not affine in the adjacency matrix."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We fix 10 training graphs, 2 validation, and 8 test.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "Second, a dataset obtained by splitting the pubmed graph into 20 components using metis [27].",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined main Sections 5 and 5.2 and Supplement Section 2: the pubmed graph is only partitioned with metis; no statement that edges are a fixed function of features and no modification of targets.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Table 3 reports the average objective value and a top-performance fraction; no regret."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Table 3 shows the results. To start out, we do not conduct any fine-tuning to the test graphs, evaluating entirely the generalizability of the learned representations.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Plain average of the maximum hop distance."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "No finetune Avg. % Avg. %",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3",
+          "note": "The only statement of the aggregation is the 'Avg.' column header; read as the mean objective over the 8 test graphs."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Per-graph objective has a formula; the averaging is given only by the 'Avg.' header. See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5"
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Section 5.2 and Supplement Section 2.1 give the numbers of training, validation and test graphs but no number of repeated runs or seeds.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Read Section 5.2 and Supplement 2 in full. The 'Avg.' is over test graphs, recorded under aggregation."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "Letting d(v, S) be the shortest path length from a vertex v to a set of vertices S, the objective is :: f(S) = min_{|S|<=k} max_{v in V} d(v, S)",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Shortest-path lengths are non-negative."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "Second, a dataset obtained by splitting the pubmed graph into 20 components using metis [27].",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 9,
+          "section": "5.2",
+          "note": "Real data: there is no generator to specify."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3: Inductive results.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "ClusterNet 0.57 26/30 0.30 7/8 ClusterNet 7.90 25/30 7.88 3/8",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named (PyTorch 1.1.0; pygcn; Networkx 2.3; igraph 0.7.1)",
+          "evidence_type": "quote",
+          "evidence": "We use PyTorch version 1.1.0.",
+          "pdf_file": "SF0292_supp.pdf",
+          "page": 4,
+          "section": "2.3 Code"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "Second, minmax facility location, where the problem is to select a subset of K nodes from the graph, minimizing the maximum distance from any node to a facility (selected node).",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 7,
+          "section": "5",
+          "note": "Minmax facility location (k-center); see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+          "pdf_file": "SF0292_main.pdf",
+          "page": 8,
+          "section": "5.1",
+          "note": "From Section 5.1; Section 5.2 does not restate K for the inductive experiments. K is author-chosen with no application source. See judgment_calls."
+        }
+      },
+      "note": "Table 3, facility location block, 'pubmed' columns ('Avg.'). Lower is better."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "K = 5 in main Table 1, K = 10 in Supplement Table 1."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "The two column groups of Table 1. Quote stops before a typographic-quote and hyphenated line break. See judgment_calls."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E2",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E2",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E3",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E3",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E4",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E4",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S13",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S14",
+      "experiment_id": "E5",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S15",
+      "experiment_id": "E5",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S16",
+      "experiment_id": "E6",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S17",
+      "experiment_id": "E6",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "K = 5 in main Table 2, K = 10 in Supplement Table 2."
+    },
+    {
+      "sweep_id": "S18",
+      "experiment_id": "E6",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S19",
+      "experiment_id": "E7",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S20",
+      "experiment_id": "E7",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S21",
+      "experiment_id": "E7",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S22",
+      "experiment_id": "E8",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S23",
+      "experiment_id": "E8",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S24",
+      "experiment_id": "E8",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S25",
+      "experiment_id": "E9",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S26",
+      "experiment_id": "E9",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S27",
+      "experiment_id": "E9",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S28",
+      "experiment_id": "E10",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S29",
+      "experiment_id": "E10",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "K",
+        "evidence_type": "quote",
+        "evidence": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S30",
+      "experiment_id": "E10",
+      "axis": "other (information available: 40% of edges observed vs the entire graph given)",
+      "parameter_quote": {
+        "value": "Learning + optimization / Optimization",
+        "evidence_type": "quote",
+        "evidence": "We next examine an optimization-only task where the entire graph is available as input",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 8,
+        "section": "5.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S31",
+      "experiment_id": "E11",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5",
+        "note": "Table 3 (p.8) adds the fine-tuning variants ClstrNet-ft and ClstrNet-ft-only to the method rows; they are folded into this comparison."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S32",
+      "experiment_id": "E11",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "training graphs",
+        "evidence_type": "quote",
+        "evidence": "using only a single training graph results in nearly as good performance as the full training set",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 9,
+        "section": "5.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Two labelled values in Table 3: the 'ClusterNet' row (full training set, 20 graphs) and the 'ClstrNet-1train' row (1 graph)."
+    },
+    {
+      "sweep_id": "S33",
+      "experiment_id": "E12",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5",
+        "note": "Table 3 adds ClstrNet-ft and ClstrNet-ft-only; folded into this comparison."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S34",
+      "experiment_id": "E12",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "training graphs",
+        "evidence_type": "quote",
+        "evidence": "using only a single training graph results in nearly as good performance as the full training set",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 9,
+        "section": "5.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "'ClusterNet' row (10 training graphs) vs 'ClstrNet-1train' row (1 graph)."
+    },
+    {
+      "sweep_id": "S35",
+      "experiment_id": "E13",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5",
+        "note": "Table 3 adds ClstrNet-ft and ClstrNet-ft-only; folded into this comparison."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S36",
+      "experiment_id": "E13",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "training graphs",
+        "evidence_type": "quote",
+        "evidence": "using only a single training graph results in nearly as good performance as the full training set",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 9,
+        "section": "5.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "'ClusterNet' row (20 training graphs) vs 'ClstrNet-1train' row (1 graph)."
+    },
+    {
+      "sweep_id": "S37",
+      "experiment_id": "E14",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare to three families of baselines.",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 7,
+        "section": "5",
+        "note": "Table 3 adds ClstrNet-ft and ClstrNet-ft-only; folded into this comparison."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S38",
+      "experiment_id": "E14",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "training graphs",
+        "evidence_type": "quote",
+        "evidence": "using only a single training graph results in nearly as good performance as the full training set",
+        "pdf_file": "SF0292_main.pdf",
+        "page": 9,
+        "section": "5.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "'ClusterNet' row (10 training graphs) vs 'ClstrNet-1train' row (1 graph)."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "We use K = 5 clusters; K = 10 is very similar and may be found in the appendix.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "K (number of clusters / facilities), 5 vs 10",
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": [
+        "S2",
+        "S5",
+        "S8",
+        "S11",
+        "S14",
+        "S17",
+        "S20",
+        "S23",
+        "S26",
+        "S29"
+      ],
+      "note": "Behaviour along the K sweep: results are said to be very similar at K = 10."
+    },
+    {
+      "quote": "CLUSTERNET outperforms the baselines in nearly all cases, often substantially.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative size ('often substantially'); refers to the 'Learning + optimization' columns of Tables 1 and 2."
+    },
+    {
+      "quote": "GCN-e2e learns to produce nontrivial solutions, often rivaling the other baseline methods.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "'often rivaling' read as a qualitative gap size (comparable). See judgment_calls."
+    },
+    {
+      "quote": "However, the explicit structure used by our approach CLUSTERNET results in much higher performance.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "ClusterNet vs GCN-e2e, qualitative size ('much higher')."
+    },
+    {
+      "quote": "This drives home the point that decision-focused learning methods such as CLUSTERNET can offer substantial benefits when highly accurate predictions are out of reach even for sophisticated learning methods.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "ClusterNet vs two-stage, qualitative size ('substantial benefits'). Borderline: a general lesson drawn beside the results; see judgment_calls."
+    },
+    {
+      "quote": "We find that CLUSTERNET is highly competitive, meeting and frequently exceeding the baselines.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "Refers to the 'Optimization' columns of Tables 1 and 2."
+    },
+    {
+      "quote": "It is particularly effective for community detection, where we observe large (> 3x) improvements compared to the best baseline on some datasets.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "Ratio-stated gap ('> 3x') between ClusterNet and the best baseline, 'Optimization' columns of Table 1; 'some datasets' is not specified, so all five community-detection experiments are linked."
+    },
+    {
+      "quote": "It is particularly effective for community detection, where we observe large (> 3x) improvements compared to the best baseline on some datasets.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "community detection vs facility location (optimization-only task)",
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "Same sentence recorded a second time for its cross-problem comparison ('particularly effective for community detection')."
+    },
+    {
+      "quote": "At facility location, our method always at least ties the baselines, and frequently improves on them.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "'Optimization' columns of Table 2; 'ties' is a qualitative gap size."
+    },
+    {
+      "quote": "These experiments provide evidence that our approach, which is automatically specialized during training to optimize on a given graph, can rival and exceed hand-designed algorithms from the literature.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "Summary of the optimization-only results; 'rival' read as a qualitative gap size."
+    },
+    {
+      "quote": "The alternate learning approach, GCN-e2e, which is an end-to-end approach that tries to learn to predicts optimization solutions directly from the node features, at best ties the baselines and typically underperforms.",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 8,
+      "section": "5.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sweep_links": null,
+      "note": "'Optimization' columns; 'at best ties' is a qualitative gap size."
+    },
+    {
+      "quote": "Interestingly, only fine-tuning (not using the training graphs at all) yields similar performance",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 9,
+      "section": "5.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "sweep_links": null,
+      "note": "ClstrNet-ft-only vs ClstrNet-ft in Table 3 ('similar'). Quote stops before the parenthetical naming the table row, which contains typographic quote marks."
+    },
+    {
+      "quote": "We lastly investigate the reason why pretraining provides little to no improvement over only",
+      "pdf_file": "SF0292_main.pdf",
+      "page": 9,
+      "section": "5.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "sweep_links": null,
+      "note": "Sentence ends '...over only fine-tuning.'; quote truncated at a hyphenated line break. Gap between pretraining + fine-tuning and fine-tuning only, stated as 'little to no improvement'."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "prediction_role (all experiments)",
+      "readings": "(i) 'objective coefficients': the unknown graph A enters only the objective f(x, A) and the two-stage baselines predict it. (ii) 'none': ClusterNet and GCN-e2e never predict edges and map the observed graph straight to a decision, and in the 'Optimization' columns the full graph is given so nothing is predicted at all.",
+      "pages": "main p.3, p.7, p.8",
+      "lean": "(i), because the paper formalises the problem as predicting A, which appears in the objective and not in the feasible set. Note that A does not enter as linear coefficients (see objective_in_prediction = not affine)."
+    },
+    {
+      "about": "oracle and denominator = none for modularity (E1-E5, E11, E12)",
+      "readings": "(i) none/none: the tables report the raw objective value. (ii) Modularity contains a 1/(2m) factor and a null-model subtraction, which could be read as a built-in normalisation.",
+      "pages": "main p.7, p.8",
+      "lean": "(i): the 1/(2m) and the d_u d_v/(2m) term are the definition of the objective itself, not a regret measured against an optimum or divided by one."
+    },
+    {
+      "about": "aggregation for the single-graph experiments (E1-E10)",
+      "readings": "(i) 'unknown': one graph per dataset, one number per cell, and no statement about averaging over edge splits or seeds. (ii) 'mean': a degenerate mean over one test instance, or an unstated mean over runs.",
+      "pages": "main p.6, p.7, p.8; supp p.3-5",
+      "lean": "(i). The integer values in Table 2 suggest a single evaluation, but the paper never says so; summary_over_replications is 'unknown' for the same reason."
+    },
+    {
+      "about": "metric_definition for the inductive experiments (E11-E14)",
+      "readings": "(i) 'formula': the per-graph objective is given in display math. (ii) 'partial': the averaging over test graphs is indicated only by the 'Avg.' column header of Table 3, never in prose.",
+      "pages": "main p.7, p.8, p.9",
+      "lean": "(i), with aggregation = mean taken from the header; a stricter reader could choose 'partial'."
+    },
+    {
+      "about": "optimal_value_can_change_sign = no for modularity",
+      "readings": "(i) 'no': the one-community partition gives modularity 0, so the maximum is never negative. (ii) 'unknown': the paper never discusses the sign, and modularity of an arbitrary partition can be negative.",
+      "pages": "main p.7",
+      "lean": "(i). This is my derivation from the printed formula, not a statement in the paper. If the K groups must all be non-empty the argument needs the graph to have some community structure, which holds for every reported value (all between 0.00 and 0.80)."
+    },
+    {
+      "about": "generator_change and data_provenance for the synthetic graphs (E11, E13)",
+      "readings": "generator_change: (i) 'parameters only' (the paper says it uses the generator of [48] and reports its choice of rho = 0.025 and 500 nodes); (ii) 'unclear' (the supplement re-describes the generator in its own words and I cannot check it against [48]); (iii) 'functional form changed' (the node attributes y are withheld and role2vec features substituted). data_provenance: 'synthetic' vs 'semi-synthetic' because the attributes are 'demographic features simulated from real population data'.",
+      "pages": "main p.9; supp p.4",
+      "lean": "'parameters only' and 'synthetic'. The role2vec substitution changes the model inputs, not how graphs are generated, and the attributes are simulated, not real records. Reading (ii) is the main alternative."
+    },
+    {
+      "about": "problem_type for facility location (E6-E10, E13, E14)",
+      "readings": "(i) 'top-k or subset selection': the paper frames the problem as selecting a subset of K nodes. (ii) 'other (minmax facility location / k-center)': the objective is a bottleneck distance, unlike a typical top-k problem.",
+      "pages": "main p.2, p.7",
+      "lean": "(i), following the paper's own framing."
+    },
+    {
+      "about": "problem_origin (all experiments)",
+      "readings": "(i) 'generated': the optimisation structure is stylised and its only constraint parameter, K, is set by the authors to 5 and 10. (ii) 'benchmark instance': the graphs (cora, citeseer, pubmed and others) are standard benchmark datasets. For E11-E14 a third reading is 'unclear', because Section 5.2 never restates K.",
+      "pages": "main p.7, p.8, p.9",
+      "lean": "(i) for all: the graph is the predicted/objective data, not a constraint parameter, and K has no application source whatever its value in the inductive experiments."
+    },
+    {
+      "about": "'Learning + optimization' vs 'Optimization' column groups recorded as a sweep (S3, S6, ..., S30)",
+      "readings": "(i) a sweep on an 'other' axis (how much of the graph is observed: 40% vs all). (ii) two separate experiments. (iii) a training-set size sweep.",
+      "pages": "main p.6, p.8",
+      "lean": "(i). The frozen list folds both column groups into one experiment per dataset, so I record the variation as a sweep; it is not a training-set size in the usual sense because the optimization-only setting has no learning problem."
+    },
+    {
+      "about": "ClstrNet-1train sentence not recorded as a claim",
+      "readings": "The sentence 'using only a single training graph results in nearly as good performance as the full training set (and still better than all of the baselines)' (main p.9) could be (i) excluded as a trend in training-set size, or (ii) recorded as d1, since ClstrNet-1train is a row in Table 3 and the gap is sized ('nearly as good').",
+      "pages": "main p.8, p.9",
+      "lean": "(i), under the rule that trends in training-set size are not claims. The sweep itself is recorded (S32, S34, S36, S38)."
+    },
+    {
+      "about": "borderline d1 claims",
+      "readings": "'GCN-e2e learns to produce nontrivial solutions, often rivaling the other baseline methods' could be d1 ('rivaling' = comparable), a type (c) level reading ('nontrivial'), or an unsized ranking. 'decision-focused learning methods such as CLUSTERNET can offer substantial benefits' could be d1 or a general remark that is not a results claim.",
+      "pages": "main p.8",
+      "lean": "d1 for both, because each characterises the size of a gap between methods. No number is attached to 'nontrivial', so I did not add a type (c) record."
+    },
+    {
+      "about": "Table 3 '%' column",
+      "readings": "Table 3 also reports, per method, the fraction of test instances on which it attains top performance. This is an indicator-style quantity distinct from the 'Avg.' objective value and is not a separate frozen experiment.",
+      "pages": "main p.8",
+      "lean": "Carried on with the frozen list; all E11-E14 fields describe the 'Avg.' column only."
+    }
+  ],
+  "notes": "No regret or optimal-value comparison appears anywhere in the paper; every experiment reports the achieved objective value (modularity, or maximum hop distance to a facility) evaluated on the full graph. Sentences not recorded as claims: unsized method rankings (abstract, introduction, conclusion; 'CLUSTERNET outperforms all baseline methods on all tasks, except for facility location on pubmed where it places second', p.9; 'the two stage approach sometimes performs worse than the train-only baseline', p.8; 'performance typically improves' with fine-tuning, p.9); the AUC statement ('The average AUC value is 0.7584', p.8), because AUC is not a frozen metric; and runtime statements (p.9, Supplement Tables 3-6). No distal claim with a stated size was found. Several quotes were cut short to avoid typographic quote marks or hyphenated line breaks in the PDF text; each such case is flagged in its note.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01QCsrqc9w2PmeFJkXutfv4w",
+    "custom_id": "SF0292_p2_r4_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 18118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 52135,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 72038,
+      "output_tokens_details": {
+        "thinking_tokens": 19822
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E4.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E5.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E6.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E7.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E8.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E9.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E10.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E11.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E12.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E13.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E14.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary"
+    ],
+    "fragments_checked": 285,
+    "fragments_failed": 18
+  }
+}

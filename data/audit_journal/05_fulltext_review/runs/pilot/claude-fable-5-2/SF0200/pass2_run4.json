@@ -1,0 +1,1979 @@
+{
+  "row_id": "SF0200",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0200_main.pdf",
+    "SF0200_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The constraint matrix A and vector b of the sudoku ILP (learned parameters, independent of the input); the cost vector is known (c = -x).",
+          "evidence_type": "quote",
+          "evidence": "Our objective is to learn the constraint matrix",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The sentence continues in display-style math (A = f_A(x; θ_A) = θ_A and vector b = θ_b); only the prose fragment is quoted."
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "For symbolic sudoku, the cost vector c = −x is known, where as for visual sudoku, the cost vector",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "Constraints are learned as input-independent parameters rather than predicted from the context; see judgment calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "The objective c^T z is linear with a known cost; the learned quantity (A, b) enters the constraints, which the protocol's worked examples class as not affine. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We randomly select 10, 000 samples for training, and 1000 samples for testing for each k.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "sudokus, we use a standard dataset from Kaggle [Park, 2017], for k = 4 we use publically available data from Arcot and Kalluraya [2019], and for k = 6 we use the data generation process described in Nandwani et al. [2022].",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1",
+          "note": "Sudoku puzzles are manufactured puzzle/solution pairs, two of the three sizes taken from public collections. Read as synthetic; see judgment calls."
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The target is the solution of the input puzzle under the fixed sudoku rules; no noise is added anywhere. The paper does not discuss puzzles with more than one solution."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "Board accuracy and training time for different board sizes of symbolic and visual sudoku",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1 caption)",
+          "note": "Board accuracy is never defined; read as the percentage of test boards whose predicted solution equals the ground truth (an average of exact-match indicators), consistent with the learning task on p.4."
+        },
+        "metric_definition": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'board accuracy': it appears only in the Table 1 caption and column headers (main p.7) and in Appendix 4.1 (supp p.2), never with a definition. Read Sections 3.1, 4 and 4.1 (main p.4, 7-8) and Appendix 4 / 4.1 (supp p.2) in full.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1"
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth solution y* of the puzzle given in the dataset",
+          "evidence_type": "equation",
+          "evidence": "the task is to learn the parameters :: Θ = (θ_A, θ_b, θ_c), such that y*_s = M_Θ(x_s) for each s",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1 (Learning Task)",
+          "note": "Taken from the general learning task; the paper does not separately say what board accuracy is compared against."
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "Sense of the underlying ILP (with c = -x for symbolic sudoku, p.7); recorded although the frozen metric is solution-distance."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched Section 4 / 4.1 and the Table 1 caption (main p.7-8) and Appendix 4.1 (supp p.2) for 'runs', 'seed', 'mean', 'std err': no statement of how many runs lie behind Table 1. Tables 2, 3 and 4 state 10, 10 and 3 runs; the checklist (main p.15) says error bars are reported 'In three out of four experiments'.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1)",
+          "note": "Probably a single run, since sudoku is the one experiment without error bars, but the paper never says so."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not discuss the sign of the optimal objective value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance. Sections 3.1 and 4.1 were examined."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: Kaggle '1 million sudoku games' [Park, 2017] for 9×9; 4×4 sudoku dataset of Arcot and Kalluraya [2019]; data generation process of Nandwani et al. [2022] for 6×6",
+          "evidence_type": "quote",
+          "evidence": "sudokus, we use a standard dataset from Kaggle [Park, 2017], for k = 4 we use publically available data from Arcot and Kalluraya [2019], and for k = 6 we use the data generation process described in Nandwani et al. [2022].",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1"
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "We randomly select 10, 000 samples for training, and 1000 samples for testing for each k.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1",
+          "note": "Only subsampling of the named sources is described."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the 6×6 generation procedure and its parameters, deferred to Nandwani et al. [2022]; how the 4×4 and 9×9 source puzzles were produced; number of given cells; which 10,000 / 1,000 puzzles were selected)",
+          "evidence_type": "quote",
+          "evidence": "sudokus, we use a standard dataset from Kaggle [Park, 2017], for k = 4 we use publically available data from Arcot and Kalluraya [2019], and for k = 6 we use the data generation process described in Nandwani et al. [2022].",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1"
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Board accuracy and training time for different board sizes of symbolic and visual sudoku",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1)"
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "SATNet 100.0 96.8 28.5 1 74 299 98.0 80.8 17.8 79 89 205",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "Table 1",
+          "note": "Accuracies are in percent with one decimal."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2, 'Details of the ILP Solver') and the authors' own repository (main p.1 footnote). Read Section 4 and Appendix 4 in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "other (sudoku: constraint-satisfaction ILP with 4k^2 equality constraints over k^3 binary variables)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The ground-truth constraints are the fixed rules of sudoku (ILP formulation of Bartlett et al. [2008], same page), not parameters from an application. Puzzle instances come partly from public collections; see judgment calls."
+        }
+      },
+      "note": "Symbolic half of Table 1. Only constraints are learned; the input supplies the cost."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The cost vector c, produced from the puzzle image by a neural digit classifier, together with the learned constraint matrix A and vector b",
+          "evidence_type": "quote",
+          "evidence": "parameterizing the cost is nothing but a neural digit classifier that classifies the content of",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1 (Example of visual-sudoku)"
+        },
+        "prediction_role": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "which also needs to be learned.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "End of the sentence saying that for visual sudoku the cost vector is a function of the input image whose parameters also need to be learned, in addition to A and b. The quote is kept short to avoid math symbols."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "The objective is linear in the predicted cost c, but learned quantities (A, b) also enter the constraints, which the protocol classes as not affine. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "We randomly select 10, 000 samples for training, and 1000 samples for testing for each k.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1"
+        },
+        "data_provenance": {
+          "value": "semi-synthetic",
+          "evidence_type": "quote",
+          "evidence": "We first build symbolic sudoku puzzles with k digits, and use MNIST to convert a puzzle into an image for visual sudoku.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1",
+          "note": "Real MNIST digit images, with puzzles and targets manufactured."
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "the x is an image of a sudoku puzzle where a digit is replaced by a random MNIST image of the same class.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The image renders a puzzle whose solution is the target; the paper does not say in so many words that the target is a fixed function of the image. See judgment calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "Board accuracy and training time for different board sizes of symbolic and visual sudoku",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1 caption)",
+          "note": "Board accuracy is never defined; read as the percentage of test boards solved exactly."
+        },
+        "metric_definition": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'board accuracy': it appears only in the Table 1 caption and column headers (main p.7) and in Appendix 4.1 (supp p.2), never with a definition. Read Sections 3.1, 4 and 4.1 (main p.4, 7-8) and Appendix 4 / 4.1 (supp p.2) in full.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1"
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth solution y* of the puzzle given in the dataset",
+          "evidence_type": "equation",
+          "evidence": "the task is to learn the parameters :: Θ = (θ_A, θ_b, θ_c), such that y*_s = M_Θ(x_s) for each s",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1 (Learning Task)",
+          "note": "Taken from the general learning task; board accuracy itself is not defined."
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "Sense of the underlying ILP; recorded although the frozen metric is solution-distance."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "absence",
+          "evidence": "Searched Section 4 / 4.1 and the Table 1 caption (main p.7-8) and Appendix 4.1 (supp p.2) for 'runs', 'seed', 'mean', 'std err': no statement of how many runs lie behind Table 1. Tables 2, 3 and 4 state 10, 10 and 3 runs; the checklist (main p.15) says error bars are reported 'In three out of four experiments'.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1)",
+          "note": "Probably a single run, but never stated."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not discuss the sign of the optimal objective value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance. Sections 3.1 and 4.1 were examined."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "We first build symbolic sudoku puzzles with k digits, and use MNIST to convert a puzzle into an image for visual sudoku.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1",
+          "note": "Built on the same named puzzle sources as E1 (Kaggle, Arcot and Kalluraya, Nandwani et al.) plus MNIST. The visual-sudoku task is attributed to Wang et al. [2019], but the authors build their own dataset (supp p.2 says Wang et al. use a different set of puzzles)."
+        },
+        "generator_change": {
+          "value": "unclear",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper builds its own visual-sudoku data and does not say whether the image construction matches that of Wang et al. [2019].",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1",
+          "note": "Examined Section 4.1 (main p.7-8) and Appendix 4.1 (supp p.2). The generator is the authors' own, so there is no single source generator to compare against."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: everything missing for E1's puzzle sources, plus the random assignment of MNIST images to digits and the image layout/resolution)",
+          "evidence_type": "quote",
+          "evidence": "Digits in our train and test splits are randomly replaced by images in",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.1"
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1: Board accuracy and training time for different board sizes of symbolic and visual sudoku",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1 (Table 1)"
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "SATNet 100.0 96.8 28.5 1 74 299 98.0 80.8 17.8 79 89 205",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "Table 1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2, 'Details of the ILP Solver') and the authors' own repository (main p.1 footnote). Read Section 4 and Appendix 4 in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "other (sudoku: constraint-satisfaction ILP with 4k^2 equality constraints over k^3 binary variables)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The ground-truth constraints are the fixed sudoku rules; see judgment calls."
+        }
+      },
+      "note": "Visual half of Table 1. Both the cost (digit classifier) and the constraints are learned."
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The constraint matrix A and vector b of the ILP (learned, input-independent); the cost vector c is the input",
+          "evidence_type": "quote",
+          "evidence": "Objective is to learn a constraint matrix A and vector b such",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "Objective is to learn a constraint matrix A and vector b such",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2",
+          "note": "Cost vectors are given as inputs (training data are (c, y) pairs); constraints are learned as global parameters. See judgment calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "The objective is linear with a given cost; the learned quantity enters the constraints, which the protocol classes as not affine."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "model performance is tested for 1000 cost vectors.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2",
+          "note": "Same sentence gives 1600 (c, y) training pairs."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "This is the synthetic dataset borrowed from Paulus et al..",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "equation",
+          "evidence": "is then randomly sampled and corresponding :: y*_s is obtained as y*_s = arg min_{z ∈ P} c_s^T z, z ∈ Z^n",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2",
+          "note": "The target is the exact optimum of the ground-truth ILP for the sampled cost; no noise term is described."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "equation",
+          "evidence": "Table 2: Mean of the vector accuracy :: (M_Θ(x) = y*), i.e. share of test cost vectors for which the learnt ILP's solution equals y*",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2 (Table 2 caption)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Table 2: Mean of the vector accuracy :: (M_Θ(x) = y*)",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2 (Table 2 caption)",
+          "note": "The definition is an inline parenthetical in the caption, not display math."
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth optimal solution y* of the ground-truth ILP for the test cost vector",
+          "evidence_type": "equation",
+          "evidence": "Table 2: Mean of the vector accuracy :: (M_Θ(x) = y*)",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2 (Table 2 caption)"
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "equation",
+          "evidence": "is then randomly sampled and corresponding :: y*_s = arg min_{z ∈ P} c_s^T z, z ∈ Z^n",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "we experiment with all the 10 datasets provided by Paulus et al. and report mean and standard error over the 10 models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not give the distribution of the cost vectors or discuss the sign of the optimal value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance. Section 4.2 and Appendix 4.2 were examined."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: 'Random constraints' synthetic datasets of CombOptNet (Paulus et al., 2021)",
+          "evidence_type": "quote",
+          "evidence": "This is the synthetic dataset borrowed from Paulus et al..",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "we experiment with all the 10 datasets provided by Paulus et al. and report mean and standard error over the 10 models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the distributions used to sample the hyperplanes [a'|b'] and the cost vectors; both deferred to Paulus et al.)",
+          "evidence_type": "quote",
+          "evidence": "is created by first generating a random polyhedron",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2",
+          "note": "The paper gives n = 16, m' in {1, 2, 4, 8}, the two domains, and 1600 / 1000 train / test sizes, but not the sampling distributions."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 2 presents the comparison of the two algorithms in terms of accuracy as well as time",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "Binary CombOptNet 97.6 95.3 84.3 63.4 8.2 13.5 26.5 40.8",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "Table 2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2) and the authors' own repository (main p.1 footnote); the datasets are those 'provided by Paulus et al.'. Read Section 4.2 and Appendix 4.2 in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "other (ILP with randomly generated linear constraints over a bounded integer domain)",
+          "evidence_type": "quote",
+          "evidence": "is created by first generating a random polyhedron",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "is created by first generating a random polyhedron",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2"
+        }
+      },
+      "note": "Table 5 (supp p.2) repeats Table 2 with standard errors."
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The cost vector and the constraints of the knapsack ILP, extracted from sentence embeddings by an MLP",
+          "evidence_type": "quote",
+          "evidence": "Note that here both the cost and the constraints need to be inferred from the input.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "prediction_role": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "Note that here both the cost and the constraints need to be inferred from the input.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "select a subset of items that maximizes their total price while keeping their total weight less than the :: arg max p^T z s.t. w^T z ≤ C, z ∈ {0,1}^N",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "The objective is linear in the predicted prices, but predicted weights also enter the constraint, which the protocol classes as not affine. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "Each bootstrapped dataset has 4500 train and 500 test instances.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "we also bootstrap new datasets with N = 15, 20, 25 and 30, by randomly selecting sentences from the original corpus.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "The paper does not say how the 50,000-sentence corpus was produced; instances are manufactured by sampling sentences that state prices and weights. Embeddings come from a pretrained sentence encoder, so semi-synthetic is the other reading; see judgment calls."
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "Each input consists of N sentences describing the price and weight of N items",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "The target is the knapsack optimum for the prices and weights stated in the input sentences, with fixed capacity; no noise is described. The paper does not state this in so many words; see judgment calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "Vector Accuracy (mean in %)",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3 (Table 3 header)",
+          "note": "Section 4.3 does not define vector accuracy; the Table 2 caption (p.8) defines it as exact match of the predicted solution with y*, assumed to carry over."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Table 2: Mean of the vector accuracy :: (M_Θ(x) = y*)",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2 (Table 2 caption)",
+          "note": "The definition appears only in the Table 2 caption for the random-constraints experiment; Section 4.3 and Table 3 use the same metric name without redefining it. A reader who does not carry it over would record 'none'."
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth optimal item selection y* of the knapsack instance",
+          "evidence_type": "equation",
+          "evidence": "Table 2: Mean of the vector accuracy :: (M_Θ(x) = y*)",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 8,
+          "section": "4.2 (Table 2 caption)",
+          "note": "Carried over from Table 2; Section 4.3 (p.9) only says the corresponding output is a binary vector y*."
+        },
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "select a subset of items that maximizes their total price while keeping their total weight less than the",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "The ground-truth problem is stated as a maximization; the neural ILP layer itself is written as arg min (p.4)."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Table 3: Mean accuracy and train-time over 10 runs for various knapsack datasets with different",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3 (Table 3 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not discuss the sign of the optimal objective value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance. Appendix 4.3 (supp p.2) gives positive ground-truth price and weight ranges, but the paper draws no conclusion from them."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: 'Knapsack from sentence descriptions' dataset of CombOptNet (Paulus et al., 2021)",
+          "evidence_type": "quote",
+          "evidence": "This task, also borrowed from Paulus et al., is based on the classical NP-hard Knapsack problem.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "generator_change": {
+          "value": "parameters only",
+          "evidence_type": "quote",
+          "evidence": "we also bootstrap new datasets with N = 15, 20, 25 and 30, by randomly selecting sentences from the original corpus.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "N = 10 is the original dataset unchanged; the larger N are new values of the item count drawn from the same corpus. How the capacity C was set for the new N is not stated."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: how the sentence corpus and its prices/weights were generated; the capacity C for each N; the sampling procedure for the bootstrapped datasets beyond 'randomly selecting sentences')",
+          "evidence_type": "quote",
+          "evidence": "The knapsack capacity C is fixed for all instances in a dataset.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "Appendix 4.3 (supp p.2) gives the ground-truth price and weight ranges as [10, 45] and [15, 35]."
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 3 presents a comparison between the training time and accuracy of our method against",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "CombOptNet 63.2 48.2 30.1 2.6 0.0 41.0 61.4 153.0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "Table 3"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2) and the authors' own repository (main p.1 footnote). Read Section 4.3 and Appendix 4.3 in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "This task, also borrowed from Paulus et al., is based on the classical NP-hard Knapsack problem.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "The knapsack capacity C is fixed for all instances in a dataset.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.3",
+          "note": "Weights come from the sentence descriptions and capacity is a fixed constant per dataset; the instances come from the dataset of Paulus et al., so 'benchmark instance' is the other reading."
+        }
+      },
+      "note": "Table 6 (supp p.3) repeats Table 3 with standard errors. For N = 25 and 30 CombOptNet timed out and was evaluated from its latest snapshot."
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The k × k cost vector produced by a backbone network from the image pair and keypoint coordinates, together with the learned constraint matrix A and vector b",
+          "evidence_type": "quote",
+          "evidence": "The goal is to learn A, b and",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4",
+          "note": "The sentence ends with θ_c, the parameters of the cost network; the quote is cut before the symbol."
+        },
+        "prediction_role": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "The goal is to learn A, b and",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4",
+          "note": "Cost is predicted from the input; constraints are learned as input-independent parameters."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "The objective is linear in the predicted cost, but learned quantities also enter the constraints, which the protocol classes as not affine. See judgment calls."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "Table 7: Keypoint Matching: Number of train and test samples for datasets with different keypoints",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 3,
+          "section": "Appendix 4.4 (Table 7)"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "Here we experiment on a real world task of matching key points between two images of different",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4",
+          "note": "Image pairs and keypoint annotations come from the SPair dataset (printed 'SPair-17k', reference titled 'Spair-71k'); the authors subsample k annotated keypoints per pair."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined Section 4.4 (main p.9-10) and Appendix 4.4 (supp p.3): no statement that the targets are a fixed function of the features, and no modification of the benchmark's targets.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "Table 4 presents the percentage of keypoints matched correctly by different models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "4.4",
+          "note": "Share of keypoints matched correctly. Whether pooled over all keypoints or averaged per image pair is not stated; with a fixed k per dataset the two coincide."
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "evidence_type": "quote",
+          "evidence": "Table 4 presents the percentage of keypoints matched correctly by different models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "4.4"
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth keypoint correspondence (permutation matrix y*) between the two images",
+          "evidence_type": "quote",
+          "evidence": "Table 4 presents the percentage of keypoints matched correctly by different models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "4.4",
+          "note": "Section 4.4 (p.9) describes the output as a k × k binary permutation matrix; correctness is against the annotated correspondence."
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "Sense of the general neural ILP layer; Section 4.4 does not restate the objective for keypoint matching."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Average point-wise accuracy and training times over 3 runs with different random seeds",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "4.4 (Table 4 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not discuss the sign of the optimal objective value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance. Section 4.4 and Appendix 4.4 were examined."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "adjudication",
+          "evidence": "Real data (protocol A3 applies to synthetic and semi-synthetic experiments only); there is no generator. The subsampling of k annotated keypoints per image pair is described in Section 4.4 (main p.9) without seeds.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4"
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 4 presents the percentage of keypoints matched correctly by different models.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "4.4"
+        },
+        "reported_precision": {
+          "value": "0.01",
+          "evidence_type": "quote",
+          "evidence": "CombOptNet 83.86 81.43 78.88 76.85 41 67 144 279",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 10,
+          "section": "Table 4"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2) and the authors' own repository (main p.1 footnote); the backbone is described as the model of Rolínek et al. [2020b] without naming a library. Read Section 4.4 and Appendix 4.4 in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "matching or assignment",
+          "evidence_type": "quote",
+          "evidence": "The task is to match the same keypoints in the two images with each other.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4"
+        },
+        "problem_origin": {
+          "value": "real instance (constraints and parameters from the application)",
+          "evidence_type": "quote",
+          "evidence": "The ground truth constraint enforces a bijection between the keypoints in the two images.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 9,
+          "section": "4.4",
+          "note": "The bijection constraints are those of the matching application on a real image benchmark; 'benchmark instance' is the other reading. See judgment calls."
+        }
+      },
+      "note": "Table 8 (supp p.4) repeats Table 4 with standard errors. 'ILP–Loss + Solver' is a method variant within this experiment."
+    },
+    {
+      "experiment_id": "E6",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "The cost vector c, produced from the puzzle image by a neural digit classifier, together with the learned constraint matrix A and vector b",
+          "evidence_type": "quote",
+          "evidence": "parameterizing the cost is nothing but a neural digit classifier that classifies the content of",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1 (Example of visual-sudoku)",
+          "note": "Appendix 4.1 does not restate the model for this dataset; taken from the general description of visual sudoku."
+        },
+        "prediction_role": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "which also needs to be learned.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "End of the sentence saying that for visual sudoku the cost vector's parameters also need to be learned, in addition to A and b."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "The objective is linear in the predicted cost, but learned quantities also enter the constraints, which the protocol classes as not affine."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "use a different set of 9 × 9 puzzles for training and testing sudoku and report 63.2% accuracy on visual sudoku, different from what it obtains on our dataset.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1"
+        },
+        "data_provenance": {
+          "value": "semi-synthetic",
+          "evidence_type": "quote",
+          "evidence": "Hence we trained both SATNet and our model on the dataset available on SATNet’s Github repo.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1",
+          "note": "The paper does not describe how SATNet's visual sudoku dataset was built; classed like E2 (digit images on manufactured puzzles)."
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "the x is an image of a sudoku puzzle where a digit is replaced by a random MNIST image of the same class.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "General description of visual sudoku in this paper; nothing in Appendix 4.1 describes SATNet's dataset specifically. Same caveat as E2."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Frozen metric_type is solution-distance; protocol A2 sets oracle and denominator to 'not applicable'.",
+          "pdf_file": null,
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "indicators",
+          "evidence_type": "quote",
+          "evidence": "our run of SATNet achieves 71.0% board accuracy whereas our method achieves 98.3%.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1",
+          "note": "Board accuracy is never defined; read as the percentage of test boards solved exactly."
+        },
+        "metric_definition": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'board accuracy': it appears only in the Table 1 caption and column headers (main p.7) and in Appendix 4.1 (supp p.2), never with a definition. Read Sections 3.1, 4 and 4.1 (main p.4, 7-8) and Appendix 4 / 4.1 (supp p.2) in full.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1"
+        },
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "The ground-truth solution y* of the puzzle given in the dataset",
+          "evidence_type": "equation",
+          "evidence": "the task is to learn the parameters :: Θ = (θ_A, θ_b, θ_c), such that y*_s = M_Θ(x_s) for each s",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1 (Learning Task)",
+          "note": "Taken from the general learning task; board accuracy itself is not defined."
+        },
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "equation",
+          "evidence": "as an Integer Linear Program (ILP) with equality as well as inequality constraints: :: arg min_{z ∈ Z^n} c^T z subject to Uz = v; Gz + h ≥ 0",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 4,
+          "section": "3.1",
+          "note": "Sense of the underlying ILP; recorded although the frozen metric is solution-distance."
+        },
+        "summary_over_replications": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Appendix 4.1 gives one number per method and does not state the number of runs.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1",
+          "note": "The phrase 'our run of SATNet' suggests a single run but is not conclusive. The whole paragraph on supp p.2 was examined."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "The paper does not discuss the sign of the optimal objective value.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "This field targets regret-style metrics; the frozen metric is solution-distance."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: SATNet's visual sudoku dataset (Wang et al., 2019), taken from SATNet's GitHub repository",
+          "evidence_type": "quote",
+          "evidence": "Hence we trained both SATNet and our model on the dataset available on SATNet’s Github repo.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1"
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "Hence we trained both SATNet and our model on the dataset available on SATNet’s Github repo.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "Hence we trained both SATNet and our model on the dataset available on SATNet’s Github repo.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1",
+          "note": "The paper only points to the external repository; nothing about how the dataset was generated, its size, or its split."
+        },
+        "results_reported_as": {
+          "value": "prose only",
+          "evidence_type": "quote",
+          "evidence": "our run of SATNet achieves 71.0% board accuracy whereas our method achieves 98.3%.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4.1",
+          "note": "Outside the closed vocabulary: the result is given neither in a table nor in a plot, only in this sentence. See judgment calls."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "adjudication",
+          "evidence": "Protocol A4: null when there is no table.",
+          "pdf_file": null,
+          "page": null,
+          "section": null,
+          "note": "The prose values are printed to one decimal (71.0%, 98.3%)."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Searched both PDFs for 'PyEPO' and 'predopt': 0 hits. The only software named is the Gurobi ILP solver (supp p.2) and the authors' own repository (main p.1 footnote). The dataset comes from SATNet's GitHub repository, a data source rather than an experiment library.",
+          "pdf_file": "SF0200_supp.pdf",
+          "page": 2,
+          "section": "Appendix 4"
+        },
+        "problem_type": {
+          "value": "other (sudoku: constraint-satisfaction ILP)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "This task involves learning the rules of the sudoku puzzle.",
+          "pdf_file": "SF0200_main.pdf",
+          "page": 7,
+          "section": "4.1",
+          "note": "The ground-truth constraints are the fixed sudoku rules; the puzzle instances are from SATNet's public dataset, so 'benchmark instance' is the other reading."
+        }
+      },
+      "note": "Prose-only result in the supplement (supp p.2); only SATNet and ILP–Loss are compared, on 9×9 visual sudoku."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "k",
+        "evidence_type": "quote",
+        "evidence": "We experiment with 3 different datasets for k = 4, 6, and 9.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Board size 4×4, 6×6, 9×9 in Table 1 (symbolic columns). Each size uses a different puzzle source."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Table 1 compares the performance and training time of our method against the different baselines described above.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Neural (RRN), CombOptNet, SATNet, ILP–Loss."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "k",
+        "evidence_type": "quote",
+        "evidence": "We experiment with 3 different datasets for k = 4, 6, and 9.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Board size 4×4, 6×6, 9×9 in Table 1 (visual columns)."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Table 1 compares the performance and training time of our method against the different baselines described above.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Neural (RRN), CombOptNet, SATNet, ILP–Loss."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E3",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "m′",
+        "evidence_type": "quote",
+        "evidence": "For both of the output spaces, we experiment with four different settings in n = 16 dimensional space by varying the number of ground truth constraints as",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Number of ground-truth constraints 1, 2, 4, 8 (Tables 2 and 5). It is also a parameter of the synthetic generator, so 'DGP parameter' is the other reading; the paper calls the values 'problems' and 'the largest problem instance'. See judgment calls."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E3",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "Y",
+        "evidence_type": "quote",
+        "evidence": "results in two variations, referred as",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Output domain restricted to [0, 1]^n ('binary') or [−5, 5]^n ('dense'); the two blocks of Tables 2 and 5. The paper's symbol is a calligraphic Y. See judgment calls on the axis."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Here we compare only against CombOptNet.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 8,
+        "section": "4.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E4",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "N",
+        "evidence_type": "quote",
+        "evidence": "we also bootstrap new datasets with N = 15, 20, 25 and 30, by randomly selecting sentences from the original corpus.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 9,
+        "section": "4.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Number of items 10, 15, 20, 25, 30 (Tables 3 and 6)."
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Table 3 presents a comparison between the training time and accuracy of our method against",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 9,
+        "section": "4.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "CombOptNet vs ILP–Loss."
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E5",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "k",
+        "evidence_type": "quote",
+        "evidence": "we artificially create 4 datasets for 4, 5, 6 and 7 keypoints from the original dataset.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 9,
+        "section": "4.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Number of keypoints 4, 5, 6, 7 (Tables 4 and 8)."
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Table 4 presents the percentage of keypoints matched correctly by different models.",
+        "pdf_file": "SF0200_main.pdf",
+        "page": 10,
+        "section": "4.4"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Neural, Neural + CI, CombOptNet, ILP–Loss, ILP–Loss + Solver (solver-based negatives)."
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E6",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Hence we trained both SATNet and our model on the dataset available on SATNet’s Github repo.",
+        "pdf_file": "SF0200_supp.pdf",
+        "page": 2,
+        "section": "Appendix 4.1"
+      },
+      "authors_describe_as": null,
+      "presented": "no",
+      "note": "SATNet vs ILP–Loss. Both values are given in prose only (71.0% and 98.3%), with no figure or table, hence presented = no under the protocol's definition."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "The purely neural model gives a decent performance and is competitive with ours for smaller board sizes.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative gap size ('competitive') between RRN and ILP–Loss at small board sizes."
+    },
+    {
+      "quote": "The purely neural model gives a decent performance and is competitive with ours for smaller board sizes.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "board size k",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S1",
+        "S3"
+      ],
+      "note": "Behaviour conditioned on the board-size sweep; paired with the next sentence about 9×9."
+    },
+    {
+      "quote": "But for larger board size of 9 × 9, we beat RRN based model by a significant margin of about 25 points and 9 points in visual and symbolic sudoku, respectively.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "But for larger board size of 9 × 9, we beat RRN based model by a significant margin of about 25 points and 9 points in visual and symbolic sudoku, respectively.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "board size k",
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": [
+        "S1",
+        "S3"
+      ],
+      "note": "The gap to RRN is said to open up at the larger board size."
+    },
+    {
+      "quote": "While SATNet performs comparable on smaller 4 × 4 sudoku puzzles, its performance degrades drastically to 17.8% for 9 × 9 board size on visual sudoku.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "'Comparable' on 4×4 is not restricted to visual or symbolic, so both are linked."
+    },
+    {
+      "quote": "While SATNet performs comparable on smaller 4 × 4 sudoku puzzles, its performance degrades drastically to 17.8% for 9 × 9 board size on visual sudoku.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "board size k",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S3"
+      ],
+      "note": "The degradation is stated for visual sudoku (17.8% is the visual 9×9 value); Table 1 shows a similar drop for symbolic (28.5%), but the sentence does not say so."
+    },
+    {
+      "quote": "While SATNet performs comparable on smaller 4 × 4 sudoku puzzles, its performance degrades drastically to 17.8% for 9 × 9 board size on visual sudoku.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.1 Results",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Level 17.8% stated in prose."
+    },
+    {
+      "quote": "While we perform marginally better than CombOptNet in terms of training time, our performance is significantly better, on almost all problems in the dense setting, and the larger problems in the binary setting.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.2 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative gap size ('significantly better') in accuracy; the training-time clause is not the reported metric."
+    },
+    {
+      "quote": "While we perform marginally better than CombOptNet in terms of training time, our performance is significantly better, on almost all problems in the dense setting, and the larger problems in the binary setting.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.2 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of ground-truth constraints m′ and output domain (binary vs dense)",
+      "links": [
+        "E3"
+      ],
+      "sweep_links": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "quote": "We are roughly 25 and 40 accuracy points better than CombOptNet",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 8,
+      "section": "4.2 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Sentence crosses the page break; quote ends at the end of p.8. It continues on p.9: 'on the largest problem instance with 8 constraints in the binary and dense settings respectively.'"
+    },
+    {
+      "quote": "We significantly outperform the baseline in terms of accuracy across all the datasets.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 9,
+      "section": "4.3 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative gap size ('significantly'); no significance test is reported."
+    },
+    {
+      "quote": "Our relative gain increases significantly with increasing problem size.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 9,
+      "section": "4.3 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of items N",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S8"
+      ],
+      "note": "Ambiguous whether 'relative gain' means accuracy, training-time speedup, or both; the preceding sentences discuss training time. See judgment calls."
+    },
+    {
+      "quote": "CombOptNet fails to complete even a single epoch in the stipulated time and results in 0% accuracy on the largest problem.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 9,
+      "section": "4.3 Results",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "Level (0% accuracy at N = 30) stated in prose."
+    },
+    {
+      "quote": "While ILP–Loss using solver-free negatives performs somewhat worse than CombOptNet in terms of its accuracy, especially for smaller problem sizes, using solver based negatives helps ILP–Loss surpass CombOptNet in terms of both the accuracy and training efficiency for large problem sizes (and makes it comparable on others).",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 10,
+      "section": "4.4 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative gap sizes ('somewhat worse', 'comparable')."
+    },
+    {
+      "quote": "While ILP–Loss using solver-free negatives performs somewhat worse than CombOptNet in terms of its accuracy, especially for smaller problem sizes, using solver based negatives helps ILP–Loss surpass CombOptNet in terms of both the accuracy and training efficiency for large problem sizes (and makes it comparable on others).",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 10,
+      "section": "4.4 Results",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "number of keypoints k",
+      "links": [
+        "E5"
+      ],
+      "sweep_links": [
+        "S10"
+      ]
+    },
+    {
+      "quote": "We obtain a gain of up to 5 points over the Neural baseline, which is roughly double the gain obtained by Neural + CI.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 10,
+      "section": "4.4 Results",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "Gap to the Neural baseline stated as a difference in accuracy points."
+    },
+    {
+      "quote": "We obtain a gain of up to 5 points over the Neural baseline, which is roughly double the gain obtained by Neural + CI.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 10,
+      "section": "4.4 Results",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "'Roughly double the gain' is a ratio of two gains over a common baseline, not a ratio of metric values. See judgment calls."
+    },
+    {
+      "quote": "Interestingly, on their visual sudoku dataset which we believe to be easier (as shown by performance numbers), our run of SATNet achieves 71.0% board accuracy whereas our method achieves 98.3%.",
+      "pdf_file": "SF0200_supp.pdf",
+      "page": 2,
+      "section": "Appendix 4.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Gap between SATNet and ILP–Loss stated as two levels."
+    },
+    {
+      "quote": "Interestingly, on their visual sudoku dataset which we believe to be easier (as shown by performance numbers), our run of SATNet achieves 71.0% board accuracy whereas our method achieves 98.3%.",
+      "pdf_file": "SF0200_supp.pdf",
+      "page": 2,
+      "section": "Appendix 4.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Levels 71.0% and 98.3% stated in prose; the performance numbers are read as evidence of dataset difficulty ('easier (as shown by performance numbers)')."
+    },
+    {
+      "quote": "Interestingly, on their visual sudoku dataset which we believe to be easier (as shown by performance numbers), our run of SATNet achieves 71.0% board accuracy whereas our method achieves 98.3%.",
+      "pdf_file": "SF0200_supp.pdf",
+      "page": 2,
+      "section": "Appendix 4.1",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "SATNet's 9×9 visual sudoku dataset vs the authors' 9×9 visual sudoku dataset (difficulty)",
+      "links": [
+        "E2",
+        "E6"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "use a different set of 9 × 9 puzzles for training and testing sudoku and report 63.2% accuracy on visual sudoku, different from what it obtains on our dataset.",
+      "pdf_file": "SF0200_supp.pdf",
+      "page": 2,
+      "section": "Appendix 4.1",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "The sentence begins 'Wang et al.' (omitted from the quote). The 63.2% is a level reported by the SATNet paper, restated here; not a result of this paper's runs."
+    },
+    {
+      "quote": "Experiments on several problems, both perceptual as well as symbolic, which require learning the constraints of an ILP, show that our approach has superior performance and scales much better compared to purely neural baselines and other state-of-the-art models that require solver-based training.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "several problems, both perceptual as well as symbolic",
+      "axis": "problem size (board size, number of ground-truth constraints, number of items, number of keypoints)",
+      "links": [],
+      "sweep_links": [
+        "S1",
+        "S3",
+        "S5",
+        "S8",
+        "S10"
+      ],
+      "note": "'Scales much better' is read as behaviour along problem size; it may refer to training time as much as to accuracy. 'Superior performance' alone is a ranking without size and is not recorded separately."
+    },
+    {
+      "quote": "In particular, we are able to obtain excellent performance on 9 × 9 symbolic and visual sudoku, to which the other Neural ILP model is not able to scale.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": "9 × 9 symbolic and visual sudoku",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Qualitative level ('excellent performance') read as meaningful by itself."
+    },
+    {
+      "quote": "Our closest competitor, CombOptNet [Paulus et al., 2021], can not solve even the smallest of the sudoku boards sized 4 × 4, whereas we can easily scale to 9 × 9, getting close to 100% accuracy.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 2,
+      "section": "1 Introduction",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": "the sudoku boards sized 4 × 4",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Level 'close to 100% accuracy' read as near-optimality."
+    },
+    {
+      "quote": "Our closest competitor, CombOptNet [Paulus et al., 2021], can not solve even the smallest of the sudoku boards sized 4 × 4, whereas we can easily scale to 9 × 9, getting close to 100% accuracy.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 2,
+      "section": "1 Introduction",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "the sudoku boards sized 4 × 4",
+      "axis": "board size k",
+      "links": [],
+      "sweep_links": [
+        "S1",
+        "S3"
+      ],
+      "note": "Behaviour along board size (smallest board vs scaling to 9×9)."
+    },
+    {
+      "quote": "We are slightly better on key-point matching, and obtain significantly better accuracy on random ILPs and knapsack, especially on large problem sizes.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 2,
+      "section": "1 Introduction",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "on key-point matching, and obtain significantly better accuracy on random ILPs and knapsack",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Qualitative gap sizes ('slightly better', 'significantly better')."
+    },
+    {
+      "quote": "We are slightly better on key-point matching, and obtain significantly better accuracy on random ILPs and knapsack, especially on large problem sizes.",
+      "pdf_file": "SF0200_main.pdf",
+      "page": 2,
+      "section": "1 Introduction",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "random ILPs and knapsack",
+      "axis": "problem size (number of ground-truth constraints; number of items)",
+      "links": [],
+      "sweep_links": [
+        "S5",
+        "S8"
+      ],
+      "note": "The sentence scopes 'especially on large problem sizes' to random ILPs and knapsack, so only their size sweeps are cited; S1, S3 and S10 also vary problem size under other experiments."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "objective_in_prediction when constraints are learned (all experiments)",
+      "readings": "(i) 'not affine': the protocol's worked examples say anything where the predicted quantity enters the constraints is not affine, and every experiment here learns A and b. (ii) 'affine': the objective c^T z is linear, and in E2/E4/E5/E6 it is affine in the predicted cost for fixed z; in E1/E3 the cost is given and the objective does not depend on the learned quantity at all.",
+      "pages": "main p.4 (eqs. 1-3), p.7-9",
+      "lean": "not affine for all six, following the protocol's worked example; the linear form of the objective is recorded in the evidence."
+    },
+    {
+      "about": "prediction_role for E1 and E3 (constraints learned but input-independent)",
+      "readings": "(i) 'constraint parameters': the only learned quantity is (A, b), which defines the feasible set. (ii) 'none': nothing is predicted from the context; the input supplies the cost directly and the constraints are global learned parameters, not a function of x. Similarly, in E2/E5/E6 only the cost is a function of the input while the constraints are global parameters, so 'objective coefficients' is a possible reading instead of 'both'.",
+      "pages": "main p.4 (Example of visual-sudoku), p.7, p.8",
+      "lean": "constraint parameters for E1/E3 and both for E2/E4/E5/E6, because the paper frames A and b as outputs of neural functions f_A, f_b that happen to be constant in x."
+    },
+    {
+      "about": "data_provenance for sudoku (E1, E2, E6) and knapsack (E4)",
+      "readings": "Sudoku: (i) synthetic for symbolic and semi-synthetic for visual (real MNIST images, manufactured puzzles/targets); (ii) real, since two of the three sizes come from public datasets (Kaggle, GitHub), which would trigger the 'presumed stochastic' rule. Knapsack: (i) synthetic (instances assembled from sentences stating prices/weights; larger N bootstrapped by the authors); (ii) semi-synthetic (features are embeddings from a real pretrained sentence encoder); the paper never says how the sentence corpus was created.",
+      "pages": "main p.8 (4.1 Dataset), p.9 (4.3), supp p.2",
+      "lean": "E1 synthetic, E2 and E6 semi-synthetic, E4 synthetic."
+    },
+    {
+      "about": "y_given_x = deterministic for E1, E2, E4, E6",
+      "readings": "(i) deterministic: targets are the solution of the puzzle / knapsack instance encoded in the input, with no noise anywhere. (ii) unknown: the paper never states that the target is a fixed function of the features (for semi-synthetic E2/E6 the protocol asks for such a quote), and uniqueness of sudoku solutions is not discussed.",
+      "pages": "main p.4, p.7, p.9",
+      "lean": "deterministic, with the closest available quotes and notes flagging that the statement is implicit. E5 (real data) is 'stochastic' by the presumption rule, although keypoint annotations are arguably a fixed labelling of each image pair."
+    },
+    {
+      "about": "E6 results_reported_as",
+      "readings": "The closed vocabulary is table / plot only / both, but the E6 result appears only in one prose sentence of the supplement. (i) record an out-of-vocabulary 'prose only'; (ii) force 'table'.",
+      "pages": "supp p.2",
+      "lean": "'prose only' (out of vocabulary, flagged) rather than a false 'table'; reported_precision is null accordingly."
+    },
+    {
+      "about": "Sweep axis for m′ and the binary/dense domain in E3",
+      "readings": "(i) 'problem instance or size': the paper calls these 'problems', 'larger problems', 'the largest problem instance with 8 constraints'. (ii) 'DGP parameter': both are parameters of the synthetic generator (number of sampled hyperplanes; bounding box), and the protocol says any parameter of the data-generating process is the DGP-parameter axis. Under (ii) authors_describe_as would be 'unclear' (the authors describe neither as changing the conditional mean or noise).",
+      "pages": "main p.8",
+      "lean": "problem instance or size, since they change the optimization problem itself (constraint count, feasible domain), like N for knapsack and k for sudoku."
+    },
+    {
+      "about": "Claim 'Our relative gain increases significantly with increasing problem size.' (E4)",
+      "readings": "(i) a type (a) trend in the accuracy metric along N (Table 3 shows the accuracy gap widening); (ii) a statement about training-time speedup only, since the two preceding sentences discuss training time and 'relative speedup'; then it is not a claim through the reported metric.",
+      "pages": "main p.9",
+      "lean": "Recorded as type (a) linked to S8, with the ambiguity noted."
+    },
+    {
+      "about": "Claim 'roughly double the gain obtained by Neural + CI' (E5)",
+      "readings": "(i) d2: a gap stated as a ratio; (ii) closer to type (e): a comparison of shares of improvement over a baseline; (iii) only d1 (the 'up to 5 points' part) with the ratio ignored.",
+      "pages": "main p.10",
+      "lean": "Recorded twice, as d1 (5 points) and d2 (ratio of gains), per the one-record-per-type rule."
+    },
+    {
+      "about": "Sentences not recorded as claims",
+      "readings": "'CompOptNet fails miserably on this problem, not being able to complete training for any of the sizes in the stipulated time.' (main p.8) could be read as a qualitative level (c) or as a statement about training time only. 'This result demonstrates that our approach is not only faster in terms of training time, but also results in better solutions compared to the baseline' (main p.9), 'We also outperform purely neural baselines (wherever applicable).' (main p.2) and 'training CombOptNet with linear activation ... gives poorer results' (supp p.3) are rankings without a size. Training-time sentences were not recorded because training time is not the frozen metric.",
+      "pages": "main p.2, p.8, p.9; supp p.3",
+      "lean": "Not recorded."
+    },
+    {
+      "about": "Metric fields beyond the three required for solution-distance metrics",
+      "readings": "Protocol A2 asks only for reference_solution, aggregation and summary_over_replications (plus oracle/denominator = not applicable) for solution-distance metrics. (i) leave metric_definition, optimization_sense and optimal_value_can_change_sign empty; (ii) fill them where the paper supports a value.",
+      "pages": "main p.4, p.7-10",
+      "lean": "Filled: metric_definition describes the accuracy metric; optimization_sense is the underlying problem's sense; optimal_value_can_change_sign is 'unknown' throughout. For E4, metric_definition is 'formula' by carrying over the Table 2 caption; a stricter reading is 'none'."
+    },
+    {
+      "about": "summary_over_replications for Table 1 (E1, E2) and E6",
+      "readings": "(i) unknown: the number of runs is never stated; (ii) single run: Table 1 has no error bars, the checklist says error bars are given 'In three out of four experiments', and the supplement says 'our run of SATNet'.",
+      "pages": "main p.7, p.15; supp p.2",
+      "lean": "unknown, because the paper never states it."
+    },
+    {
+      "about": "problem_origin for sudoku (E1, E2, E6), knapsack (E4) and keypoint matching (E5)",
+      "readings": "Sudoku: 'generated (stylized structure)' because the constraints are the fixed puzzle rules, vs 'benchmark instance' because puzzles come from public collections. Knapsack: 'generated' vs 'benchmark instance' (dataset of Paulus et al.). Keypoint matching: 'real instance' (bijection constraints of the matching application on real images) vs 'benchmark instance' (SPair benchmark) vs 'generated' (stylized assignment structure).",
+      "pages": "main p.7, p.9",
+      "lean": "generated for sudoku and knapsack; real instance for keypoint matching."
+    },
+    {
+      "about": "E2 generator classification",
+      "readings": "(i) authors' own (they build puzzles from named sources and render with MNIST; the supplement says Wang et al. use a different puzzle set); (ii) other named generator (visual sudoku of Wang et al. [2019]) with functional form or parameters changed.",
+      "pages": "main p.7-8; supp p.2",
+      "lean": "authors' own, generator_change = unclear."
+    }
+  ],
+  "notes": "All six frozen experiments use solution-distance metrics (exact-match or point-wise accuracy), so oracle and denominator are 'not applicable' throughout and no regret or normalization is reported anywhere in the paper. No complaint about the frozen enumeration. Discrepancies noticed: Table 4 (main p.10) prints the Neural baseline's training time at 6 keypoints as 3 min while Table 8 (supp p.4) prints 30±9 (training time only, not the accuracy metric); the body prints 'SPair-17k' while the reference is titled 'Spair-71k'; the checklist (main p.15) points to a 'Training Methodology' subsection that does not exist in Section 4. Quotes containing mathematical symbols were kept to prose fragments (or given as equation evidence) because the PDF text layer breaks sub- and superscripts across lines. The supplement is a separate file; its pages are numbered 16-19 in print but are cited here as PDF pages 1-4 of SF0200_supp.pdf.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01QCsrqc9w2PmeFJkXutfv4w",
+    "custom_id": "SF0200_p2_r4_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 13245,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 59942,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 63155,
+      "output_tokens_details": {
+        "thinking_tokens": 28946
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E4.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E5.extras.problem_origin: value 'real instance (constraints and parameters from the application)' not in vocabulary",
+      "E6.correction_feasibility.results_reported_as: value 'prose only' not in vocabulary",
+      "E6.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary"
+    ],
+    "fragments_checked": 135,
+    "fragments_failed": 5
+  }
+}

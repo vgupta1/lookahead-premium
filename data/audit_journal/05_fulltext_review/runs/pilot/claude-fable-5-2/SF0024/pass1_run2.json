@@ -1,0 +1,129 @@
+{
+  "row_id": "SF0024",
+  "pdf_files": [
+    "SF0024_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": null,
+        "artifact_kind": null,
+        "evidence_type": "absence",
+        "evidence": "Read all 14 pages of SF0024_main.pdf in full (page images and text layer), including the title block, footnote areas, Section 5.1 (Experimental Setup), the Acknowledgements (6.0.1) and the References. Looked for 'http', 'www', 'ftp', 'github', 'code', 'software': 0 hits each. 'available': 1 hit (page 10, 'the amount available to buy', unrelated to artifacts). The only address printed is the author's e-mail on page 1. The Acknowledgements (page 14) say some economic data series were provided by a person at Boulton-Tremblay Inc.; no URL or repository is given for code or data.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": null,
+        "section": null,
+        "note": "No artifact URL stated; this single object is the absence record for an otherwise empty list."
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "3",
+        "4",
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Figure 3",
+        "Table 1",
+        "Figure 4"
+      ],
+      "problem_name": {
+        "value": "Portfolio management / portfolio selection (allocating funds among 35 stocks and a cash asset, with transaction costs)",
+        "evidence_type": "quote",
+        "evidence": "The task is one of managing a portfolio of",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "Quote trimmed to the span that is intact in the text layer, which drops digits, punctuation and fi/ff ligatures. The full rendered sentence reads: 'The task is one of managing a portfolio of 35 Canadian stocks, as well as allocate funds between those stocks and a cash asset (n = 35 in the above sections, the number of assets is n + 1 = 36).' The abstract (page 1) calls it 'portfolio selection with 35 Canadian stocks'; the Section 3 heading is 'A Training Criterion for Portfolio Management'."
+      },
+      "dataset_name": {
+        "value": "35 Canadian stocks (major Toronto Stock Exchange companies, most in the TSE35 Index), monthly data December 1984 to February 1995 (123 months), plus a cash asset earning short-term interest; real data",
+        "evidence_type": "quote",
+        "evidence": "companies of the Toronto Stock Exchange",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "The paper gives the dataset no formal name. Quote trimmed to the span intact in the text layer. The full rendered passage reads: 'The 35 companies are major companies of the Toronto Stock Exchange (most of them in the TSE35 Index). The data is monthly and spans 10 years, from December 1984 to February 1995 (123 months).' Inputs are 5 features (2 macro-economic, 3 micro-economic). The Acknowledgements (page 14) say some economic series were provided by Boulton-Tremblay Inc."
+      },
+      "metric_name": {
+        "value": "excess return (yearly % return in excess of the buy-and-hold benchmark)",
+        "evidence_type": "quote",
+        "evidence": "The excess return is",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Quote is short because the rest of the sentence contains ligatures and hyphens that the text layer drops. The full rendered sentence reads: 'The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.' The same name appears in the Table 1 headers ('Average Excess Return on Training Sets / Test Sets') and in the Figure 3 and Figure 4 captions and axis labels ('% Excess Return')."
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "between the overall return obtained by a network and that of the",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Fragment of the defining sentence, trimmed to the span intact in the text layer. Full rendered sentence: 'The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.' The underlying return is the achieved objective: Section 3 (page 5) defines C as the sum over t of (log R_t + log L_t) and the yearly percent return as (e^{CP/T} - 1) x 100%. So this is an achieved objective value reported relative to a benchmark policy, not a distance between decisions. The benchmark is a buy-and-hold policy, not an oracle."
+      },
+      "note": "Single experiment. Two method arms are compared on the same data and test period (March 1989 to February 1995, four rolling train/validation/test windows, 10 random initialisations): (a) network trained with MSE to predict 3-month returns, then the hand-tuned 'hard decisions' trader; (b) network plus differentiable 'soft decisions' trader trained jointly on the financial criterion. Figure 3 (page 12) is a scatter of MSE against excess return for the MSE-trained network only, on training and test sets. Figure 4 (page 13) shows excess return against training epochs for both arms, on training and test sets. The prose on page 12 refers to 'Figures 3 and 4' as 'scatter plots', but only Figure 3 is one. Page 13 prose also gives raw average returns (benchmark 6.8%, MSE-trained 9.7%, financial-criterion 14.2%) alongside the excess returns (2.9% and 7.4%); see the judgment calls."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Raw return versus excess return: one experiment or two",
+      "readings": "Reading A (one experiment): the only decision-quality metric in the exhibits (Table 1, Figures 3 and 4) is excess return. The raw average returns (9.7% and 14.2%, benchmark 6.8%) appear in one prose sentence that restates them with 'i.e.' as the excess returns, and they differ only by subtracting the constant benchmark return over the same test period. Reading B (two experiments): 'overall return' (yearly % return from criterion C, page 5) and 'excess return' (return minus buy-and-hold return, page 11) have different definitions, so the same runs would be two sibling experiments sharing runs.",
+      "pages": "5, 11, 12, 13",
+      "lean": "Reading A. The raw return is a prose-only restatement offset by a constant, and no exhibit reports it separately."
+    },
+    {
+      "about": "Whether Figure 3 is an experiment figure or a metric-validation exhibit",
+      "readings": "Reading A (experiment figure): Figure 3 reports excess return, a decision-quality metric, on training and test sets for the MSE-trained network, with the setup stated (10 experiments, 200 training epochs, 2000 points). Reading B (metric-validation exhibit): its purpose is to argue that MSE is the wrong criterion by showing weak correspondence between MSE and excess return, which is about choosing a criterion rather than comparing methods.",
+      "pages": "12",
+      "lean": "Reading A. The setup is stated and the figure reports the experiment's own decision metric for one of its method arms, so it is listed under E1 rather than as a non-experiment exhibit."
+    },
+    {
+      "about": "Whether the 'first series' and 'second series' of experiments are separate experiments",
+      "readings": "Reading A (one experiment): both series use the same portfolio problem, the same 35-stock dataset and windows, and the same excess-return metric. Only the method differs (training criterion, and hard versus soft trader), which is a within-experiment variation. Reading B (two experiments): the decision module differs between the series (non-differentiable hard trader versus differentiable soft trader), which could be seen as a different decision procedure.",
+      "pages": "11, 12, 13",
+      "lean": "Reading A. Problem, data source and metric definition are unchanged, and the trader is part of the method being compared (Table 1 puts both in one table)."
+    }
+  ],
+  "notes": "Text-layer hazard: the PDF's embedded text drops most digits, punctuation, hyphens and fi/ff/fl ligatures (e.g. 'nancial' for 'financial', 'dened' for 'defined', a blank where '35' is printed). All evidence quotes were therefore trimmed to spans that read identically on the rendered page and in the text layer. Full rendered sentences are given in the per-field notes. PDF page numbers coincide with the printed page numbers (14 pages). There is no appendix and no supplement. Section numbers ('5.1', '5.2', etc.) are taken from the rendered headings. Figures 1 and 2 are schematic diagrams, not results. The reported excess returns are measured against a buy-and-hold benchmark, not an optimal or oracle decision. The training criterion C (log overall return, eq. 16) is distinct from the reported excess yearly % return, although page 12 loosely calls the financial criterion 'overall excess return'.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01FJZvHjZxPkdQfqzmc6ndzv",
+    "custom_id": "SF0024_p1_r2_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 31060,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 10661,
+      "output_tokens_details": {
+        "thinking_tokens": 7381
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "header.artifact_urls[0]: artifact_kind None not in ['code repository', 'data', 'journal supplement', 'other']"
+    ],
+    "fragments_checked": 4,
+    "fragments_failed": 0
+  }
+}

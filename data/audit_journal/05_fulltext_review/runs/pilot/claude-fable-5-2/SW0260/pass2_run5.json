@@ -1,0 +1,1608 @@
+{
+  "row_id": "SW0260",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0260_main.pdf",
+    "SW0260_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "random asset returns; the Nadaraya-Watson kernel weights estimate the conditional expectation of the loss given the side information, and no point prediction of the returns is formed",
+          "evidence_type": "quote",
+          "evidence": "correspond respectively to the vectors of random asset returns and allocated investments",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1",
+          "note": "The paper is not a predict-then-optimize pipeline: the NW estimator reweights historical scenarios to estimate the conditional expected loss directly (main p.5, Section 2.1). The uncertain quantity whose conditional distribution is learned is the return vector."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "the loss function is defined as :: l(x, xi) := -xi^T x, with xi the vector of asset returns and x the allocation",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "the loss function is defined as :: l(x, xi) := -xi^T x (linear in the returns xi for each fixed allocation x)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1",
+          "note": "The NW-CSD method adds a conditional-standard-deviation regularizer when choosing the decision, but the evaluated objective (portfolio return) is linear in the returns."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "As expected, the returns of the NW approximation and our standard deviation regularized NW approximation converge to the optimal expected portfolio return as the data size grows.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1",
+          "note": "A batch of n historical samples is used to make a one-shot decision at a test covariate; no online feedback."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Consider a stylized three-asset portfolio optimization problem, in which the decision maker allocates a total wealth of $1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "The return of asset i is :: xi_i(gamma) = 0.5 - gamma^2 + 0.1*eps_i for i = 1, 2 and 0 for i = 3; gamma ~ Uniform[-1, 1]; eps_1, eps_2 standard normal and perfectly negatively correlated",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Figure 1 shows the out-of-sample returns of the four approaches, as well as the optimal expected portfolio returns with and without consideration of the side information, respectively.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1",
+          "note": "The plotted quantity is the raw return. The optimal expected return given the side information (a true-model optimum) appears only as a reference line; no difference from it is computed. See judgment_calls."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Section 6.1 (main pp.12-14) and Online Appendix K.1 (supp p.15) read in full: the return is plotted in its own units and no division or normalization of it is described. Looked for regret, normaliz, relative, divided, denominator in both PDFs: 'regret' and 'denominator' do not occur; 'normaliz' occurs only for the kernel constant and in the moderate-deviations background, never for a metric.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "The solid lines are the average returns of the NW model",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1 (Figure 1 notes)",
+          "note": "Average over 100 sampled test covariates per data size n (Figure 1 caption)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "Figure 1 shows the out-of-sample returns of the four approaches, as well as the optimal expected portfolio returns with and without consideration of the side information, respectively.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1",
+          "note": "The per-instance return follows from the loss l(x, xi) = -xi^T x (main p.2) and the figure notes give the averaging over 100 covariate samples. Absence for the missing part: Section 6.1 and Appendix K.1 read in full; neither says whether each test return is one realized return or a conditional expectation, how many return draws are used per test covariate, or whether the training set is redrawn per covariate. No display formula for the out-of-sample return."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "which aims to maximize the expected portfolio return",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "The shaded region in each panel records the returns between the 10th and 90th percentiles of the returns of the corresponding approach.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1 (Figure 1 notes)",
+          "note": "Solid line = average return, with a 10th-90th percentile band, over 100 samples of the covariate per data size."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "otherwise, it is optimal to allocate the entire wealth into the risk-free asset.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "The optimal conditional expected return is max(0.5 - gamma^2, 0): never negative, but exactly zero whenever gamma^2 >= 1/2. The evaluated methods' returns can be negative (Figure 1 y-axis extends below zero)."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "Consider a stylized three-asset portfolio optimization problem, in which the decision maker allocates a total wealth of $1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)"
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Example 1 (main p.2) and Section 6.1 read in full: no source generator or citation is given for the three-asset mechanism, so there is nothing it modifies.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "Authors' own generator used as defined; 'unchanged' is the nearest closed-vocabulary value."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "equation",
+          "evidence": "The return of asset i is :: xi_i(gamma) = 0.5 - gamma^2 + 0.1*eps_i (i = 1, 2), 0 (i = 3); gamma ~ Uniform[-1, 1]; eps_1, eps_2 standard normal, perfectly negatively correlated",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "The grid of data sizes n is not listed in the text; Figure 1 shows a log axis from 10 to 1000."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 1 shows the out-of-sample returns of the four approaches, as well as the optimal expected portfolio returns with and without consideration of the side information, respectively.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Section 6.1 read in full: results for this experiment appear only in Figure 1; no table.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 13,
+          "section": "6.1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Section 6 (main pp.12-17) and Online Appendix K (supp pp.15-16) read in full: no experiment or benchmark library (PyEPO, predopt-benchmarks or other) is named.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6",
+          "note": "The only software named is the solver: main p.12 says the experiments were 'solved using Gurobi 11.0'. See judgment_calls."
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "We investigate the performance of our proposed regularized NW approximation on the portfolio optimization problem described in Example 1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Consider a stylized three-asset portfolio optimization problem, in which the decision maker allocates a total wealth of $1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)"
+        }
+      },
+      "note": "Figure 1 has four panels (NW, NW-CSD, LDR, NW-L2), all plotting the raw out-of-sample return against data size n."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "random asset returns entering an exponential utility; the NW weights estimate the conditional expected loss, and no point prediction of returns is formed",
+          "evidence_type": "equation",
+          "evidence": "where the expected utility function is defined as :: u(xi^T x) = -exp(-eta * xi^T x), with xi the asset returns",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "where the expected utility function is defined as :: u(xi^T x) = -exp(-eta * xi^T x); the returns xi appear only in the objective",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1",
+          "note": "The returns parameterize the objective (not the constraints), though not as linear coefficients."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "quote",
+          "evidence": "Because the loss function is exponential, we reformulate the problem through the DRO approximation derived in Remark 5.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "methods converge to the optimal expected utilities as the sample size increases.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "are sampled from a uniform distribution within",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1 (Figure 2 notes)",
+          "note": "Fragment of the Figure 2 notes, cut to avoid math symbols: the side information values are sampled uniformly on [-1, 1]. The mechanism is not restated for this second set of experiments and is taken to be Example 1's."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "The return of asset i is :: xi_i(gamma) = 0.5 - gamma^2 + 0.1*eps_i for i = 1, 2 and 0 for i = 3; eps_1, eps_2 standard normal, perfectly negatively correlated",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "Example 1's mechanism, assumed to carry over (Section 6.1 opens by naming Example 1; the Figure 2 notes repeat the uniform covariate)."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Figure 2 depicts the out-of-sample utilities of the four approaches, and the optimal expected utilities with and without consideration of the side information, respectively.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1",
+          "note": "Raw utility is plotted; the optimal expected utility given side information is only a reference line. See judgment_calls."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Section 6.1 (main pp.12-14) read in full: the utility is plotted in its own units and no division or normalization is described. 'regret' and 'denominator' do not occur in either PDF.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "The solid lines are the average utilities of the NW model",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1 (Figure 2 notes)",
+          "note": "Average over 100 sampled test covariates per data size n (Figure 2 caption)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "In the second set of experiments, we study an investor utility maximization problem, where the expected utility function is defined as",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1",
+          "note": "The utility function is given in display math right after this sentence (u = -exp(-eta * xi^T x), eta = 1). Absence for the missing part: Section 6.1 read in full; it does not say whether each test utility is one realized utility or a conditional expectation, nor how many return draws are used per test covariate."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "In the second set of experiments, we study an investor utility maximization problem, where the expected utility function is defined as",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "The shaded region in each panel records the utilities between the 10th and 90th percentiles of the returns of the corresponding approach.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1 (Figure 2 notes)",
+          "note": "Solid line = average utility, with a 10th-90th percentile band, over 100 samples of the covariate per data size."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "where the expected utility function is defined as :: u(xi^T x) = -exp(-eta * xi^T x), which is strictly negative for every return",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "We investigate the performance of our proposed regularized NW approximation on the portfolio optimization problem described in Example 1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6.1",
+          "note": "Example 1's three-asset mechanism, reused with a different objective."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Section 6.1 read in full: the second set of experiments changes only the objective (exponential utility); no change to the return mechanism of Example 1 is described and no external source generator is cited.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "equation",
+          "evidence": "The return of asset i is :: xi_i(gamma) = 0.5 - gamma^2 + 0.1*eps_i (i = 1, 2), 0 (i = 3); gamma ~ Uniform[-1, 1]",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "'Fully' rests on reading the second set of experiments as reusing Example 1's mechanism, which the paper does not restate. The risk-aversion constant eta = 1 is given on main p.14. The grid of n is visible only on the Figure 2 axis."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 2 depicts the out-of-sample utilities of the four approaches, and the optimal expected utilities with and without consideration of the side information, respectively.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Section 6.1 read in full: results for this experiment appear only in Figure 2; no table.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Section 6 (main pp.12-17) and Online Appendix K (supp pp.15-16) read in full: no experiment or benchmark library is named.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6",
+          "note": "Solver only: 'solved using Gurobi 11.0' (main p.12)."
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "In the second set of experiments, we study an investor utility maximization problem, where the expected utility function is defined as",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.1"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "Consider a stylized three-asset portfolio optimization problem, in which the decision maker allocates a total wealth of $1.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 2,
+          "section": "1 (Example 1)",
+          "note": "The feasible set is not restated for the utility experiment; it is taken to be Example 1's three-asset budget set."
+        }
+      }
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "uncertain demand; the NW weights estimate the conditional expectation of the newsvendor cost given the side information, and demand is not point-predicted",
+          "evidence_type": "quote",
+          "evidence": "Faced with an uncertain demand",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+, with xi the demand and q the order quantity",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Demand enters only the cost function of the newsvendor problem, not its feasible set."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+ (piecewise linear in the demand xi)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "In each trial, we assume the decision maker has access to n training samples",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.2"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "demand varies according to the conditional distribution",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "which is uniform with the mean :: xi ~ U(psi(gamma) - 10, psi(gamma) + 10), psi(gamma) = 50 + 20*sin(t/(pi/3)) + 5p, gamma = (t, p)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "to approximate the conditional loss and solve the sample average approximation problem at each of the side information covariates",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Figures 3 and 4 plot the raw out-of-sample loss (box plots bottoming out near 40, not near 0), so no regret is reported. This sentence also mentions solving an SAA problem on 500 fresh demand draws at each test covariate, which would be a true-model reference, but no difference from it is plotted. See judgment_calls."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Section 6.2 (main pp.14-15) read in full: the out-of-sample loss is reported in cost units and no division or normalization is described. 'regret' and 'denominator' do not occur in either PDF.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.2"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "to approximate the conditional loss and solve the sample average approximation problem at each of the side information covariates",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Per trial, the loss of the chosen order quantity is a sample mean over 500 demand draws at the single test covariate."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+ (equation (15)); the out-of-sample loss is its conditional expectation at the test covariate, approximated with 500 demand samples",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "the vendor is interested in determining the order quantity q that minimizes the overall cost.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "We conduct 50 trials for each sample size n and report the result in Figure 3.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.2",
+          "note": "Figures 3 and 4 are box plots over the trials."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+, nonnegative for the positive unit costs b = 10 and h = 6",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "equation",
+          "evidence": "which is uniform with the mean :: psi(gamma) = 50 + 20*sin(t/(pi/3)) + 5p, demand uniform within +/-10 of psi(gamma)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "No citation or name is given for this demand mechanism."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Section 6.2 read in full: no source generator is cited for the demand mechanism, so there is nothing it modifies.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "equation",
+          "evidence": "which is uniform with the mean :: xi ~ U(psi(gamma) - 10, psi(gamma) + 10), psi(gamma) = 50 + 20*sin(t/(pi/3)) + 5p",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Main p.15 adds the covariate distribution (bivariate normal, mean [7.5, 5], covariance Diag([2, 1])) and b = 10, h = 6. Sample sizes 10, 25, 50, 100 are read from the figure axes. p.14 also states ranges t in [0, 15] and p in [0, 10], which an unbounded normal does not enforce; no truncation is described."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "We conduct 50 trials for each sample size n and report the result in Figure 3.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.2"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Section 6.2 read in full: results appear only in Figures 3 and 4 (box plots); no table.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Section 6 (main pp.12-17) and Online Appendix K (supp pp.15-16) read in full: no experiment or benchmark library is named.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6",
+          "note": "Software named: the Gurobi 11.0 solver (main p.12) and scikit-learn's kernel density estimator, used only to set the regularization scaling (main p.15)."
+        },
+        "problem_type": {
+          "value": "other (newsvendor / inventory management)",
+          "evidence_type": "quote",
+          "evidence": "We first consider the classical newsvendor problem with side information.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "In our problem setup, we set the parameters",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "The sentence crosses the page break: it continues on main p.15 with the stockout cost b = 10 and holding cost h = 6. These are author-chosen values, not taken from an application."
+        }
+      },
+      "note": "Figure 4's right panel (running time) is not a decision-quality result."
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "hourly wind energy production over the next 24 hours; the NW weights (on PCA-projected covariates) estimate the conditional expected loss, and production is not point-predicted by the proposed method",
+          "evidence_type": "quote",
+          "evidence": "generated for the next 24 hours are uncertain",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.3"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "If the actual production falls short of the commitment level, there is a penalty of twice the respective day-ahead price for each unit of unsatisfied demand.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.3",
+          "note": "Production enters only the objective (shortfall penalty); the only constraint is nonnegativity of the commitment (formulation (18))."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "quote",
+          "evidence": "If the actual production falls short of the commitment level, there is a penalty of twice the respective day-ahead price for each unit of unsatisfied demand.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.3",
+          "note": "The shortfall term max{x_j - xi_j, 0} in formulation (18) is piecewise linear in the production xi."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "plans for the commitment levels for the next day",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Rolling-window backtest: each day a single-stage problem is solved from the latest n days, then the window moves forward. See judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "In the experiment, we obtain the hourly wind energy data from the North American Land Data Assimilation",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.3",
+          "note": "The sentence crosses the page break; the quote ends at the end of p.15. It continues on p.16 with the source citation, the years 2002 to 2011 and the two sites; the PJM day-ahead price source follows there."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Section 6.3 and Appendix K.3 read in full: no statement that next-day production is a fixed function of the previous day's production, and no modification of the data's targets.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "equation",
+          "evidence": "In each trial, the improvement over SAA is computed using the rule :: d(x, y) = 2(x - y)/(|x| + |y|), x = the method's N-day total profit, y = SAA's N-day total profit; no optimum enters",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3"
+        },
+        "denominator": {
+          "value": "evaluated policy's cost",
+          "evidence_type": "equation",
+          "evidence": "In each trial, the improvement over SAA is computed using the rule :: d(x, y) = 2(x - y)/(|x| + |y|): the divisor is the average of the absolute total profits of the evaluated method (x) and of SAA (y)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "No closed-vocabulary value fits exactly. The divisor mixes the evaluated method's own profit with the SAA baseline's, so it differs between the methods compared; the numerator is the difference from SAA. 'reference policy's cost' with ref_policy = SAA is the other reading. See judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "In each trial, the improvement over SAA is computed using the rule :: d(x, y) = 2(x - y)/(|x| + |y|) per trial, on total profits summed over N = 45 days",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Within a trial the ratio is formed from N-day profit totals; Tables 1 and 2 then report the mean and the 25th and 75th percentiles of the per-trial ratios over 40 season trials."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "In each trial, the improvement over SAA is computed using the rule :: d(x, y) = 2(x - y)/(|x| + |y|), where x is the N-day total profit of one of the three methods and y is the total profit of SAA",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3"
+        },
+        "definition_cited_source": {
+          "value": "Miller (2011), Optimization: Foundations and Applications",
+          "evidence_type": "quote",
+          "evidence": "(Miller 2011), where x is",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "The formula is written out in the paper; the citation attributes the rule rather than deferring the definition."
+        },
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "We repeat this process N times and compute the total profit for these N days as one trial",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Profit is maximized; a larger improvement over SAA is better."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "As there are 40 seasons in 10 years, we have 40 trials in total.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Tables 1 and 2 report the mean plus the 25th and 75th percentiles over the 40 trials, per site."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Section 6.3 and Appendix K.3 read in full: no oracle or optimal value is used, and the paper never states the sign of the total profits.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "The quantities that are divided by (the attained total profits x and y) evidently can be negative. The rule takes absolute values, and Table 1's 75th percentiles (123.8 to 198.6%) approach the rule's bound of 200%, which is reached only when x and y have opposite signs. See judgment_calls."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "Real data (NLDAS wind energy, PJM day-ahead prices); Section 6.3 and Appendix K.3 read in full and no data-generating process is specified or applicable.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3"
+        },
+        "results_reported_as": {
+          "value": "table",
+          "evidence_type": "quote",
+          "evidence": "Table 1 presents the statistics of improvement over the baseline SAA for the unregularized NW method, ERDRO, and our RNW method.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Tables 1 and 2 (main p.17); no figure for this experiment."
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "Table 1. Statistics of Improvements over SAA (%)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 17,
+          "section": "6.3 (Table 1)",
+          "note": "One decimal, in percent (e.g. 57.6, 72.3, 84.4)."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Section 6 (main pp.12-17) and Online Appendix K (supp pp.15-16) read in full: no experiment or benchmark library is named.",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 12,
+          "section": "6",
+          "note": "Software named: the Gurobi 11.0 solver (main p.12) and scikit-learn's kernel density estimator, used only to set the regularization scaling (main p.16)."
+        },
+        "problem_type": {
+          "value": "other (day-ahead wind energy commitment)",
+          "evidence_type": "quote",
+          "evidence": "We next apply our DRO formulation to the wind energy problem considered in Hannah and Dunson (2011) and Kim and Powell (2011).",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 15,
+          "section": "6.3"
+        },
+        "problem_origin": {
+          "value": "real instance (constraints and parameters from the application)",
+          "evidence_type": "quote",
+          "evidence": "The hourly day-ahead prices are downloaded from the publicly available PJM market data set",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 16,
+          "section": "6.3",
+          "note": "Prices are real market data, but the shortfall penalty (twice the day-ahead price, main p.15) is a modelling assumption, and the only constraint is nonnegativity. See judgment_calls."
+        }
+      },
+      "note": "Table 2 (random perturbation of the selected scaling coefficient) is the same setup and metric. LDR was implemented but its results are not reported (main p.16)."
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "uncertain demand of the Section 6.2 newsvendor problem, with the conditional expected cost estimated by NW weights computed from a 20-dimensional noisy covariate vector (raw or PCA-projected)",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Inherited from Section 6.2 ('With all settings unchanged', supp p.15)."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+ (piecewise linear in the demand)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Inherited from Section 6.2."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2",
+          "note": "Same batch setting as Section 6.2 (n training samples, one decision at a test covariate)."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "which is uniform with the mean :: xi ~ U(psi(gamma) - 10, psi(gamma) + 10) given the true (t, p)",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Demand mechanism inherited from Section 6.2; in addition the observed covariates are noisy copies of (t, p) (supp p.15)."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Figure A1(a) visualizes the out-of-sample performances of the plain-vanilla NW method and the dimensionality-reduced",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2",
+          "note": "Figure A1(a) plots the raw out-of-sample loss; no regret is reported."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "absence",
+          "evidence": "Online Appendix K.2 (supp pp.15-16) read in full: the out-of-sample loss is plotted in cost units and no division or normalization is described.",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "to approximate the conditional loss and solve the sample average approximation problem at each of the side information covariates",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "Inherited from Section 6.2 via 'With all settings unchanged' (supp p.15): sample mean over 500 demand draws at the test covariate. The supplement does not restate it."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+ (equation (15))",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "The supplement gives no definition of its own; the Section 6.2 definition is inherited through 'With all settings unchanged' (supp p.15)."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "achieves lower out-of-sample cost and exhibits a faster convergence rate.",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "with and without dimensionality reduction scheme",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 16,
+          "section": "K.2 (Figure A1 caption)",
+          "note": "Figure A1(a) is a box plot per sample size. The number of trials is not restated in the supplement (50 in Section 6.2)."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "the cost function assumes the following form :: l(q, xi) = h*(q - xi)_+ + b*(xi - q)_+, nonnegative for positive unit costs",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2"
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "generator_change": {
+          "value": "functional form changed",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2",
+          "note": "Relative to the paper's own Section 6.2 generator: the two covariates are replaced by twenty noisy copies (t plus scaled noise ten times, p plus noise ten times). The demand mechanism is unchanged."
+        },
+        "inspired_by": {
+          "value": "the paper's own Section 6.2 newsvendor generator (experiment E3)",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "With all settings unchanged, we assume the decision maker only has access to a high dimensional noisy side information vector",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2",
+          "note": "The noisy vector is written out right after this sentence, with noise terms distributed N(0, 0.1). Whether 0.1 is a variance or a standard deviation is not stated. Everything else is inherited from Section 6.2."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure A1(a) visualizes the out-of-sample performances of the plain-vanilla NW method and the dimensionality-reduced",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "Online Appendix K.2 read in full: results appear only in Figure A1(a); no table.",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 16,
+          "section": "K.2"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Online Appendix K (supp pp.15-16) and main Section 6 read in full: no experiment or benchmark library is named.",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2",
+          "note": "Solver only (Gurobi 11.0, main p.12)."
+        },
+        "problem_type": {
+          "value": "other (newsvendor / inventory management)",
+          "evidence_type": "quote",
+          "evidence": "We implement two additional experiments. First, we examine the effect of our proposed dimensionality reduction scheme.",
+          "pdf_file": "SW0260_supp.pdf",
+          "page": 15,
+          "section": "K.2 Newsvendor Problem"
+        },
+        "problem_origin": {
+          "value": "generated (stylized structure, parameters random or arbitrary)",
+          "evidence_type": "quote",
+          "evidence": "In our problem setup, we set the parameters",
+          "pdf_file": "SW0260_main.pdf",
+          "page": 14,
+          "section": "6.2",
+          "note": "The cost parameters are the Section 6.2 values (b = 10, h = 6; the sentence continues on main p.15), carried over by 'With all settings unchanged' (supp p.15)."
+        }
+      },
+      "note": "Only panel (a) of Figure A1 belongs to this experiment."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "As expected, the returns of the NW approximation and our standard deviation regularized NW approximation converge to the optimal expected portfolio return as the data size grows.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 13,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 1 x-axis: sample size n on a log scale from 10 to 1000."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "We compare our conditional standard deviation regularized NW approximation (NW-CSD) from Corollary 3",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 12,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "NW, NW-CSD, LDR, NW-L2: one panel each in Figure 1."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "methods converge to the optimal expected utilities as the sample size increases.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 14,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 2 x-axis: sample size n on a log scale from 10 to 1000."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Figure 2 depicts the out-of-sample utilities of the four approaches, and the optimal expected utilities with and without consideration of the side information, respectively.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 14,
+        "section": "6.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E3",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "We conduct 50 trials for each sample size n and report the result in Figure 3.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 15,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "n = 10, 25, 50, 100 in both Figure 3 and Figure 4."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Figure 4 visualizes the out-of-sample performance and computational time of the different methods.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 15,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "NW, DRO, MBSOC (Figure 4, left panel)."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "cross-validation approach",
+        "evidence_type": "quote",
+        "evidence": "a theory-guided approach proposed in Remark 4 and a classical tuning approach",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 15,
+        "section": "6.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3: NW versus DRO with the regularization parameter chosen by the classical or the theory-guided procedure. Kept separate from S6 because the thing varied is the tuning procedure, not the formulation; it could also be read as a second 'methods' comparison."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Table 1 presents the statistics of improvement over the baseline SAA for the unregularized NW method, ERDRO, and our RNW method.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 16,
+        "section": "6.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "σ",
+        "evidence_type": "quote",
+        "evidence": "We assume that there is a random disturbance to the selected scaling parameter",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 17,
+        "section": "6.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Table 2: sigma = 0, 1, 2, 3, 4, the scale of the normal disturbance that shifts the cross-validated regularization scaling coefficient along its search grid. A perturbation of a method hyperparameter, not of the data."
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E4",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "Site",
+        "evidence_type": "quote",
+        "evidence": "at the following locations: Rhode Island and North Carolina.",
+        "pdf_file": "SW0260_main.pdf",
+        "page": 16,
+        "section": "6.3"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Tables 1 and 2 report every statistic separately for RI and NC. No claim in the paper compares the two sites."
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E5",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "In-Sample Data Size (n)",
+        "pdf_file": "SW0260_supp.pdf",
+        "page": 16,
+        "section": "K.2 (Figure A1 axis label)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure A1(a): n = 10, 25, 50, 100. The quote is the axis label; the prose only refers to a 'faster convergence rate'."
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Figure A1(a) visualizes the out-of-sample performances of the plain-vanilla NW method and the dimensionality-reduced",
+        "pdf_file": "SW0260_supp.pdf",
+        "page": 15,
+        "section": "K.2"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Plain NW on the 20-dimensional covariates (legend p=20) versus NW after PCA to two dimensions (legend p'=2)."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "29% if the portfolio manager ignores the side information.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 2,
+      "section": "1 (Example 1)",
+      "claim_type": "d2",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "Example 1 (A Three-Asset Portfolio)",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "The sentence begins 'The above calculations show that the expected return deteriorates by' followed by an inline formula; the quote starts after the formula to avoid math symbols. This is an analytical calculation (optimal policy without side information versus with it), not an empirical result. See judgment_calls."
+    },
+    {
+      "quote": "The results confirm that our proposed regularization scheme significantly enhances generalization, leading to more robust decisions in the out-of-sample test.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 4,
+      "section": "1.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "comprehensive numerical studies on portfolio optimization, inventory management, and wind energy commitment",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "The pointer phrase is from the preceding sentence of the same contribution item. Qualitative size ('significantly') of the regularized-versus-unregularized gap."
+    },
+    {
+      "quote": "In addition, we observe that our standard deviation regularized NW approach converges faster than the vanilla NW approximation while having significantly lower variability.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 13,
+      "section": "6.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The size word attaches to the spread of the return (percentile band), not to its mean. The 'converges faster' part is a training-set-size trend and is not recorded as a type (a) claim."
+    },
+    {
+      "quote": "We also find that our proposed approach substantially outperforms LDR in terms of both return and risk.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 13,
+      "section": "6.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "An interesting observation is that LDR disappointingly performs as if it were oblivious to the side information, even with a large data size.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 13,
+      "section": "6.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "LDR's return level is read against the no-side-information optimum line. Borderline with d1."
+    },
+    {
+      "quote": "the LDR approach will never generate an expected portfolio return greater than",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 13,
+      "section": "6.1",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "The sentence ends with the value 1/6 (cut to avoid math symbols) and begins 'Because the constraint ... is implicitly imposed,'. An analytically derived level of the metric, stated in the results section; the next sentence (recorded separately) interprets it."
+    },
+    {
+      "quote": "This result affirms our observation that LDR indeed performs as poorly as the model that disregards the side information.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 13,
+      "section": "6.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Gap between LDR and the no-side-information policy stated qualitatively as nil ('as poorly as')."
+    },
+    {
+      "quote": "Similarly, we notice that the LDR approach fails to converge to the optimal expected utility.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 14,
+      "section": "6.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Borderline: read here as a level that stays away from the optimum. It could instead be treated as a training-set-size trend and dropped."
+    },
+    {
+      "quote": "From the above two sets of experiments, we demonstrate that the LDR and L2 regularized NW approaches could fail miserably at exploiting the side information, even under a simple setting.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 14,
+      "section": "6.1",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative level reading with no number."
+    },
+    {
+      "quote": "On the other hand, the proposed regularized NW approximation is highly effective at leveraging the side information and can generate a remarkably higher average return with minimal risks.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 14,
+      "section": "6.1",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Summarizes both sets of Section 6.1 experiments, though 'average return' is literally E1's metric."
+    },
+    {
+      "quote": "achieves significantly smaller variability compared with the classical tuning procedure.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 15,
+      "section": "6.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "The sentence begins 'In addition, the theory-guided cross-validation approach'; the quote starts later because the PDF text layer breaks the hyphenated word at a line end. The size word is about the spread of the out-of-sample loss."
+    },
+    {
+      "quote": "Finally, as expected, the three methods attain similar performance as the sample size increases.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 15,
+      "section": "6.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Recorded for the 'similar' gap in the large-sample regime; the sample-size trend itself is not a type (a) claim."
+    },
+    {
+      "quote": "Moreover, the DRO model yields a similar performance to the exact MBSOC formulation, which shows that the DRO model is a tight approximation to the proposed regularization scheme.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 15,
+      "section": "6.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "Meanwhile, we observe that the NW and ERDRO methods also attain significant improvements over SAA, which implies that exploring side information indeed helps decision makers better estimate uncertainties.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "The metric is itself a relative gap to SAA, so this could also be read as type (c), a level of the metric read as meaningful."
+    },
+    {
+      "quote": "our proposed RNW method performs nearly as good as in noise-free conditions.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "σ (scale of the random disturbance applied to the selected regularization scaling coefficient)",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S9"
+      ],
+      "note": "The sentence begins 'Under mild perturbations (sigma = 1 and 2),'; the quote starts after the parenthesis to avoid math symbols."
+    },
+    {
+      "quote": "As the magnitude of disturbances increases, the performance of the model gradually decreases.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "σ (scale of the random disturbance applied to the selected regularization scaling coefficient)",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S9"
+      ]
+    },
+    {
+      "quote": "the RNW method exhibits lower performance compared with the plain-vanilla NW model at NC (which is reported in Table 1), but it still achieves notable improvements over the SAA model.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "σ (scale of the random disturbance applied to the selected regularization scaling coefficient)",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S9"
+      ],
+      "note": "The sentence begins 'Under larger perturbations (sigma = 3 and 4),'; the quote starts after the parenthesis. Behaviour at the high end of the sweep. Recorded a second time as d1."
+    },
+    {
+      "quote": "the RNW method exhibits lower performance compared with the plain-vanilla NW model at NC (which is reported in Table 1), but it still achieves notable improvements over the SAA model.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "Same sentence as the preceding type (a) record; here for the qualitatively sized gap to SAA ('notable improvements')."
+    },
+    {
+      "quote": "This experiment highlights the robustness of the RNW method, demonstrating its capability to maintain satisfactory performance even when the regularization coefficient slightly deviates from the optimal value identified through the cross-validation procedure.",
+      "pdf_file": "SW0260_main.pdf",
+      "page": 17,
+      "section": "6.3",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "σ (scale of the random disturbance applied to the selected regularization scaling coefficient)",
+      "links": [
+        "E4"
+      ],
+      "sweep_links": [
+        "S9"
+      ]
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "Oracle for E1 and E2 (none vs true-model)",
+      "readings": "Reading 1: the metric is a raw return or utility, so no regret is reported and oracle = none. Reading 2: Figures 1 and 2 draw the optimal expected return or utility given the side information as a reference line and the prose reads results as converging to it, so the implicit oracle is true-model.",
+      "pages": "main pp.13-14",
+      "lean": "none. No difference from the optimum is computed or plotted; the reference line is recorded in the notes."
+    },
+    {
+      "about": "Oracle for E3 and E5 (none vs true-model)",
+      "readings": "The paper says it draws 500 demand samples to approximate the conditional loss 'and solve the sample average approximation problem' at each test covariate. Reading 1: this only describes how the loss of a decision is evaluated, and the figures show the raw loss, so oracle = none. Reading 2: the SAA solve yields a true-model optimum against which the loss is implicitly measured.",
+      "pages": "main pp.14-16; supp pp.15-16",
+      "lean": "none. The box plots bottom out near 40, consistent with a raw newsvendor cost and not with a regret."
+    },
+    {
+      "about": "E4 denominator and ref_policy for the symmetric rule d(x,y) = 2(x-y)/(|x|+|y|)",
+      "readings": "Reading 1: 'evaluated policy's cost', because the divisor contains the evaluated method's own profit and so differs between the methods compared. Reading 2: 'reference policy's cost' with ref_policy = SAA, because the metric is an improvement over SAA and SAA's profit is also in the divisor. Neither value fits exactly: the divisor is the average of the two absolute profits.",
+      "pages": "main p.16",
+      "lean": "evaluated policy's cost, with ref_policy left null. SAA as the comparison baseline is recorded in the notes."
+    },
+    {
+      "about": "E4 aggregation and summary_over_replications",
+      "readings": "Within a trial the rule is applied to 45-day profit totals (a ratio of sums); across the 40 season trials the tables report mean and quartiles of those ratios. Reading 1: aggregation = mean of ratios, summary = mean. Reading 2: aggregation = ratio of sums, with the 40 trials as replications.",
+      "pages": "main pp.16-17",
+      "lean": "mean of ratios, because the headline 'Mean' row averages per-trial ratios. Seasons act as both instances and replications."
+    },
+    {
+      "about": "E4 optimal_value_can_change_sign",
+      "readings": "No oracle is used, so strictly there is no optimal value. The total profits in the divisor can evidently be negative (absolute values in the rule; upper quartiles near the 200% bound). Reading 1: unknown, because the paper never states it. Reading 2: yes, because the quantities divided by change sign.",
+      "pages": "main pp.16-17",
+      "lean": "unknown, with the sign evidence in the note."
+    },
+    {
+      "about": "E4 setting (offline vs sequential)",
+      "readings": "Reading 1: offline, because each day is an independent single-stage decision from a fixed-length window of past data. Reading 2: sequential, because decisions are made day after day on a rolling window.",
+      "pages": "main p.16",
+      "lean": "offline. The rolling window is an evaluation protocol; no decision affects later states."
+    },
+    {
+      "about": "E4 problem_origin (real instance vs generated vs benchmark)",
+      "readings": "Prices are real PJM data and wind is real NLDAS data, but the penalty of twice the price is a modelling assumption and the problem follows Hannah and Dunson (2011) and Kim and Powell (2011).",
+      "pages": "main pp.15-16",
+      "lean": "real instance, because the price parameters come from the market data."
+    },
+    {
+      "about": "library field",
+      "readings": "Reading 1: none stated, because no experiment or benchmark framework is named. Reading 2: other named, because the paper names the Gurobi 11.0 solver and scikit-learn's kernel density estimator.",
+      "pages": "main pp.12, 15, 16",
+      "lean": "none stated; the solver and scikit-learn are recorded in the notes."
+    },
+    {
+      "about": "generator_change for the authors' own generators",
+      "readings": "E1, E2 and E3 use generators defined by the authors with no source, so no closed value strictly applies; 'unchanged' is used. E5 alters the paper's own Section 6.2 generator by replacing the two covariates with twenty noisy copies; this is recorded as 'functional form changed' with inspired_by pointing to Section 6.2. It could instead be read as 'authors' own, unchanged'.",
+      "pages": "main pp.2, 14-15; supp p.15",
+      "lean": "As recorded."
+    },
+    {
+      "about": "metric_definition for E1 and E2 (partial vs formula vs none)",
+      "readings": "The loss or utility function is given by formula and the figure notes give the averaging, but the paper does not say whether each test value is a single realized outcome or a conditional expectation.",
+      "pages": "main pp.2, 13-14; supp p.15",
+      "lean": "partial."
+    },
+    {
+      "about": "prediction_role in a paper that does not predict then optimize",
+      "readings": "The NW approach reweights historical scenarios to estimate the conditional expected loss; no parameter is point-predicted. Reading 1: record the uncertain quantity's role (objective coefficients in all five experiments). Reading 2: the framing does not apply.",
+      "pages": "main pp.2, 5",
+      "lean": "Reading 1, with the framing explained in the predicted_quantity notes."
+    },
+    {
+      "about": "Which sentences count as claims",
+      "readings": "(i) 'Converge to the optimal ... as the data size grows' (E1, E2) was not recorded, as a training-set-size trend; 'LDR fails to converge to the optimal expected utility' and 'LDR performs as if oblivious' were recorded as type (c) because they read a level against the optimum. (ii) Size words attached to variability rather than to the mean were recorded as d1. (iii) The analytical 29% deterioration in Example 1 and the analytical 1/6 bound for LDR were recorded although they are derivations, not empirical readings; the other analytic levels in Example 1 (1/6 and 1/(3*sqrt(2))) were not. (iv) Pure rankings ('dominates', 'greatest mean improvements', 'outperform ... for small sample sizes', 'achieves lower out-of-sample cost') were not recorded.",
+      "pages": "main pp.2, 13-17; supp p.15",
+      "lean": "As recorded; each borderline record carries a note."
+    },
+    {
+      "about": "Sweeps S7 and S10",
+      "readings": "S7 (Figure 3, classical versus theory-guided tuning) could be merged into the 'methods' sweep S6. S10 (the two sites RI and NC) could be seen as two data sets rather than a sweep.",
+      "pages": "main pp.15-17",
+      "lean": "Keep both as separate rows; neither is cited by a type (a) claim."
+    }
+  ],
+  "notes": "The frozen enumeration and metric types were used as given. All five experiments report raw objective values or, for E4, a symmetric relative difference in profit against SAA; the paper contains no regret metric and no sweep over a data-generating-process parameter, so authors_describe_as is null throughout. Quotes were cut to avoid inline math symbols, which the PDF text layer garbles, and line-end hyphenations. Page 20 of the main PDF carries only a database copyright notice and no paper content.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01QCsrqc9w2PmeFJkXutfv4w",
+    "custom_id": "SW0260_p2_r5_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 13240,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128257,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 63766,
+      "output_tokens_details": {
+        "thinking_tokens": 36180
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E2.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E3.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary",
+      "E4.extras.problem_origin: value 'real instance (constraints and parameters from the application)' not in vocabulary",
+      "E5.extras.problem_origin: value 'generated (stylized structure, parameters random or arbitrary)' not in vocabulary"
+    ],
+    "fragments_checked": 117,
+    "fragments_failed": 4
+  }
+}

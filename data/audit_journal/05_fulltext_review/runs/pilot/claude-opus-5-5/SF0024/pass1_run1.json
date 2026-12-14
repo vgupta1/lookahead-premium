@@ -1,0 +1,126 @@
+{
+  "row_id": "SF0024",
+  "pdf_files": [
+    "SF0024_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": "none stated",
+        "artifact_kind": "other",
+        "evidence_type": "absence",
+        "evidence": "Read all 14 pages in full: abstract, sections 1-6, 6.0.1 Acknowledgements, References. Searched for 'http', 'www', 'ftp', 'github', 'code', 'available', 'download': 0 hits for any artifact URL. The only address printed is the author's e-mail (bengioy@iro.umontreal.ca) on page 1. The acknowledgements thank Boulton-Tremblay Inc. for providing some of the economic data series, but no data or code URL is given.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 14,
+        "section": "6.0.1 Acknowledgements"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Figure 3",
+        "Figure 4",
+        "Table 1"
+      ],
+      "problem_name": {
+        "value": "portfolio management / portfolio selection (allocating weights among 35 stocks and a cash asset, with transaction costs)",
+        "evidence_type": "quote",
+        "evidence": "A Training Criterion for Portfolio Management",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 5,
+        "section": "3",
+        "note": "The abstract (page 1) calls the task 'portfolio selection with 35 Canadian stocks'. Section 5.1 (page 10) calls it 'managing a portfolio of 35 Canadian stocks, as well as allocate funds between those stocks and a cash asset'."
+      },
+      "dataset_name": {
+        "value": "35 Canadian stocks (major Toronto Stock Exchange companies), monthly data, December 1984 to February 1995",
+        "evidence_type": "quote",
+        "evidence": "The 35 companies are major companies of the Toronto Stock Exchange (most of them in the TSE35 Index). The data is monthly and spans 10 years, from December 1984 to February 1995 (123 months).",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "The paper gives no formal dataset name. It describes the data as '35 Canadian stocks' and as TSE companies. The inputs are 5 features: 2 macro-economic and 3 micro-economic. This is real data. In the page text extraction, digits and 'fi'/'ff' ligatures appear dropped, so the quote is reproduced as rendered in the PDF."
+      },
+      "metric_name": {
+        "value": "excess return (overall return relative to the buy-and-hold benchmark, reported as % per year)",
+        "evidence_type": "quote",
+        "evidence": "The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "This is the achieved portfolio return of the decisions, net of transaction costs, minus the buy-and-hold benchmark's return. That makes it an achieved-objective-value metric. The underlying criterion is the log of overall return (eq. 4/16, page 5-6), converted to yearly percent return via (e^{CP/T}-1)x100%."
+      },
+      "note": "This is the single experiment. It compares an MSE-trained network with a hard-decision trader against a jointly trained network plus soft trader optimized on the financial criterion. Each arm has 10 random initialisations, run over four rolling train/validation/test windows, with a pooled 6-year test period from March 1989 to February 1995. Table 1 reports excess return on the training and test sets. Figure 3 plots excess return against MSE for the MSE-trained network only, on training (a) and test (b) data. Figure 4 plots excess return against training epochs for both arms, on training (a) and test (b) data."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether absolute overall return (prose, page 13) and excess return (Table 1) are two differently defined metrics and so two sibling experiments",
+      "readings": "(a) Two experiments: the prose reports average returns of 9.7% and 14.2% against a 6.8% benchmark, which is a differently defined metric (raw return rather than return minus benchmark) on the same runs. (b) One experiment: the absolute returns appear only in one prose sentence, introduced as a restatement ('i.e, 2.9% and 7.4% in excess of the benchmark'). Excess return is the same quantity shifted by a fixed benchmark constant, and every table and figure uses excess return.",
+      "pages": "11, 12, 13",
+      "lean": "(b) one experiment. The raw-return figures are an explicit restatement of the excess-return results, not a separately reported metric exhibit."
+    },
+    {
+      "about": "Whether Figures 3 and 4 belong to E1 as results exhibits, or are diagnostics/training curves that should be excluded",
+      "readings": "(a) Include: both figures plot the decision-quality metric (% excess return) for stated runs. Figure 3 covers 10 experiments x 200 epochs; Figure 4 covers both training regimes on training and test sets. (b) Exclude: Figure 3 is a correlation diagnostic between the prediction metric (MSE) and the financial criterion, and Figure 4 is a training curve, which the protocol says never counts as a metric. Neither figure is a metric_validation exhibit in the protocol's sense, because the setup is stated and the purpose is not choosing the paper's own metric.",
+      "pages": "12, 13",
+      "lean": "(a) include in figures_tables. They report the experiment's decision metric on its own runs; the curve/diagnostic nature can be handled when sweeps and claims are extracted."
+    },
+    {
+      "about": "Whether training-set and test-set excess returns, or the hard trader vs the soft trader, define separate experiments",
+      "readings": "(a) Separate: the MSE arm uses the hard-decision trader and the financial arm uses the soft trader, and results are reported on both training and test sets. (b) Same experiment: the problem, data and metric are identical. The trader and training criterion are the compared methods, and train/test is an evaluation split.",
+      "pages": "8-12",
+      "lean": "(b) single experiment."
+    }
+  ],
+  "notes": "This is a single-file technical report (#1019, February 1996) with no appendix. PDF page numbers equal the printed page numbers (1-14). The text layer of this PDF appears to drop most digits and 'fi'/'ff'/'fl' ligatures (e.g., 'profits' extracted as 'prots', '35' missing), so mechanically checked quotes may need normalisation. Excess returns in Table 1 are in percent: training 8.9% (2.4%) vs 19.9% (2.6%); test 2.9% (1.2%) vs 7.4% (1.6%). The section 2 theoretical argument (separate vs joint training) has no experiment of its own.",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01WrJDiJoT7o9mFoSwo6gbeW",
+    "custom_id": "SF0024_p1_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 31060,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 31060
+      },
+      "output_tokens": 5885,
+      "output_tokens_details": {
+        "thinking_tokens": 3392
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 4,
+    "fragments_failed": 2
+  }
+}

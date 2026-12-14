@@ -1,0 +1,443 @@
+{
+  "row_id": "SF0024",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SF0024_main.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the return of each stock over a horizon of three months (MSE-trained arm); in the jointly trained arm the same network output y_{t,i} is treated as a 'desirability' value for each asset",
+          "evidence_type": "quote",
+          "evidence": "in order to predict the return of each stock over a horizon of three months",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 11,
+          "section": "5.2",
+          "note": "Full sentence from the rendered page: 'In the first series of experiments, the neural network was trained with a mean squared error criterion in order to predict the return of each stock over a horizon of three months.' Section 4 (p. 7) calls the network output a 'desirability' value y_{t,i} for each asset. The output for cash comes from current short-term interest rates (p. 11). Quotes throughout are fragments chosen to be verbatim in both the rendered page and the text layer, which drops digits, punctuation and fi/ff ligatures."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "so the combined worth has increased by the ratio :: R_t = a'_t / a_t = sum_i w_{t,i} r_{t,i}   (eqs. 10-11)",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 6,
+          "section": "3",
+          "note": "The asset returns r_{t,i} multiply the portfolio weights in the objective. The feasible set (weights over n+1 assets) does not depend on them. In the jointly trained arm the network output is a desirability score rather than an explicit return forecast; see judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "in function of the portfolio weights sequence :: C = sum_t [ log( sum_i r_{t,i} w_{t,i} ) + log( 1 - sum_i c_i | w_{t,i} - w'_{t-1,i} | ) ]   (eq. 16), with w'_{t,i} = w_{t,i} r_{t,i} / R_t (eq. 12)",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 6,
+          "section": "3",
+          "note": "For fixed weights, the criterion is the log of a linear function of the returns, and the transaction-loss term depends on the returns through w' (eq. 12). Each period's R_t alone is affine in r_t, but the reported criterion is not. See judgment_calls."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "we consider the practical example of choosing a discrete sequence of portfolio weights in order to maximize",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 5,
+          "section": "3",
+          "note": "Each month's decision depends on the previous weights through transaction costs (eq. 15, Figure 2), and the criterion is defined on the whole weight sequence. Training itself is offline on historical windows; see judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "The data is monthly and spans",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 10,
+          "section": "5.1",
+          "note": "Rendered passage: 'The 35 companies are major companies of the Toronto Stock Exchange (most of them in the TSE35 Index). The data is monthly and spans 10 years, from December 1984 to February 1995 (123 months).'"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Read Sections 3-5 in full: no statement that returns are a fixed function of the 5 input features; the paper repeatedly calls the series noisy.",
+          "pdf_file": "SF0024_main.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "between the overall return obtained by a network and that of the",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 11,
+          "section": "5.1",
+          "note": "Rendered sentence: 'The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.' The comparison is to a fixed benchmark policy (equal-weight buy-and-hold); no hindsight or conditional-mean optimum is computed anywhere in the paper."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "between the overall return obtained by a network and that of the",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 11,
+          "section": "5.1",
+          "note": "The benchmark's return is subtracted, not divided by. The result stays in the problem's own units (yearly percent return, defined on p. 5). See judgment_calls."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "cumulative",
+          "evidence_type": "quote",
+          "evidence": "The overall return was computed for the whole test period",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 11,
+          "section": "5.1",
+          "note": "Rendered: 'The overall return was computed for the whole test period (of 4 consecutive sets of 18 months = 72 months = 6 years: March 89 - February 95).' The return is compounded over all months (sum of log R_t + log L_t) and annualised as (e^{CP/T} - 1) x 100% (p. 5). The same construction is applied to the training sets. See judgment_calls."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The yearly percent return is then given by :: (e^{C P / T} - 1) x 100%, where C = sum_t (log R_t + log L_t) (eq. 4), P = 12 time steps per year, T = number of months; excess return = this quantity for the network minus the same quantity for the buy-and-hold benchmark (difference stated in words, p. 11)",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 5,
+          "section": "3",
+          "note": "The return is given as a formula (eqs. 4, 11, 15, 16 and the inline yearly-return expression). The subtraction of the benchmark is given only in words in Section 5.1 (p. 11). See judgment_calls."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "The criterion that we wish to maximize is",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 5,
+          "section": "3",
+          "note": "Rendered: 'The criterion that we wish to maximize is defined as the logarithm of the overall return'."
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "The averages and standard deviations are over",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 12,
+          "section": "5.2 (Table 1 caption)",
+          "note": "Rendered: 'The averages and standard deviations are over 10 experiments.' Section 5.1 (p. 11) says the same: 10 experiments with different initial weights, average and standard deviation reported."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "No optimal (oracle) value is computed or discussed in the paper, so its sign behaviour is not stated.",
+          "pdf_file": "SF0024_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "Examined Sections 3 and 5 and Figures 3-4. The reported excess return itself takes both signs (Figure 3 axes run from -10 to 15; Figure 4 curves start below zero). An all-cash policy earning short-term interest is feasible, so a hindsight-optimal return would presumably be positive, but the paper never says so."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "Read Sections 3-5 in full and looked for 'generat', 'simulat', 'synthetic', 'artificial data': 0 hits describing a data-generating process. The data are real monthly series (35 TSE stocks, short-term interest rates, 5 input features), so there is no generator to specify.",
+          "pdf_file": "SF0024_main.pdf",
+          "page": null,
+          "section": null,
+          "note": "The 5 input features are described only by category (2 macro-economic, 3 micro-economic), not named, and no data source or URL is given."
+        },
+        "results_reported_as": {
+          "value": "both",
+          "evidence_type": "quote",
+          "evidence": "summarizes the results",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 13,
+          "section": "5.2",
+          "note": "Rendered: 'Table 1 summarizes the results.' Table 1 (p. 12) gives average excess return and standard deviation on training and test sets. Figures 3 (p. 12) and 4 (p. 13) plot excess return."
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "evidence_type": "quote",
+          "evidence": "network trained with Mean Squared Error to predict future",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 12,
+          "section": "5.2 (Table 1)",
+          "note": "The quote is from the Table 1 caption. The table entries, read from the rendered page, are 8.9%, (2.4%), 2.9%, (1.2%), 19.9%, (2.6%), 7.4%, (1.6%): one decimal, in percentage points of yearly return."
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read all 14 pages; looked for 'library', 'software', 'package', 'toolbox', 'implemented', 'code': 0 hits naming any software library.",
+          "pdf_file": "SF0024_main.pdf",
+          "page": null,
+          "section": null
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "Experiments were performed on portfolio selection with",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 1,
+          "section": "Abstract"
+        },
+        "problem_origin": {
+          "value": "real instance (constraints and parameters from the application)",
+          "evidence_type": "quote",
+          "evidence": "the transaction cost is zero",
+          "pdf_file": "SF0024_main.pdf",
+          "page": 5,
+          "section": "3",
+          "note": "Rendered sentence: 'In the experiments, in the case of cash, the transaction cost is zero, whereas in the case of stocks, it is 1%, i.e., the overall cost of buying and later selling back a stock is about 2% of its value.' The asset universe is real (35 major TSE companies plus cash at current short-term rates, p. 10-11). The only other problem parameter, the proportional transaction cost, is an assumed round value. See judgment_calls."
+        }
+      },
+      "note": "Single experiment with two method arms: (a) network trained with MSE on 3-month returns, followed by the hand-tuned hard-decisions trader; (b) network plus differentiable soft-decisions trader trained jointly on the financial criterion. There are 10 initialisations and four rolling train/validation/test windows. Table 1 reports excess return on both training and test sets."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "When comparing the two training algorithms",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Rendered: 'When comparing the two training algorithms (prediction criterion versus financial criterion), 10 experiments were performed with different initial weights'. The two arms also differ in the trading module (hard, hand-tuned vs soft, learned). Shown in Table 1 (p. 12) and Figure 4 (p. 13)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "# Training Epochs",
+        "evidence_type": "quote",
+        "evidence": "Evolution of excess return during training for network trained directly to maximize return",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 13,
+        "section": "5.2 (Figure 4 caption)",
+        "note": "Figure 4 plots excess return against the number of training epochs (0-100) for both arms, on training and test sets. Figure 3 (p. 12) pools 200 epochs x 10 runs of the MSE-trained network but plots them against MSE, not against epochs."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "The number of training epochs is treated as a parameter of the learning method. In the reported Table 1 results it is set by early stopping on the validation set."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "We quickly realized that although the mean squared error was gradually improving during training",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 12,
+      "section": "5.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "training epochs (course of training of the MSE-trained network)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S2"
+      ],
+      "note": "Full sentence from the rendered page: 'We quickly realized that although the mean squared error was gradually improving during training, the profits made sometimes increased, sometimes decreased.' The quote stops at the comma because the text layer drops punctuation and the fi ligature in 'profits'."
+    },
+    {
+      "quote": "Although there is a tendency for return to be larger for smaller MSE",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 12,
+      "section": "5.2",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "MSE of the MSE-trained network (points pooled over 200 training epochs x 10 initialisations, Figure 3)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S2"
+      ],
+      "note": "Full sentence: 'Although there is a tendency for return to be larger for smaller MSE, many different values of return can be obtained for the same MSE.' The trend runs along MSE, which is an outcome and not a swept parameter. S2 is cited because the scatter points are generated by varying training epochs (and initialisations). See judgment_calls."
+    },
+    {
+      "quote": "the network trained with the prediction criterion and the one trained with the",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 13,
+      "section": "5.2",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Full sentence from the rendered page: 'During the whole 6-year test period (March 89 - February 95), the benchmark yielded returns of 6.8%, whereas the network trained with the prediction criterion and the one trained with the financial criterion yielded in average returns of 9.7% and 14.2% respectively (i.e, 2.9% and 7.4% in excess of the benchmark, respectively).' The quote is a digit-free fragment because the text layer drops digits. Levels are stated, not interpreted."
+    },
+    {
+      "quote": "the network trained with the prediction criterion and the one trained with the",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 13,
+      "section": "5.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Same sentence as the type (c) record. It also states gaps as differences: each network's return over the buy-and-hold benchmark (2.9 and 7.4 points), and side by side the two methods' levels (9.7% vs 14.2%; 2.9% vs 7.4%)."
+    },
+    {
+      "quote": "clearly yields better performance on this task",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 13,
+      "section": "5.2",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Full sentence: 'The direct optimization approach, which uses a specialized criterion specialized for the financial task, clearly yields better performance on this task, both on the training and test data.' Recorded as d1 because 'clearly' qualitatively characterises the size of the gap; borderline, see judgment_calls."
+    },
+    {
+      "quote": "The inadequacy of the mean squared error criterion was suggested to us by the poor correlation between its value and the value of the",
+      "pdf_file": "SF0024_main.pdf",
+      "page": 13,
+      "section": "6",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": "MSE of the MSE-trained network (relationship between MSE and the financial criterion across training)",
+      "links": [],
+      "sweep_links": [
+        "S2"
+      ],
+      "note": "Full sentence: 'The inadequacy of the mean squared error criterion was suggested to us by the poor correlation between its value and the value of the financial criterion, both on training and test data.' This is the conclusion's restatement of the Figure 3 observation. MSE is an outcome, not a swept parameter; S2 is cited for the same reason as the proximal Figure 3 claim."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "Quote convention (text layer drops digits, punctuation and ligatures)",
+      "readings": "Reading 1: quote full sentences as rendered, which would fail a mechanical check against the extracted text wherever the sentence contains digits, commas, hyphens or fi/ff. Reading 2: quote shorter fragments that are verbatim in both the rendered page and the text layer, and give the full sentence in the note.",
+      "pages": "all",
+      "lean": "Reading 2, matching the frozen pass-1 record's practice. The page 13 levels sentence is therefore represented by a digit-free fragment, with the numbers in the note."
+    },
+    {
+      "about": "oracle = none and denominator = none under a frozen regret-style metric",
+      "readings": "Reading 1: excess return is the policy's return minus a buy-and-hold benchmark's return, so there is no oracle and nothing is divided (denominator none, ref_policy null). Reading 2: treat the benchmark as a reference policy and code the denominator as 'reference policy's cost'.",
+      "pages": "5, 11",
+      "lean": "Reading 1. The benchmark is subtracted, not divided by, and the result is in yearly-percent-return units. The equal-weight buy-and-hold benchmark is named in the notes on the oracle and denominator fields."
+    },
+    {
+      "about": "objective_in_prediction: not affine vs affine",
+      "readings": "Reading 1 (not affine): the criterion is the sum of log(sum_i r w) and log(1 - sum_i c|w - w'|), with w' itself depending on returns, so for fixed weights it is not affine in the returns. Reading 2 (affine): each period's portfolio return R_t = sum_i w r is linear in the returns, as in a standard portfolio problem with predicted returns.",
+      "pages": "5-6",
+      "lean": "Not affine, because the metric actually reported is the compounded return net of transaction losses (eq. 16), not the per-period linear return."
+    },
+    {
+      "about": "setting: sequential vs offline",
+      "readings": "Reading 1 (sequential): decisions are a sequence of portfolio weights, each depending on the previous weights through transaction costs, and gradients are propagated backwards in time. Reading 2 (offline): the models are trained once per window on historical data and evaluated on held-out months, with no online updating within a test window.",
+      "pages": "5-7, 11",
+      "lean": "Sequential, because the decision problem has state (previous weights) and the criterion is defined over the whole sequence."
+    },
+    {
+      "about": "prediction_role in the jointly trained arm",
+      "readings": "Reading 1 (objective coefficients): the network output stands for the unknown asset returns, which are the coefficients of the objective. Reading 2 (none): in the financial-criterion arm the network emits a 'desirability' score and network plus trader act as an end-to-end policy.",
+      "pages": "6-7, 11",
+      "lean": "Objective coefficients. The uncertain quantities are the returns in the objective, and the context does not determine the problem, so 'none' as defined does not fit."
+    },
+    {
+      "about": "aggregation: cumulative vs mean",
+      "readings": "Reading 1 (cumulative): the return is compounded over all 72 test months (sum of logs), then annualised. Reading 2 (mean): the annualisation e^{CP/T} amounts to a geometric mean per year.",
+      "pages": "5, 11",
+      "lean": "Cumulative. It is one compounded figure over the whole period, not an average of per-instance values."
+    },
+    {
+      "about": "metric_definition: formula vs words only, exact",
+      "readings": "Reading 1 (formula): the return is fully defined in display math (eqs. 4-16) and the inline yearly-return expression. Reading 2 (words only, exact): the excess-return step itself (subtracting the benchmark) is stated only in words on p. 11.",
+      "pages": "5-6, 11",
+      "lean": "Formula. The only part given in words is an unambiguous subtraction."
+    },
+    {
+      "about": "problem_origin: real instance vs generated",
+      "readings": "Reading 1 (real instance): the assets are 35 actual TSE companies plus cash at actual short-term rates. Reading 2 (generated/stylized): the proportional transaction cost (1% stocks, 0% cash) is an assumed round value, and the paper itself says a more realistic cost function would be non-linear.",
+      "pages": "5, 10-11",
+      "lean": "Real instance. The asset universe and returns are from the application; the transaction cost is a plausible application-level assumption, not a random or arbitrary parameter."
+    },
+    {
+      "about": "optimal_value_can_change_sign",
+      "readings": "Reading 1 (unknown): no optimum is computed, so the paper gives no information. Reading 2 (no): cash earning interest is always available, so a hindsight optimum could not be negative. Reading 3 (yes): the reported excess return itself is both positive and negative in Figures 3-4.",
+      "pages": "5, 12-13",
+      "lean": "Unknown. The field concerns the optimal value, which the paper never computes; the sign change of the reported metric is recorded in the field's note."
+    },
+    {
+      "about": "Claims about excess return versus MSE (Figure 3; conclusion) typed as (a)",
+      "readings": "Reading 1: type (a), behaviour of the metric along the variation shown in Figure 3, linked to the training-epoch sweep S2 because the points are produced by varying epochs and initialisations. Reading 2: not a sweep claim at all, since MSE is an outcome rather than a swept parameter; leave sweep_links empty or drop the claims.",
+      "pages": "12, 13",
+      "lean": "Reading 1, with the caveat written into each claim's note."
+    },
+    {
+      "about": "'clearly yields better performance' recorded as d1; plain 'better' statements not recorded",
+      "readings": "Reading 1: 'clearly' is a qualitative size characterisation, so d1. Reading 2: it is a bare ranking within one fixed setup and not a claim. The size-free statements in the abstract (p. 1, 'better results can be obtained'), Section 4 (p. 7), and the conclusion (p. 13 'performs better than the indirect prediction approach'; p. 14 'obtain better results') were treated as bare rankings and not recorded.",
+      "pages": "1, 7, 13, 14",
+      "lean": "Reading 1 for the p. 13 sentence only, since it sits directly after the stated levels and characterises the gap."
+    },
+    {
+      "about": "Hidden-units sentence (preliminary experiments) not recorded as claim or sweep",
+      "readings": "Reading 1: 'using approximately 3 hidden units yielded better results than using no hidden layer or many more hidden units' is a type (a) trend along a hyperparameter, needing a sweep with presented = no. Reading 2: it is a model-selection remark from preliminary experiments with no metric named and nothing shown, akin to tuning, so neither a sweep nor a claim.",
+      "pages": "10-11",
+      "lean": "Reading 2. The sentence does not say the comparison was read through excess return."
+    },
+    {
+      "about": "Four rolling training windows not recorded as a sweep",
+      "readings": "Reading 1: the four windows (training on the first 33, 51, 69, 87 months) are a training-set-size or period variation described but never shown, so a sweep with presented = no. Reading 2: they are a rolling evaluation design whose results are pooled into one overall return, not a variation of a parameter.",
+      "pages": "11",
+      "lean": "Reading 2. No result is ever reported per window and no claim refers to the windows. Likewise, the training-set versus test-set columns and panels are evaluation splits, not a sweep."
+    }
+  ],
+  "notes": "The frozen enumeration (a single experiment, excess return, regret-style) was used as given. The paper is a 1996 technical report with one real-data experiment and no supplement. Figure 3 covers only the MSE-trained arm (excess return against MSE, 2000 points from 10 runs x 200 epochs, per p. 12). Figure 4 covers both arms against training epochs. The prose on p. 12 calls both figures scatter plots, but only Figure 3 is one. On p. 12 the financial criterion is glossed as 'overall excess return', although the training criterion C of eq. 16 is the log overall return without benchmark subtraction. The two arms differ in both the training criterion and the trading module (hard vs soft).",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01KKUWFQmG9NEUtZWVRraCJF",
+    "custom_id": "SF0024_p2_r3_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 9791,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 31060,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 22197,
+      "output_tokens_details": {
+        "thinking_tokens": 12716
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E1.extras.problem_origin: value 'real instance (constraints and parameters from the application)' not in vocabulary"
+    ],
+    "fragments_checked": 23,
+    "fragments_failed": 0
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "row_id": "SF0024",
+  "pdf_files": [
+    "SF0024_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": null,
+        "artifact_kind": null,
+        "evidence_type": "absence",
+        "evidence": "Read all 14 pages of SF0024_main.pdf in full (title page through References). Searched for 'http', 'www', 'ftp', 'github', 'url', 'available', 'code', 'software', 'download': 0 hits for any URL or code/data availability statement. The only address printed is the author's e-mail on page 1. The Acknowledgements (page 14) say some economic data series were provided by a named individual at a company; no URL is given.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 14,
+        "section": "whole paper (data provenance mentioned only in 6.0.1 Acknowledgements)",
+        "note": "Absence covers the whole document; page 14 is cited only because it is the one place data provenance is mentioned."
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Figure 3",
+        "Table 1",
+        "Figure 4"
+      ],
+      "problem_name": {
+        "value": "Portfolio selection / portfolio management: allocating funds among 35 Canadian stocks and a cash asset, with proportional transaction costs",
+        "evidence_type": "quote",
+        "evidence": "The task is one of managing a portfolio of",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "Quote deliberately cut before the number. The PDF text layer drops digits, punctuation, hyphens and fi/ff ligatures, so only a fragment free of those is safely verbatim. The full sentence as rendered reads: 'The task is one of managing a portfolio of 35 Canadian stocks, as well as allocate funds between those stocks and a cash asset'. The abstract (page 1) calls it 'portfolio selection'; the Section 3 heading (page 5) calls it 'Portfolio Management'."
+      },
+      "dataset_name": {
+        "value": "Real data: monthly series for 35 major Toronto Stock Exchange companies (most in the TSE35 Index), December 1984 to February 1995 (123 months), with 5 input features (2 macro-economic, 3 micro-economic) and short-term interest rates for cash",
+        "evidence_type": "quote",
+        "evidence": "companies of the Toronto Stock Exchange",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "The paper gives no formal dataset name, only this description. Quote cut to a fragment free of digits and punctuation because of the degraded text layer. Rendered sentence: 'The 35 companies are major companies of the Toronto Stock Exchange (most of them in the TSE35 Index). The data is monthly and spans 10 years, from December 1984 to February 1995 (123 months).' The Acknowledgements (page 14) say some of the economic series were supplied privately."
+      },
+      "metric_name": {
+        "value": "excess return (% excess return over the buy-and-hold benchmark)",
+        "evidence_type": "quote",
+        "evidence": "The excess return is",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Quote cut short because the next word ('defined') contains an fi ligature that the text layer drops. Rendered sentence: 'The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.' The same name is used in Table 1 ('Average Excess Return on Test Sets') and on the axes of Figures 3 and 4 ('% Excess Return'), all on pages 12-13."
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "between the overall return obtained by a network and that of the",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Fragment of the defining sentence (see the metric_name note for the full sentence). The metric is an achieved objective value (overall portfolio return net of transaction losses) minus that of a buy-and-hold benchmark, so it is an objective-value metric, not a solution-distance one."
+      },
+      "note": "This is the paper's only experiment. Two methods are compared on the same problem, data and metric: (a) a network trained with MSE to predict 3-month returns, followed by the hand-tuned hard-decisions trader; (b) a network plus soft-decisions trader trained jointly on the financial criterion. There are 10 random initialisations and 4 rolling train/validation/test windows, with the test period March 1989 to February 1995. Figure 3 shows only the MSE-trained network (excess return against MSE, training and test sets). Figure 4 shows excess return against training epochs for both methods. Page 13 also gives absolute returns in prose (benchmark 6.8%, MSE-trained 9.7%, financial-criterion-trained 14.2%); see judgment_calls."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether absolute return and excess return are two differently defined metrics, and so two experiments",
+      "readings": "Reading A (one experiment): every exhibit (Table 1, Figures 3 and 4) reports excess return. The absolute returns (6.8% benchmark, 9.7% and 14.2% for the two methods) appear only in one prose sentence on page 13, and excess return is that figure minus the constant benchmark return, so the sentence restates the same results. Reading B (two experiments): 'overall return' (yearly percent return derived from criterion C, eq. 4/16) and 'excess return' (return minus buy-and-hold return) have different definitions. Under the rule that the same runs under two differently defined metrics are two experiments, there would be an E2 with metric 'return', results in prose only, sharing runs with E1.",
+      "pages": "5 (yearly percent return from C), 11 (excess return definition), 12 (Table 1), 13 (prose returns)",
+      "lean": "Reading A. The absolute returns are a constant offset from excess return and appear in no table or figure, so I treat them as a restatement rather than a separately reported metric."
+    },
+    {
+      "about": "Whether Figure 3 (scatter of MSE against excess return) is part of E1 or a non-experiment diagnostic exhibit",
+      "readings": "Reading A: Figure 3 belongs to E1. It plots the decision-quality metric (excess return) for the MSE-trained network on the E1 data, and its setup is stated (10 runs of 200 epochs, 2000 points, training and test sets). Reading B: its purpose is to argue that MSE is the wrong training criterion (poor correlation between MSE and financial return), which makes it a criterion-validation exhibit. However, it validates the training criterion, not the reported metric, and its setup is stated, so it does not match the 'metric_validation' definition.",
+      "pages": "12",
+      "lean": "Reading A. It is listed under E1's figures_tables and not in non_experiment_exhibits."
+    },
+    {
+      "about": "Whether Figure 4 (excess return against training epochs) counts as a results exhibit or only a training curve",
+      "readings": "Reading A: it reports the decision-quality metric on the training and test sets for both methods, so it presents E1 results. Reading B: it is a training curve, and training curves never count as a decision-quality metric by themselves. That exclusion would only matter if it were the sole exhibit; E1 is already established by Table 1.",
+      "pages": "13",
+      "lean": "Reading A. It is listed under E1. The prose on page 12 cites 'Figures 3 and 4' together as visualising the MSE problem, but Figure 4's panels compare both training criteria."
+    },
+    {
+      "about": "Whether the 'first series' and 'second series' of experiments are one experiment or two",
+      "readings": "Reading A: one experiment. Both series use the same 35-stock data, the same portfolio problem and the same excess-return metric; they differ only in method (MSE with hard trader versus financial criterion with soft trader) and are compared directly in Table 1. Reading B: two experiments, because the trading module differs (hard, non-differentiable versus soft, differentiable), which could be read as a different decision procedure. The underlying optimisation problem, data and metric are unchanged, though.",
+      "pages": "11-13",
+      "lean": "Reading A. Method is a within-experiment variation. The four rolling train/validation/test windows are likewise splits of the same dataset, not new data sources."
+    },
+    {
+      "about": "Whether the dataset counts as named (quote) or unnamed (absence)",
+      "readings": "Reading A: the paper identifies the data by description ('35 Canadian stocks', major Toronto Stock Exchange companies, mostly TSE35 Index constituents, monthly December 1984 to February 1995), which is quotable. Reading B: this is a description, not a dataset name, so the protocol would call for evidence_type 'absence'.",
+      "pages": "1, 10",
+      "lean": "Reading A. I recorded a verbatim fragment of the description as a quote and noted that there is no formal name."
+    }
+  ],
+  "notes": "Text-layer hazard: the PDF's embedded text drops digits, most punctuation, hyphens and fi/ff/fl ligatures (for example 'financial' extracts as 'nancial', 'defined' as 'dened', '35' as blank, 'major' as 'ma jor'). All quotes were therefore cut to short fragments that read the same in the rendered page and the degraded text layer; the full rendered sentences are in the per-field notes. Printed page numbers match PDF page positions (1-14). There is no appendix and no supplement. The paper is a 1996 technical report (Université de Montréal, Technical Report #1019). Page 11 says 'the average and standard deviation of the financial criterion are reported' and page 12 glosses the financial criterion as 'overall excess return'; Table 1 reports excess return in percent, not the raw log-return criterion C of eq. 16. Transaction cost is 1% for stocks and zero for cash (page 5).",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01FJZvHjZxPkdQfqzmc6ndzv",
+    "custom_id": "SF0024_p1_r3_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 31060,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 9687,
+      "output_tokens_details": {
+        "thinking_tokens": 6089
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "header.artifact_urls[0]: artifact_kind None not in ['code repository', 'data', 'journal supplement', 'other']"
+    ],
+    "fragments_checked": 4,
+    "fragments_failed": 0
+  }
+}

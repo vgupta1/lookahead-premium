@@ -1,0 +1,1607 @@
+{
+  "row_id": "SW0017",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "SW0017_main.pdf",
+    "SW0017_supp.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities of each arm (per-arm MDP transition dynamics), predicted from arm features",
+          "evidence_type": "quote",
+          "evidence": "The goal is to predict transition probabilities from the arm features and the training trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards R(s) are known and depend only on the state; the predicted transition probabilities are the system dynamics (the Bellman / flow equations of each arm's MDP). No closed-vocabulary value fits cleanly; see judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with rewards r_{t,i} = R(s_{t,i}) and states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "For a fixed policy the expected total reward depends on P through multi-step state distributions (products of transition matrices; Bellman recursion in Eq. 5), so it is not affine in the predicted transition probabilities for T > 1."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Learning is offline (from historical trajectories), but the downstream decision problem is a T-step sequential one; see judgment_calls."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "are produced by running a random behavior policy",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "The observed training/evaluation data are trajectories sampled from the Markov transitions under a random behavior policy, so realized outcomes are random given the features. The features themselves are a deterministic function of the transition probabilities (random neural network). See judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret and no comparison with an optimal policy is reported; the metric is an off-policy estimate of the policy's total discounted reward, shown as a difference from the no-action policy. 'regret' appears only in two reference titles (p. 8); 'oracle' 0 hits."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "The no-action baseline is subtracted, not divided by (Figure 3b values match the absolute curves of Figures 7b/8b minus a constant; values are in reward units). The E[rho] term inside CWPDIS (Eq. 12) is importance-weight self-normalization, not a cost denominator."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2: expectation over RMAB instances in the dataset; within an instance Eval_IS sums discounted reward over time steps and arms)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "Mean over test RMAB instances of a per-instance sum over arms and time steps; see judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "We evaluate the policy π by: :: Eval_IS(pi, T) = sum_{t in [T], i in [N]} gamma^(t-1) * E_{tau~T}[ r_{t,i} rho_{ti}(tau) ] / E_{tau~T}[ rho_{ti}(tau) ], with rho_{ti} = prod_{t'=1..t} pi(a_{t',i}|s_{t'}) / pi_beh(a_{t',i}|s_{t'})   (Equation 12)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Policy Evaluation Metrics / Importance sampling-based Evaluation",
+          "note": "The subtraction of the no-action baseline used in Figure 3 is stated in words only (p. 6). The estimator is adopted from Thomas 2015 but is given in full in the paper."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "The reward function is given by :: R = [ (i-1)/(M-1) ]_{i in [M]}, i.e. rewards lie in [0, 1]",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Rewards are non-negative, so total discounted reward is non-negative. The plotted quantity (improvement over no-action) could in principle be negative for a poor method, but not for the optimum."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "To generate the arm features, we feed the transition probability of each arm to a randomly initialized neural network to generate fixed-length correlated features",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "No citation or named source is given for the synthetic recipe (uniformly random transition probabilities, features from a random network, trajectories from a random behavior policy)."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Read the 'Synthetic datasets' paragraph (main p. 6) and the appendix 'Neural Network Structure' (supp p. 10) in full. No external generator, benchmark or source paper is named for the synthetic data ('benchmark': 0 hits; 'PyEPO': 0 hits; no citation in the data-generation sentences).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Authors' own generator, so there is no source generator to modify; 'unchanged' is recorded as the null case (see judgment_calls)."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the sampling rule that enforces 'pulling strictly better than not pulling'; weights/initialisation of the random feature network; definition of the 'random' behavior policy; initial state distribution; number of RMAB instances; discount factor is 0.99 in the body but 0.59 in the appendix)",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Given: N = 100, K = 20, T = 10, |T| = 10 trajectories, reward vector, feature size 16, feature-network architecture (supp p. 10). Examined main p. 6 and supp p. 10 in full for the missing items."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Bar charts (Figure 3b), Figure 4 and learning curves (Figures 7b, 8b in the supplement); no table reports this metric."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. 'auto-differentiation' is mentioned without naming a library; the appendix names only the hardware.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (restless multi-armed bandit: sequential budgeted arm selection, solved with a Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "An instance of the restless multi-armed bandit (RMAB) problem is composed of a set of N arms, each is modeled as an independent Markov decision process (MDP).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 2,
+          "section": "Model: Restless Multi-armed Bandit"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We consider RMAB problems composed of N = 100 arms, M states, budget K = 20",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Sizes, budget and horizon are chosen by the authors; transition probabilities are random."
+        }
+      },
+      "note": "Covers the 2-state and 5-state fully observable synthetic settings (Figure 3b). Figure 4 is attributed here by the frozen record."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities of each arm (per-arm MDP transition dynamics), predicted from arm features",
+          "evidence_type": "quote",
+          "evidence": "The goal is to predict transition probabilities from the arm features and the training trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards are known; the predicted transition probabilities are the system dynamics (here they also define the belief-state transitions). See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "Expected total reward of a fixed policy depends on P through multi-step state (belief) distributions; not affine in P."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Offline learning, sequential decision problem; see judgment_calls."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "We perform experiments on three synthetic datasets including 2-state fully observable, 5-state fully observable, and 2-state partially observable RMAB problems.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "are produced by running a random behavior policy",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Observed data are trajectories sampled from the Markov transitions; the paper gives one synthetic recipe and does not describe separately how it is used in the partially observable setting."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret or optimal-policy comparison is reported; an estimated policy value is shown as a difference from the no-action policy."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "Baseline subtracted, not divided by; the E[rho] term in CWPDIS is importance-weight self-normalization only."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2; per-instance Eval sums discounted reward over time steps and arms)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "See judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "We evaluate the policy π by: :: Eval_IS(pi, T) = sum_{t in [T], i in [N]} gamma^(t-1) * E_{tau~T}[ r_{t,i} rho_{ti}(tau) ] / E_{tau~T}[ rho_{ti}(tau) ]   (Equation 12)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Policy Evaluation Metrics / Importance sampling-based Evaluation",
+          "note": "The paper does not say whether anything in Eq. 12 is adapted for the partially observable setting; the baseline subtraction is in words only."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "The reward function is given by :: R = [ (i-1)/(M-1) ]_{i in [M]}, i.e. rewards lie in [0, 1]",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Non-negative rewards; the reward vector is stated once for all synthetic datasets."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "To generate the arm features, we feed the transition probability of each arm to a randomly initialized neural network to generate fixed-length correlated features",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "No citation for the recipe; how it is adapted to the partially observable (collapsing bandit) setting is not described."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Read the 'Synthetic datasets' paragraph (main p. 6), 'Extension to Partially Observable RMAB' (main p. 5) and the appendix 'Neural Network Structure' (supp p. 10) in full. No external generator or benchmark is named for the synthetic data ('benchmark': 0 hits; 'PyEPO': 0 hits).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Authors' own generator; 'unchanged' recorded as the null case (see judgment_calls)."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: how the synthetic recipe is adapted to partial observability / the observation model; the sampling rule that enforces 'pulling strictly better'; random feature-network weights; definition of the 'random' behavior policy; initial state distribution; number of RMAB instances; discount factor is 0.99 in the body but 0.59 in the appendix)",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Examined main pp. 5-6 and supp p. 10 in full for the missing items."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Figure 3b '2-state partial' panel and Figure 9b (supplement); no table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. No software library is named.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (partially observable restless multi-armed bandit / collapsing bandit: sequential budgeted arm selection with a Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "For partially observable RMAB problem, we focus on a subclass of RMAB problem known as collapsing bandits (Mate et al. 2020).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Extension to Partially Observable RMAB"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We consider RMAB problems composed of N = 100 arms, M states, budget K = 20",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "The paper states the sizes once for all synthetic datasets."
+        }
+      }
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities (transition dynamics) of each beneficiary's 2-state MDP, predicted from demographic features",
+          "evidence_type": "quote",
+          "evidence": "The demographic features of beneficiaries are used to infer the missing transition dynamics.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards (engagement) are known functions of the state; the predicted transition probabilities are the dynamics. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "Expected total reward of a fixed policy depends on P through multi-step state distributions; not affine in P."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Offline learning from a historical 7-week trajectory; weekly sequential decisions. See judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "We also perform experiments on a real dataset on maternal and child health problem modelled as a 2-state fully observable RMAB problem with real features and historical trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined the 'Real dataset' paragraph (main p. 6) and the appendix 'Real ARMMAN Dataset' (supp p. 10): no statement that engagement trajectories are a fixed function of the features, and no modification of the targets is described.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret or optimal-policy comparison; an off-policy estimate of the policy's value is shown as a difference from the no-action policy."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "Both random and two-stage method lead to around 15 more (IS-based evaluation) listening to automated voice messages",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experimental Results / Significance in maternal and child care domain",
+          "note": "The improvement is a difference in engagement counts relative to not scheduling any call, not a ratio. The E_{t'}[rho'] term in Eq. 14 is importance-weight self-normalization, not a cost denominator."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2; per-instance Eval sums discounted reward over beneficiaries and weeks)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "Mean over the 3 testing groups of a per-group sum; see judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "Accordingly, we use the following variant to evaluate the performance: :: Eval_IS(pi, T) = sum_{i in [N], t in [T]} gamma^(t-1) * r_{t,i} rho'_{ti}(tau) / E_{t' in [T]}[ rho'_{t'i}(tau) ], with rho'_{t,i}(tau) = pi(a_{t,i}|s_t) / pi_beh(a_{t,i}|s_t)   (Equation 14)",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 13,
+          "section": "Appendix: Importance Sampling-based Evaluations for ARMMAN Dataset with Single Trajectory",
+          "note": "Defined only in the appendix (supplement PDF); the body calls it 'IS-based evaluation'. The no-action baseline subtraction is in words only."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "engagement is measured in terms of total number of automated voice (health related) messages that the beneficiary engaged with",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Reward is a count of engagements (non-negative); the paper does not print the ARMMAN reward vector explicitly."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We use a subset of data from the large-scale anonymized quality improvement study performed by ARMMAN for T = 7 weeks, obtained from Mate et al. (2022)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Real data: there is no generator. The paper gives no data-availability statement; access is described as restricted (supp p. 11)."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Figure 3b 'ARMMAN' panel and Figure 10b (supplement). Two approximate levels are given in prose ('around 15 more', '50 more'), but there is no table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. No software library is named.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (restless multi-armed bandit: weekly budgeted selection of beneficiaries for service calls, Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "We also perform experiments on a real dataset on maternal and child health problem modelled as a 2-state fully observable RMAB problem with real features and historical trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments",
+          "note": "Could also be read as 'scheduling' (service call scheduling) or 'top-k or subset selection'; see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "evidence_type": "quote",
+          "evidence": "We randomly split the cohort into 8 training groups, 1 validation group, and 3 testing groups each with N = 639 beneficiaries and K = 18 budget formulated as an RMAB problem.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Arms and horizon come from the real study, but the groups are a random split and the budget is described as assumed: 'we assume limited resources that we can only select 18 out of 638 beneficiaries to make service call per week' (p. 6; note 638 vs 639). See judgment_calls."
+        }
+      }
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities of each arm (per-arm MDP transition dynamics), predicted from arm features",
+          "evidence_type": "quote",
+          "evidence": "The goal is to predict transition probabilities from the arm features and the training trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards are known; predicted transition probabilities are the system dynamics. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "Expected total reward of a fixed policy depends on P through multi-step state distributions; not affine in P."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Offline learning, sequential decision problem; see judgment_calls."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "are produced by running a random behavior policy",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Observed data are trajectories sampled from the Markov transitions under a random behavior policy; see judgment_calls."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret or optimal-policy comparison; the simulated value of the policy is shown as a difference from the no-action policy."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "Baseline subtracted, not divided by (Figure 3c values match Figures 7c/8c minus a constant)."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2; per-instance Eval is the total discounted reward over arms and time steps)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "See judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "An alternative way is to use the given trajectories to construct an empirical transition probability",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Policy Evaluation Metrics / Simulation-based Evaluation",
+          "note": "Words only, no formula. Absence for the missing part: read 'Simulation-based Evaluation' (main pp. 5-6) and the whole appendix; nothing states the number of simulated rollouts, the initial state distribution, or how unobserved transitions are filled in the empirical model ('simulat' hits are all descriptive)."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "The reward function is given by :: R = [ (i-1)/(M-1) ]_{i in [M]}, i.e. rewards lie in [0, 1]",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Non-negative rewards, so total discounted reward is non-negative."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "To generate the arm features, we feed the transition probability of each arm to a randomly initialized neural network to generate fixed-length correlated features",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "No citation or named source for the synthetic recipe."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Read the 'Synthetic datasets' paragraph (main p. 6) and the appendix 'Neural Network Structure' (supp p. 10) in full. No external generator, benchmark or source paper is named for the synthetic data ('benchmark': 0 hits; 'PyEPO': 0 hits).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Authors' own generator; 'unchanged' recorded as the null case (see judgment_calls)."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the sampling rule that enforces 'pulling strictly better than not pulling'; weights/initialisation of the random feature network; definition of the 'random' behavior policy; initial state distribution; number of RMAB instances; discount factor is 0.99 in the body but 0.59 in the appendix)",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Examined main p. 6 and supp p. 10 in full for the missing items."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Figure 3c '2-state' and '5-state' panels and Figures 7c, 8c (supplement); no table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. No software library is named.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (restless multi-armed bandit: sequential budgeted arm selection, solved with a Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "An instance of the restless multi-armed bandit (RMAB) problem is composed of a set of N arms, each is modeled as an independent Markov decision process (MDP).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 2,
+          "section": "Model: Restless Multi-armed Bandit"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We consider RMAB problems composed of N = 100 arms, M states, budget K = 20",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        }
+      }
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities of each arm (per-arm MDP transition dynamics), predicted from arm features",
+          "evidence_type": "quote",
+          "evidence": "The goal is to predict transition probabilities from the arm features and the training trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards are known; predicted transition probabilities are the system dynamics (and define the belief-state transitions). See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "Expected total reward of a fixed policy depends on P through multi-step state (belief) distributions; not affine in P."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Offline learning, sequential decision problem; see judgment_calls."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "We perform experiments on three synthetic datasets including 2-state fully observable, 5-state fully observable, and 2-state partially observable RMAB problems.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "are produced by running a random behavior policy",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Observed data are trajectories sampled from the Markov transitions; the partially observable variant of the recipe is not described separately."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret or optimal-policy comparison; simulated policy value shown as a difference from the no-action policy."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "Baseline subtracted, not divided by."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2; per-instance Eval is the total discounted reward over arms and time steps)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "See judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "An alternative way is to use the given trajectories to construct an empirical transition probability",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Policy Evaluation Metrics / Simulation-based Evaluation",
+          "note": "Words only, no formula. Absence for the missing part: read 'Simulation-based Evaluation' (main pp. 5-6), 'Extension to Partially Observable RMAB' and the whole appendix; nothing states the number of simulated rollouts, initial states, how unobserved transitions are filled, or how the simulator handles partial observability."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "The reward function is given by :: R = [ (i-1)/(M-1) ]_{i in [M]}, i.e. rewards lie in [0, 1]",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Non-negative rewards; reward vector stated once for all synthetic datasets."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "To generate the arm features, we feed the transition probability of each arm to a randomly initialized neural network to generate fixed-length correlated features",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "No citation for the recipe; adaptation to the partially observable setting is not described."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Read the 'Synthetic datasets' paragraph (main p. 6), 'Extension to Partially Observable RMAB' (main p. 5) and the appendix 'Neural Network Structure' (supp p. 10) in full. No external generator or benchmark is named for the synthetic data ('benchmark': 0 hits; 'PyEPO': 0 hits).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Authors' own generator; 'unchanged' recorded as the null case (see judgment_calls)."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: how the synthetic recipe is adapted to partial observability / the observation model; the sampling rule that enforces 'pulling strictly better'; random feature-network weights; definition of the 'random' behavior policy; initial state distribution; number of RMAB instances; discount factor is 0.99 in the body but 0.59 in the appendix)",
+          "evidence_type": "quote",
+          "evidence": "transition probabilities are generated uniformly at random but with a constraint that pulling the arm (a = 1) is strictly better than not pulling the arm (a = 0)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets",
+          "note": "Examined main pp. 5-6 and supp p. 10 in full for the missing items."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Figure 3c '2-state partial' panel and Figure 9c (supplement); no table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. No software library is named.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (partially observable restless multi-armed bandit / collapsing bandit: sequential budgeted arm selection with a Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "For partially observable RMAB problem, we focus on a subclass of RMAB problem known as collapsing bandits (Mate et al. 2020).",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Extension to Partially Observable RMAB"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "We consider RMAB problems composed of N = 100 arms, M states, budget K = 20",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Synthetic datasets"
+        }
+      }
+    },
+    {
+      "experiment_id": "E6",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "transition probabilities (transition dynamics) of each beneficiary's 2-state MDP, predicted from demographic features",
+          "evidence_type": "quote",
+          "evidence": "The demographic features of beneficiaries are used to infer the missing transition dynamics.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset"
+        },
+        "prediction_role": {
+          "value": "constraint parameters",
+          "evidence_type": "quote",
+          "evidence": "each arm follows a Markovian process to transition between different states with transition probabilities dependent on arms and the pulling decision. Rewards are associated with different arm states",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Rewards (engagement) are known functions of the state; predicted transition probabilities are the dynamics. See judgment_calls."
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "evidence_type": "equation",
+          "evidence": "The total reward is defined by the summation of the discounted reward across T time steps and N arms :: sum_{t=1..T} gamma^(t-1) * sum_{i in [N]} r_{t,i}, with states evolving under the transition probabilities P",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 3,
+          "section": "Model: Restless Multi-armed Bandit",
+          "note": "Expected total reward of a fixed policy depends on P through multi-step state distributions; not affine in P."
+        },
+        "setting": {
+          "value": "sequential",
+          "evidence_type": "quote",
+          "evidence": "to plan a sequential pulling policy to maximize the total reward received",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 1,
+          "section": "Introduction",
+          "note": "Offline learning from a historical 7-week trajectory; weekly sequential decisions. See judgment_calls."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "We also perform experiments on a real dataset on maternal and child health problem modelled as a 2-state fully observable RMAB problem with real features and historical trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Examined the 'Real dataset' paragraph (main p. 6) and the appendix 'Real ARMMAN Dataset' (supp p. 10): no statement that engagement trajectories are a fixed function of the features, and no modification of the targets is described.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "No regret or optimal-policy comparison; simulated policy value shown as a difference from the no-action policy."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "For the evaluation metrics, we plot the improvement against the no-action baseline that does not pull any arms throughout the entire RMAB problem.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experimental Results",
+          "note": "Baseline subtracted, not divided by (Figure 3c ARMMAN values are consistent with Figure 10c minus a constant)."
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "equation",
+          "evidence": "we can evaluate the predictive model :: E_{(x,T)~D} Eval(pi^solver(f_w(x)), T)   (Equation 2; per-instance Eval is the total discounted reward over beneficiaries and weeks)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Evaluation Metrics / Policy evaluation",
+          "note": "Mean over the 3 testing groups of a per-group total; see judgment_calls (mean vs sum)."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "An alternative way is to use the given trajectories to construct an empirical transition probability",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 5,
+          "section": "Policy Evaluation Metrics / Simulation-based Evaluation",
+          "note": "Words only, no formula. Absence for the missing part: read 'Simulation-based Evaluation' (main pp. 5-6) and the whole appendix. The paper says the simulator 'may require additional assumptions on the missing transition' (main p. 6) but never states those assumptions for the single-trajectory ARMMAN data, nor the number of rollouts or initial states."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "we can directly run gradient ascent to maximize Equation 2",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 3,
+          "section": "Learning Methods / Decision-focused learning"
+        },
+        "summary_over_replications": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "All experiments are averaged over 50 independent runs.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "engagement is measured in terms of total number of automated voice (health related) messages that the beneficiary engaged with",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Reward is a count of engagements (non-negative); the ARMMAN reward vector is not printed explicitly."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "We use a subset of data from the large-scale anonymized quality improvement study performed by ARMMAN for T = 7 weeks, obtained from Mate et al. (2022)",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Real data: there is no generator. No data-availability statement; access is described as restricted (supp p. 11)."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Figure 3: Comparison of predictive loss, importance sampling-based evaluation, and simulation-based evaluation on all synthetic domains and the real ARMMAN dataset.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 7,
+          "section": "Figure 3",
+          "note": "Figure 3c 'ARMMAN' panel and Figure 10c (supplement); no table."
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No table reports the metric. The only tables in either PDF are Tables 1-2 (supp pp. 10-11), which give feature averages of the selected beneficiaries.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Feature Evaluation"
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "none stated",
+          "evidence_type": "absence",
+          "evidence": "Read Experiments, Experimental Results and the appendix 'Hyperparameter Setting and Computation Infrastructure' in full. 'PyEPO': 0 hits; 'package': 0 hits; 'PyTorch'/'TensorFlow': 0 hits; 'library': only 'University of Massachusetts Libraries' in a reference. No software library is named.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 10,
+          "section": "Appendix: Hyperparameter Setting and Computation Infrastructure"
+        },
+        "problem_type": {
+          "value": "other (restless multi-armed bandit: weekly budgeted selection of beneficiaries for service calls, Whittle index top-k policy)",
+          "evidence_type": "quote",
+          "evidence": "We also perform experiments on a real dataset on maternal and child health problem modelled as a 2-state fully observable RMAB problem with real features and historical trajectories.",
+          "pdf_file": "SW0017_main.pdf",
+          "page": 6,
+          "section": "Experiments",
+          "note": "Could also be read as 'scheduling' or 'top-k or subset selection'; see judgment_calls."
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "evidence_type": "quote",
+          "evidence": "We randomly split the cohort into 8 training groups, 1 validation group, and 3 testing groups each with N = 639 beneficiaries and K = 18 budget formulated as an RMAB problem.",
+          "pdf_file": "SW0017_supp.pdf",
+          "page": 6,
+          "section": "Experiments / Real dataset",
+          "note": "Arms and horizon come from the real study, but the groups are a random split and the budget is described as assumed ('we assume limited resources that we can only select 18 out of 638 beneficiaries', p. 6). See judgment_calls."
+        }
+      }
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3b, '2-state' and '5-state' panels: random, two-stage, DF-Whittle."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "M",
+        "evidence_type": "quote",
+        "evidence": "We perform experiments on three synthetic datasets including 2-state fully observable, 5-state fully observable, and 2-state partially observable RMAB problems.",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experiments"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Number of states M = 2 vs M = 5, shown as separate panels of Figure 3b (different y-scales). The frozen record treats the two as one experiment with a different M."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E1",
+      "axis": "training-set size",
+      "parameter_quote": {
+        "value": "number of trajectories",
+        "evidence_type": "quote",
+        "evidence": "Figure 4 shows the improvement between decision-focused learning and two-stage method with varying number of trajectories given to evaluate the impact of limited data.",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 7,
+        "section": "Experimental Results / Impact of Limited Data"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 4 (values 2, 5, 10, 20, 50, 100) plots the DF-minus-two-stage improvement; neither the dataset nor which evaluation metric is stated. Attributed to E1 following the frozen record (an inference)."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3b, '2-state partial' panel."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3b, 'ARMMAN' panel."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3c, '2-state' and '5-state' panels."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E4",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "M",
+        "evidence_type": "quote",
+        "evidence": "We perform experiments on three synthetic datasets including 2-state fully observable, 5-state fully observable, and 2-state partially observable RMAB problems.",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experiments"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "M = 2 vs M = 5, separate panels of Figure 3c."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3c, '2-state partial' panel."
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E6",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "In Figure 3, we show the performance of random policy, two-stage, and decision-focused learning",
+        "pdf_file": "SW0017_main.pdf",
+        "page": 6,
+        "section": "Experimental Results"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 3c, 'ARMMAN' panel."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "The two-stage method achieves the best predictive loss but significantly degraded solution quality.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 2,
+      "section": "Introduction",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Qualitative size of the two-stage vs decision-focused gap in solution quality. The same sentence is on main p. 2; quoted from the supplement because the main PDF's text layer drops the 'fi' ligature. The paragraph refers generally to 'synthetic datasets as well as an anonymized RMAB dataset'."
+    },
+    {
+      "quote": "learning reaches a slightly worse predictive loss but with a much better importance sampling-based solution quality evaluation and the improvement generalizes to the simulation-based evaluation that is built from the data.",
+      "pdf_file": "SW0017_main.pdf",
+      "page": 2,
+      "section": "Introduction",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "Sentence begins 'In contrast, decision-focused learning reaches ...'; the quote starts at 'learning' because 'decision-focused' is split by a line-break hyphen. 'Much better' is a qualitative gap size between decision-focused and two-stage."
+    },
+    {
+      "quote": "Both random and two-stage method lead to around 15 more (IS-based evaluation) listening to automated voice messages among all beneficiaries throughout the 7-week program by 18 × 7 = 126 service calls, when compared to not scheduling any service call; this low",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 6,
+      "section": "Experimental Results / Significance in maternal and child care domain",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Sentence crosses the page break; the quote ends at the end of p. 6. It continues on p. 7: 'improvement also reflects the hardness of maximizing the effectiveness of service calls.' That reads the level as difficulty, hence interpreted = yes. Same text on main p. 6."
+    },
+    {
+      "quote": "Both random and two-stage method lead to around 15 more (IS-based evaluation) listening to automated voice messages among all beneficiaries throughout the 7-week program by 18 × 7 = 126 service calls, when compared to not scheduling any service call; this low",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 6,
+      "section": "Experimental Results / Significance in maternal and child care domain",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "Second record of the same sentence: it puts random and two-stage at the same level (about 15), i.e. no gap between them. Borderline; see judgment_calls. Quote ends at the page break."
+    },
+    {
+      "quote": "In contrast, decision-focused learning achieves an increase of beneficiaries listening to 50 more voice messages overall; DF-whittle achieves a much higher increase by strategically assigning the limited service calls using the right objective in the learning method.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 7,
+      "section": "Experimental Results / Significance in maternal and child care domain",
+      "claim_type": "c",
+      "interpreted": "no",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "The level '50 more voice messages' is stated, not read as headroom or difficulty. Same text on main p. 7."
+    },
+    {
+      "quote": "In contrast, decision-focused learning achieves an increase of beneficiaries listening to 50 more voice messages overall; DF-whittle achieves a much higher increase by strategically assigning the limited service calls using the right objective in the learning method.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 7,
+      "section": "Experimental Results / Significance in maternal and child care domain",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null,
+      "note": "'A much higher increase' (50 vs around 15): the gap between DF-Whittle and two-stage/random, stated as a difference with a qualitative size."
+    },
+    {
+      "quote": "However, the learned model does not produce a policy with good performance in the importance sampling-based evaluation metric in Figure 7b,8b, 9b, 10b, and similarly in the simulation-based evaluation metric in Figure 7c,8c, 9c, 10c.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 14,
+      "section": "Appendix: Additional Experimental Results",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Qualitative level statement about two-stage ('not ... good performance'); no number. Borderline between (c) and an unsized ranking; see judgment_calls."
+    },
+    {
+      "quote": "The pulling action in the real dataset is much sparser, leading to a larger mismatch between predictive loss and evaluation metrics.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 15,
+      "section": "Appendix: Additional Experimental Results (Figure 10 caption)",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "real ARMMAN dataset vs the synthetic datasets (sparsity of the pulling action)",
+      "links": [
+        "E3",
+        "E6",
+        "E1",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "The comparison set ('larger' than in the synthetic domains) is implicit; the claim is primarily about E3/E6."
+    },
+    {
+      "quote": "Two-stage overfits to the predictive loss drastically with no improvement in evaluation metrics.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 15,
+      "section": "Appendix: Additional Experimental Results (Figure 10 caption)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3",
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "'No improvement' is read as the size (zero) of the two-stage gain over the random/initial level in Figures 10b-c. It could instead be read as a trend along training epochs; see judgment_calls."
+    },
+    {
+      "quote": "Our algorithm significantly improves the performance and scalability of decision-focused learning, and is scalable to real-world RMAB problem sizes.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 7,
+      "section": "Conclusion",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": null,
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "'Significantly improves the performance' is a qualitative size, but the comparator is not named (the solution-quality results only compare against two-stage and random). Borderline; see judgment_calls. Same text on main p. 7."
+    },
+    {
+      "quote": "The improvement shown in the real dataset directly reflects the number of engagements improved by our algorithm under different evaluation metrics.",
+      "pdf_file": "SW0017_supp.pdf",
+      "page": 11,
+      "section": "Appendix: Societal Impacts and Limitations / Societal Impacts",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "distal",
+      "pointer": "the real dataset",
+      "axis": null,
+      "links": [],
+      "sweep_links": null,
+      "note": "No number; the sentence reads the reported improvement level as directly meaningful (number of engagements gained). Borderline; see judgment_calls."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "prediction_role for predicted transition probabilities (all experiments)",
+      "readings": "(1) constraint parameters: rewards R(s) are known, and the predicted transitions are the dynamics, i.e. the Bellman / occupancy-flow constraints of each arm's MDP. (2) objective coefficients: the transitions parameterize the expected-reward objective of a policy. (3) both.",
+      "pages": "main pp. 1-3 (model), supp p. 3 (Eq. 5)",
+      "lean": "constraint parameters. The reward vector is fixed and known, and P enters only through the dynamics. Either way objective_in_prediction is 'not affine'."
+    },
+    {
+      "about": "setting: sequential vs offline",
+      "readings": "The paper calls the problem an 'offline RMAB problem' (learning from historical trajectories, no interaction), which supports 'offline'. The downstream decision problem is a T-step MDP policy and the paper positions itself as decision-focused learning 'in sequential problems', which supports 'sequential'. 'Online or bandit' does not apply despite the name RMAB.",
+      "pages": "main pp. 1-3",
+      "lean": "sequential, because the decision problem being optimized is multi-step; the data collection and training are offline."
+    },
+    {
+      "about": "aggregation: mean vs sum",
+      "readings": "Within one RMAB instance the metric is a sum of discounted reward over arms and time steps (Eq. 12 / Eq. 14); across test instances Eq. 2 takes an expectation, and results are then averaged over 50 runs. 'sum' describes the within-instance step, 'mean' the across-instance step. Eq. 12 also contains a per-(t,i) ratio of expectations over trajectories, which is importance-weight normalization.",
+      "pages": "main pp. 3, 5; supp p. 13",
+      "lean": "mean (across-instance aggregation), with the within-instance sum noted."
+    },
+    {
+      "about": "denominator / ref_policy: the no-action baseline",
+      "readings": "Figure 3 plots 'improvement against the no-action baseline'. Read as a difference, there is no denominator and no reference-policy normalization. Read as a ratio, the denominator would be a reference policy's cost (no-action). The Figure 3 values match the absolute curves in Figures 7-10 minus a constant, and the prose reports 'around 15 more ... messages'.",
+      "pages": "main pp. 6-7; supp pp. 14-15",
+      "lean": "difference, so denominator = none and ref_policy = null. The subtracted baseline is recorded in notes only."
+    },
+    {
+      "about": "metric_definition of the simulation-based evaluation (E4-E6)",
+      "readings": "'words only, exact' if building a simulator from empirical transition probabilities and rolling out the policy is considered sufficient; 'partial' because the number of rollouts, initial states and the handling of unobserved transitions (explicitly acknowledged as needing 'additional assumptions') are not given.",
+      "pages": "main pp. 5-6",
+      "lean": "partial."
+    },
+    {
+      "about": "y_given_x for the synthetic data",
+      "readings": "stochastic: training and evaluation data are sampled state trajectories under a random behavior policy. deterministic: the features are a deterministic function (random neural network) of the true transition probabilities, so the predicted target P is tied to x without noise.",
+      "pages": "main p. 6; supp p. 10",
+      "lean": "stochastic, since the observed outcomes the model is trained and evaluated on are random draws; the paper adds no explicit noise parameter."
+    },
+    {
+      "about": "generator_change for an authors' own generator",
+      "readings": "The closed vocabulary has no 'not applicable'. 'unchanged' (nothing modified) or 'unclear'.",
+      "pages": "main p. 6; supp p. 10",
+      "lean": "'unchanged' as the null case, with absence evidence that no source generator is named."
+    },
+    {
+      "about": "problem_origin for ARMMAN (E3, E6)",
+      "readings": "real instance: beneficiaries, features, horizon (7 weeks) and trajectories come from the real program, and K = 18 per group of 639 is of the same order as the study's call rate (appendix: 20% receive at least one call). generated/unclear: the groups are a random split of the cohort and the budget is introduced with 'we assume limited resources that we can only select 18 out of 638 beneficiaries' (also note 638 vs 639).",
+      "pages": "main p. 6; supp pp. 6, 10",
+      "lean": "real instance, with the assumed budget flagged."
+    },
+    {
+      "about": "problem_type",
+      "readings": "'other (restless multi-armed bandit)', or 'top-k or subset selection' (each step selects K arms by Whittle index), or 'scheduling' for ARMMAN (service call scheduling).",
+      "pages": "main pp. 2-4, 6",
+      "lean": "other (RMAB) for all six, because the problem is a multi-step MDP rather than a one-shot selection."
+    },
+    {
+      "about": "Trend in number of trajectories (Figure 4) not recorded as a claim",
+      "readings": "'We notice that a larger improvement between decision-focused and two-stage learning is observed when fewer trajectories are available' (main p. 7) and the matching Limitations text (supp p. 12) are trends along the number of training trajectories. Protocol: trends in training-set size are not claims. Alternatively the number of trajectories could be read as a DGP/evaluation-data parameter, which would make these type (a) claims linked to S3.",
+      "pages": "main p. 7; supp p. 12",
+      "lean": "Not recorded as claims (training-set size). The sweep S3 is recorded under E1."
+    },
+    {
+      "about": "Figure 4 attribution",
+      "readings": "Figure 4 states neither the dataset nor which evaluation metric underlies 'Improvement'. The frozen record attaches it to E1 (synthetic, IS-based). It could equally belong to E4 (simulation-based) or to one specific M.",
+      "pages": "main p. 7",
+      "lean": "Follow the frozen record: S3 under E1 only."
+    },
+    {
+      "about": "Learning curves (Figures 7-10) not recorded as sweeps",
+      "readings": "Epoch could be recorded as an 'other (training epoch)' sweep under each experiment; or learning curves are training progress, not a varied experimental parameter.",
+      "pages": "supp pp. 14-15",
+      "lean": "Not recorded. Consequently the Figure 10 caption sentence 'Two-stage overfits ... with no improvement in evaluation metrics' is typed d1 (zero gain over the random/initial level) rather than (a) along epochs."
+    },
+    {
+      "about": "Borderline claims",
+      "readings": "(i) 'DF-Whittle outperforms two-stage on all solution quality evaluation metrics significantly (p-value < 0.05)' (main p. 6) and 'The improvement is statistically significant (p-value < 0.05)' (main p. 7): rankings backed by a significance test with no size, so not recorded. (ii) The 'around 15 more' sentence is also recorded as d1 (random and two-stage at the same level); a stricter reader would keep only (c). (iii) Supp p. 14 'does not produce a policy with good performance' is recorded as (c) interpreted, but could be dropped as an unsized ranking. (iv) Conclusion 'significantly improves the performance ... of decision-focused learning' is recorded as distal d1 although its comparator is unnamed. (v) Societal Impacts 'directly reflects the number of engagements improved' is recorded as distal (c) interpreted although no level is stated.",
+      "pages": "main pp. 6-7; supp pp. 11, 14",
+      "lean": "As recorded; each is flagged in its note."
+    },
+    {
+      "about": "Discount factor inconsistency",
+      "readings": "The body gives 'a discount rate of γ = 0.99' for the synthetic datasets (main p. 6); the appendix says 'γ = 0.59 is used in all experiments' (supp p. 10). The reported values depend on which was used.",
+      "pages": "main p. 6; supp p. 10",
+      "lean": "Unresolved; listed as a missing/ambiguous generator parameter under generator_specified."
+    }
+  ],
+  "notes": "Pages 1-9 of SW0017_supp.pdf (arXiv version) reproduce the main paper. The text layer of SW0017_main.pdf drops fi/fl ligatures (e.g. 'defned', 'benefciaries'), so any quote containing such words is taken from the same page of SW0017_supp.pdf, where the text is intact. Other quotes are from the main PDF. Quotes also avoid compound words split by line-break hyphens (e.g. 'decision-focused' at a line end). Runtime exhibits (Figures 5a, 5b; supplement Figure 6) and the runtime claims ('100-fold slower', '100x faster', linear trend in N) are not recorded: runtime is not a frozen experiment's metric. Predictive-loss results (Figure 3a, panels a of Figures 7-10) are likewise not recorded. No type (a), (d2) or (e) claims were found once training-set-size trends are excluded. Tables 1-2 of the supplement report features of selected beneficiaries, not a decision-quality metric.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01AB81FvZLu29KRG7yLNxWGg",
+    "custom_id": "SW0017_p2_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 14774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 86504,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 57814,
+      "output_tokens_details": {
+        "thinking_tokens": 29894
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 124,
+    "fragments_failed": 6
+  }
+}

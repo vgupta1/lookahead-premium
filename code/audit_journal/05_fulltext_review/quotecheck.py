@@ -12,7 +12,8 @@ collapse. A dehyphenated match (line-break hyphens removed) is accepted and repo
 A match with the f-ligatures dropped is accepted and reported too (added 2026-12-13). The
 text layer the API hands the model can lose ligature glyphs that pdftotext keeps: on
 SW0072 the model read, and faithfully quoted, "specifc" and "fnal" where pdftotext gives
-"specific" and "final". Both sides are compared with each f, and any f, i or l letters
+"specific" and "final". Looser variants, added 2026-12-14, are described in
+`locate_fragment`. Both sides are compared with each f, and any f, i or l letters
 right after it, reduced to a single f; the offset reported is still a position in the
 normalized page text.
 """
@@ -24,6 +25,7 @@ REPO = HERE.parents[3]                      # lookahead-premium-code/
 ROOT = REPO.parent                          # Look Ahead Premium/
 CACHE = ROOT / "papers" / "journal" / "_text_cache"
 PILOT_CACHE = ROOT / "papers" / "journal" / "_text_cache_pilot"
+LAYOUT_CACHE = ROOT / "papers" / "journal" / "_text_cache_layout"
 
 LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi",
              "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st",
@@ -50,6 +52,19 @@ def pages_text(path):
     r = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True, errors="replace")
     cf = PILOT_CACHE / f"{h}.txt"
     cf.write_text(r.stdout)
+    return cf.read_text().split("\f")
+
+
+def pages_text_layout(path):
+    """Page texts from `pdftotext -layout`, cached by sha256 in _text_cache_layout/. Used only as
+    a second source when a fragment is not found in the plain extraction: -layout keeps the
+    cells of a table row on one line, which the plain extraction does not."""
+    cf = LAYOUT_CACHE / f"{sha256(path)}.txt"
+    if not cf.exists():
+        LAYOUT_CACHE.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True,
+                           errors="replace")
+        cf.write_text(r.stdout)
     return cf.read_text().split("\f")
 
 
@@ -85,23 +100,88 @@ def drop_f_ligatures(s):
     return "".join(out), starts
 
 
-def check_fragment(fragment, page_text):
-    """Return (ok, offset, variant). Offset is into the normalized page text."""
+STRICT_VARIANTS = ("exact", "dehyphenated", "ligatures_dropped")
+MIN_LOOSE_CHARS = 12      # shortest fragment (letters and digits) the loose variants will match
+MIN_ORDER_WORDS = 6       # shortest fragment (words) the words-in-order variant will match
+
+
+def _plain(word):
+    """Letters and digits of one word, lower case: accents, symbols and control glyphs removed,
+    and each f with the f, i, l letters after it removed (the ligatures a text layer may drop
+    or replace by a control glyph)."""
+    w = "".join(c for c in unicodedata.normalize("NFKD", word).lower() if c.isascii() and c.isalnum())
+    return re.sub(r"f[fil]*", "", w)
+
+
+def _words(text):
+    """[(plain form, start offset)] for the words of a normalized text that have letters or digits."""
+    out = []
+    for m in re.finditer(r"\S+", text):
+        p = _plain(m.group())
+        if p:
+            out.append((p, m.start(), m.end()))
+    return out
+
+
+def locate_fragment(fragment, page_text):
+    """Return (ok, start, end, variant); start and end are offsets into the normalized page text.
+
+    Variants, tried in order (model pilot, 2026-12-14: of 708 fragments the strict rules
+    rejected, all but a handful were on the cited page and differed only in how the page's
+    text had been extracted):
+      exact, dehyphenated, ligatures_dropped   the strict rules
+      spacing_and_symbols   the same letters and digits in the same order, ignoring spacing,
+                            punctuation, accents, symbols and ligature glyphs (pdftotext
+                            writes "Poganˇci´c", or a control byte for "ff")
+      words_in_order        every word of the fragment, in order, with other tokens allowed
+                            between them: pdftotext drops the glyphs of inline and display
+                            math into the middle of the sentence they belong to
+    The last two are weaker evidence and are reported under their own names."""
     frag, page = normalize(fragment), normalize(page_text)
     if not frag:
-        return False, -1, "empty"
+        return False, -1, -1, "empty"
     i = page.find(frag)
     if i >= 0:
-        return True, i, "exact"
+        return True, i, i + len(frag), "exact"
     frag2, page2 = dehyphenate(frag), dehyphenate(page)
     i = page2.find(frag2)
     if i >= 0:
-        return True, i, "dehyphenated"
+        return True, i, i + len(frag2), "dehyphenated"
     frag3, (page3, starts) = drop_f_ligatures(frag)[0], drop_f_ligatures(page)
     i = page3.find(frag3)
     if i >= 0:
-        return True, starts[i], "ligatures_dropped"
-    return False, -1, "not_found"
+        return True, starts[i], starts[i + len(frag3)], "ligatures_dropped"
+    fw, pw = _words(frag2), _words(page2)
+    fs = "".join(w for w, _, _ in fw)
+    if len(fs) >= MIN_LOOSE_CHARS and pw:
+        ps, owner = "".join(w for w, _, _ in pw), []
+        for k, (w, _, _) in enumerate(pw):
+            owner.extend([k] * len(w))
+        i = ps.find(fs)
+        if i >= 0:
+            return True, pw[owner[i]][1], pw[owner[i + len(fs) - 1]][2], "spacing_and_symbols"
+    if len(fw) >= MIN_ORDER_WORDS:
+        where = {}
+        for k, (w, _, _) in enumerate(pw):
+            where.setdefault(w, []).append(k)
+        limit = int(1.5 * len(fw)) + 10          # tokens allowed between the first and last word
+        for first in where.get(fw[0][0], []):
+            k, ok = first, True
+            for w, _, _ in fw[1:]:
+                nxt = next((j for j in where.get(w, []) if j > k), None)
+                if nxt is None or nxt - first > limit:
+                    ok = False
+                    break
+                k = nxt
+            if ok:
+                return True, pw[first][1], pw[k][2], "words_in_order"
+    return False, -1, -1, "not_found"
+
+
+def check_fragment(fragment, page_text):
+    """Return (ok, offset, variant). Offset is into the normalized page text."""
+    ok, start, _, variant = locate_fragment(fragment, page_text)
+    return ok, start, variant
 
 
 class QuoteChecker:
@@ -117,6 +197,23 @@ class QuoteChecker:
         if name not in self._pages:
             self._pages[name] = pages_text(self.pdf_map[name])
         return self._pages[name]
+
+    def find(self, name, page_no, fragment):
+        """(ok, start, end, variant) for a fragment on a page of a mapped PDF: the plain
+        extraction first, then the -layout extraction (variant prefixed `layout:`; its
+        offsets belong to the layout text, so start and end are returned as -1)."""
+        res = locate_fragment(fragment, self.pages(name)[page_no - 1])
+        if res[0]:
+            return res
+        try:
+            lay = pages_text_layout(self.pdf_map[name])
+        except (OSError, KeyError):
+            return res
+        if page_no <= len(lay):
+            ok, _, _, variant = locate_fragment(fragment, lay[page_no - 1])
+            if ok:
+                return True, -1, -1, "layout:" + variant
+        return res
 
     def check(self, location, ev):
         """ev: an evidence object (dict). Checks quote/equation fragments; logs others unchecked."""
@@ -142,7 +239,7 @@ class QuoteChecker:
             self.rows.append({"location": location, "evidence_type": et, "pdf_file": name,
                               "page": page_no, "ok": False, "offset": -1, "variant": "page_out_of_range"})
             return False
-        ok, offset, variant = check_fragment(fragment, pages[page_no - 1])
+        ok, offset, _, variant = self.find(name, page_no, fragment)
         if not ok:
             print(f"VERIFY: {location}: fragment not found on {name} page {page_no}")
             self.failures += 1

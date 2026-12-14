@@ -1,0 +1,169 @@
+{
+  "row_id": "SW0053",
+  "pdf_files": [
+    "SW0053_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": "none stated",
+        "artifact_kind": "other",
+        "evidence_type": "absence",
+        "evidence": "Read all 8 pages in full and searched for 'http', 'github', 'code', 'available', 'repository', 'data'. The only author-printed URL is 'https://arxiv.org/pdf/2511.11828' (page 1), labelled 'Extended version'. It points to the paper's own extended version, not to code or data, so it is excluded. No code or data repository URL is printed.",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 1,
+        "section": "front matter",
+        "note": "The extended arXiv version is said to contain an appendix with alternate-α results. It was not provided."
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Figure 2",
+        "Table 2",
+        "Table 3",
+        "Figure 3"
+      ],
+      "problem_name": {
+        "value": "Cost-effective LLM agent orchestration: minimize API cost subject to a conformal coverage constraint",
+        "evidence_type": "quote",
+        "evidence": "We propose a collaborative LLM-agent framework where uncertainty-guided decisions govern interactions among multiple LLMs (possibly augmented with external tools) to solve a task.",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 2,
+        "section": "3"
+      },
+      "dataset_name": {
+        "value": "HotpotQA",
+        "evidence_type": "quote",
+        "evidence": "HotpotQA (Yang et al. 2018) is a commonsense QA dataset requiring multi-hop reasoning and often multiple Wikipedia searches",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "metric_name": {
+        "value": "Cost (cents)",
+        "evidence_type": "quote",
+        "evidence": "Policy Cost (cents) Coverage Avg. Len. Set Size",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.2"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "“Cost” measures the cumulative",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1",
+        "note": "The sentence continues across the column break: 'cost of API usage over the test set.' The metric is the achieved objective (API cost) of the orchestration policy."
+      },
+      "note": "Two base models are used: LLaMA-2-7B (Table 2, Figure 2) and LLaMA-3.2-3B (Table 3, Figure 3). Both have GPT-4o as the guide model. The base model is treated as a within-experiment setting."
+    },
+    {
+      "experiment_id": "E2",
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Table 4",
+        "Figure 4",
+        "Table 5",
+        "Figure 5"
+      ],
+      "problem_name": {
+        "value": "Cost-effective LLM agent orchestration: minimize API cost subject to a conformal coverage constraint",
+        "evidence_type": "quote",
+        "evidence": "We propose a collaborative LLM-agent framework where uncertainty-guided decisions govern interactions among multiple LLMs (possibly augmented with external tools) to solve a task.",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 2,
+        "section": "3"
+      },
+      "dataset_name": {
+        "value": "MMLU",
+        "evidence_type": "quote",
+        "evidence": "MMLU (Hendrycks et al. 2021) is a multiple-choice QA dataset spanning academic and",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "metric_name": {
+        "value": "Cost (cents)",
+        "evidence_type": "quote",
+        "evidence": "Policy Cost (cents) Coverage Avg. Len. Set Size",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 7,
+        "section": "5.2"
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "“Cost” measures the cumulative",
+        "pdf_file": "SW0053_main.pdf",
+        "page": 5,
+        "section": "5.1"
+      },
+      "note": "Two base models are used: LLaMA-2-7B (Table 4, Figure 4) and LLaMA-3.2-3B (Table 5, Figure 5)."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Whether 'Coverage' (and set size / average episode length) is a separate decision-quality metric that defines additional experiments",
+      "readings": "(a) Coverage, Pr[Y* in C(Q) or Y* not in Y(Q)], is the constraint-satisfaction rate of the prediction set. It is not a regret, an objective value, or a distance to an optimal decision, so it is not a decision-quality metric and only Cost counts. (b) Coverage is the feasibility side of the constrained decision problem, so it could be treated as a second decision metric, which would create sibling experiments sharing runs.",
+      "pages": "5-7",
+      "lean": "(a). Cost is the achieved objective. Coverage, set size and episode length describe constraint satisfaction and policy behavior."
+    },
+    {
+      "about": "Whether the two base models (LLaMA-2-7B vs LLaMA-3.2-3B) define separate experiments",
+      "readings": "(a) Same problem, dataset and metric, with a different base LLM in the pipeline: a method/setting sweep within one experiment. (b) A different base model changes the environment's answer generation and cost structure, so it could count as a different data source. LLaMA-3.2-3B is also said to be run at a stricter α=0.05, although the tables state α=0.1.",
+      "pages": "5-7",
+      "lean": "(a). The data source (HotpotQA / MMLU) and the metric are unchanged."
+    },
+    {
+      "about": "Whether the paper defines an optimization problem in the audit's sense",
+      "readings": "The problem is learning a cost-minimizing orchestration policy for LLM agents under a conformal coverage constraint, formulated as a constrained POMDP (Eq. 1). It is not a predict-then-optimize problem with a combinatorial solver. It is listed because it reports an achieved objective (API cost); inclusion is decided later.",
+      "pages": "3-5",
+      "lean": "List it and leave scope to the later pass."
+    }
+  ],
+  "notes": "The main file has no appendix. The text refers to an appendix with results for an alternate α, which lives in the arXiv extended version (not provided). Table 1 is a feature summary, not results. Figure 1 is a schematic. PDF page numbers 1-8 correspond to printed pages 25446-25453. The PDF text drops 'fi' ligatures (e.g. 'Specifcally'), and quotes were kept as extracted.",
+  "_run": {
+    "model_requested": "claude-opus-5-5",
+    "model_reported": "claude-opus-5-5",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01RFe3wHfrnPup7gUHriuP8C",
+    "custom_id": "SW0053_p1_r3_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 29565,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4956,
+      "output_tokens_details": {
+        "thinking_tokens": 2687
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [],
+    "fragments_checked": 8,
+    "fragments_failed": 1
+  }
+}

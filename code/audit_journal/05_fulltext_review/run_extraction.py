@@ -289,8 +289,9 @@ class Run:
         return [], f"align pass {p}"
 
     # ---- alignment
-    def align(self, row):
-        """Align whatever is ready for this paper. Returns True if a file was written."""
+    def align(self, row, force=False):
+        """Align whatever is ready for this paper. Returns True if a file was written.
+        force: recompute the voted record from the saved pass-2 runs even if one exists."""
         frozen_path, voted_path = self.pdir(row) / "frozen_pass1.json", self.pdir(row) / "voted.json"
         frozen = read_json(frozen_path)
         loc = None
@@ -311,8 +312,8 @@ class Run:
             return False
         voted = read_json(voted_path)
         have = self.have(row, 2)
-        n = 5 if len(have) == 5 else (3 if have[:3] == [1, 2, 3] and voted is None else 0)
-        if not n or (voted is not None and voted["n_runs"] == n):
+        n = 5 if len(have) == 5 else (3 if have[:3] == [1, 2, 3] and (voted is None or force) else 0)
+        if not n or (voted is not None and voted["n_runs"] == n and not force):
             return False
         loc = self.locator(row)
         recs = [read_json(self.run_file(row, 2, k)) for k in range(1, n + 1)]
@@ -517,7 +518,7 @@ class Run:
 
 def main():
     ap = argparse.ArgumentParser(description="Full-text extraction runner (see the module docstring).")
-    ap.add_argument("command", choices=["step", "status", "check"])
+    ap.add_argument("command", choices=["step", "status", "check", "realign"])
     ap.add_argument("--tag", required=True, help="names the run, e.g. pilot")
     ap.add_argument("--model", required=True, help="e.g. claude-opus-5-5 or claude-fable-5-2")
     ap.add_argument("--papers", help="pilot | dev | all | comma-separated row_ids (first step only)")
@@ -542,6 +543,23 @@ def main():
               cache_ttl=args.cache_ttl or (None if exists else "1h"),
               client=ApiClient(key) if key else None)
 
+    if args.command == "realign":
+        # Recompute every voted record from the saved pass-2 runs (no API call). The frozen
+        # pass-1 records are left alone: the pass-2 runs were made against them.
+        n = 0
+        for row in run.man["papers"]:
+            frozen = read_json(run.pdir(row) / "frozen_pass1.json")
+            have = run.have(row, 2)
+            if frozen is None or frozen["alignment"]["status"] != "frozen" or have[:3] != [1, 2, 3]:
+                continue
+            if len(have) == 4:
+                sys.exit(f"{row}: four pass-2 runs on disk; finish the run with `step` first")
+            run.align(row, force=True)
+            n += 1
+        print(f"realigned {n} papers from the saved runs")
+        status = {row: run.wanted(row)[1] for row in run.man["papers"]}
+        run.report(status)
+        return
     if args.command == "status":
         status = {row: run.wanted(row)[1] for row in run.man["papers"]}
         print(f"{len(run.state['pending'])} requests pending in "

@@ -1,0 +1,3892 @@
+{
+  "row_id": "SF0100",
+  "n_runs": 5,
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+              "voted": true
+            },
+            "2": {
+              "value": "demand (and inventory-constrained sales) of first exposure styles, used as input to the price optimization",
+              "voted": true
+            },
+            "3": {
+              "value": "demand, converted to inventory-constrained sales, of each first exposure style at each candidate price and competing-price sum",
+              "voted": true
+            },
+            "4": {
+              "value": "demand (converted to inventory-constrained sales) of each first exposure style, as a function of its price and the sum of competing styles' prices",
+              "voted": true
+            },
+            "5": {
+              "value": "demand (and, via inventory constraints, sales) of new first exposure styles",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+              "evidence_type": "quote",
+              "evidence": "build a regression model for each department that predicts demand of future first exposure styles",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 6,
+              "section": "2.3",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "demand (and inventory-constrained sales) of first exposure styles, used as input to the price optimization",
+              "evidence_type": "quote",
+              "evidence": "Our approach is twofold and begins with developing a demand prediction model for first exposure items; we then use this demand prediction data as input into a price optimization model to maximize revenue.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "demand, converted to inventory-constrained sales, of each first exposure style at each candidate price and competing-price sum",
+              "evidence_type": "quote",
+              "evidence": "To tackle this challenge, we use machine learning techniques to estimate historical lost sales and predict future demand of new products.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 1,
+              "section": "Abstract",
+              "note": "The IP uses the sales forecast D~_{i,j,k}: regression-tree demand, capped by inventory through size curves (§2.3, Figure 7).",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "2": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "3": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "4": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "5": {
+              "value": "objective coefficients",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "objective coefficients",
+              "evidence_type": "quote",
+              "evidence": "in the objective with its forecast from our demand prediction model described in §2",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "note": "Only prices p_j appear in the constraints (one price per style; the prices sum to k). The predicted sales D̃_{i,j,k} enter only the objective.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "objective coefficients",
+              "evidence_type": "equation",
+              "evidence": "We can write the following integer program, (IPk): :: max Σ_{i∈N} Σ_{j∈M} p_j E[D_{i,j,k} | p_j, k] x_{i,j} s.t. Σ_j x_{i,j} = 1 ∀i; Σ_i Σ_j p_j x_{i,j} = k; x_{i,j} ∈ {0,1}",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "note": "Predicted sales multiply prices in the objective. The constraints involve only prices and k.",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "not affine",
+              "voted": true
+            },
+            "2": {
+              "value": "not affine",
+              "voted": true
+            },
+            "3": {
+              "value": "affine",
+              "voted": true
+            },
+            "4": {
+              "value": "not affine",
+              "voted": true
+            },
+            "5": {
+              "value": "not affine",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "not affine",
+              "evidence_type": "equation",
+              "evidence": "Sales for each size of a style is therefore constrained by inventory and is defined as :: d_is = min{C_is, u_is}; objective max Σ_i Σ_j p_j D̃_{i,j,k} x_{i,j} with D̃ = Σ_s min{C_is, û_i q_(t(i),s)}",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 5,
+              "section": "2",
+              "note": "The objective is affine in the sales forecast D̃, but piecewise linear in the regression's predicted demand û_i because of the inventory min. See judgment_calls.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "affine",
+              "evidence_type": "equation",
+              "evidence": "We can write the following integer program, (IPk): :: objective Σ_i Σ_j p_j D~_{i,j,k} x_{i,j}, linear in the sales forecast D~ for fixed x",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "note": "The objective is affine in predicted sales. It is not affine in unconstrained demand, because sales = min{C, u}. See judgment_calls.",
+              "runs": [
+                3
+              ],
+              "role": "dissent"
+            }
+          ]
+        },
+        "setting": {
+          "value": "offline",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "offline",
+              "voted": true
+            },
+            "2": {
+              "value": "offline",
+              "voted": true
+            },
+            "3": {
+              "value": "offline",
+              "voted": true
+            },
+            "4": {
+              "value": "offline",
+              "voted": true
+            },
+            "5": {
+              "value": "offline",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "offline",
+              "evidence_type": "quote",
+              "evidence": "a single-price model that maximizes revenue given the current landscape is appropriate.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 4,
+              "section": "1.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "data_provenance": {
+          "value": "real",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real",
+              "voted": true
+            },
+            "2": {
+              "value": "real",
+              "voted": true
+            },
+            "3": {
+              "value": "real",
+              "voted": true
+            },
+            "4": {
+              "value": "real",
+              "voted": true
+            },
+            "5": {
+              "value": "real",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "2": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "3": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "4": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "5": {
+              "value": "stochastic",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); examined §2 and §4.2: real customer sales, with no statement that sales are a fixed function of the features.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); field-experiment sales data, no statement that sales are a fixed function of the features.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); field experiment on live Rue La La sales, no statement that sales are a fixed function of features.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "Steps 1 and 2 essentially calculate the counterfactual revenue for each style had it been in the other group (treatment or control), and Step 3 then estimates each style’s percent increase in revenue",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "The metric compares tool-recommended prices against legacy prices. No optimum or oracle is subtracted.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "For all styles, we divided the treatment revenue by the control revenue to find the percent increase in revenue.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "The metric compares revenue against legacy-price revenue. No optimum is subtracted.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "We designed our field experiment to evaluate the impact of using our model’s recommended prices versus Rue La La’s legacy prices (the “status quo”).",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.4",
+              "note": "No optimum is subtracted. The metric is treatment revenue over control (legacy-price) revenue.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "denominator": {
+          "value": "reference policy's cost",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "2": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "3": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "4": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "5": {
+              "value": "reference policy's cost",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "reference policy's cost",
+              "evidence_type": "quote",
+              "evidence": "For all styles, we divided the treatment revenue by the control revenue to find the percent increase in revenue.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Control revenue is the per-style revenue at the legacy price, either actual or estimated counterfactual.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "ref_policy": {
+          "value": "other: legacy pricing (fixed markup on cost, price p_L)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other: legacy pricing (fixed markup on cost, price p_L)",
+              "voted": true
+            },
+            "2": {
+              "value": "other: legacy pricing (fixed percentage markup on cost, price p_L)",
+              "voted": true
+            },
+            "3": {
+              "value": "other: Rue La La legacy pricing (fixed percentage markup on cost, capped by competitors' prices)",
+              "voted": true
+            },
+            "4": {
+              "value": "other: legacy pricing (fixed percentage markup on cost, price p_L)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (legacy pricing: fixed percentage markup on cost / competitor price, p_L)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other: legacy pricing (fixed markup on cost, price p_L)",
+              "evidence_type": "quote",
+              "evidence": "we did not accept the model recommended price increases and kept the legacy price",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2.1",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other: Rue La La legacy pricing (fixed percentage markup on cost, capped by competitors' prices)",
+              "evidence_type": "quote",
+              "evidence": "Rue La La typically applies a fixed percentage markup on cost for each of its styles and compares this to competitors’ pricing of identical styles on the day of the event; they choose whichever price is lowest (between fixed markup and competitors’ prices) in order to guarantee that they offer the best deal in the market to their customers.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 4,
+              "section": "1.2",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "aggregation": {
+          "value": "mean of ratios",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "2": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "3": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "4": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "5": {
+              "value": "mean of ratios",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "mean of ratios",
+              "evidence_type": "quote",
+              "evidence": "above steps to estimate an associated percent increase in revenue for each style; taking the median within each category gives us the results shown in Table 7.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "This is actually the median of per-style ratios. The closed vocabulary has no median-of-ratios value. See judgment_calls.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "metric_definition": {
+          "value": "words only, exact",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "2": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "3": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "4": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "5": {
+              "value": "words only, exact",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "For all styles, we divided the treatment revenue by the control revenue to find the percent increase in revenue.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Steps 1–3 give the counterfactuals inline: p_L d_i + Δ p_L C_i for control styles and p* d_i − Δ p_L C_i for treatment styles, bounded below by $0. The per-category median is stated.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "Steps 1 and 2 essentially calculate the counterfactual revenue for each style had it been in the other group (treatment or control), and Step 3 then estimates each style’s percent increase in revenue;",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Steps 1–3 on p. 17 give the counterfactual formulas p_L d_i + Δ p_L C_i and p* d_i − Δ p_L C_i, the bounds, and the per-style ratio. A median is then taken within each category.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "definition_cited_source": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "reference_solution": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "optimization_sense": {
+          "value": "maximize",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "maximize",
+              "voted": true
+            },
+            "2": {
+              "value": "maximize",
+              "voted": true
+            },
+            "3": {
+              "value": "maximize",
+              "voted": true
+            },
+            "4": {
+              "value": "maximize",
+              "voted": true
+            },
+            "5": {
+              "value": "maximize",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "maximize",
+              "evidence_type": "quote",
+              "evidence": "We then formulate a price optimization model to maximize revenue from first exposure styles, using demand predictions from the regression trees as inputs.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "single run",
+              "voted": true
+            },
+            "2": {
+              "value": "single run",
+              "voted": true
+            },
+            "3": {
+              "value": "single run",
+              "voted": true
+            },
+            "4": {
+              "value": "single run",
+              "voted": true
+            },
+            "5": {
+              "value": "single run",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "single run",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "note": "One field experiment with no replications. The estimates are a median over styles, with nonparametric confidence intervals.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "single run",
+              "evidence_type": "quote",
+              "evidence": "Over the course of five months, we identified a test set of approximately 1,300 {event, subclass} combinations (i.e., sets of competing styles)",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2.1",
+              "note": "There is one field experiment. The intervals are Hodges-Lehmann nonparametric CIs, not intervals across replications.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "We further bound this number below by $0",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Revenue is nonnegative.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "note": "Real field data; there is no data generator.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "adjudication",
+              "evidence": "real field-experiment data; no data-generating process exists to specify",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "results_reported_as": {
+          "value": "table",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "table",
+              "voted": true
+            },
+            "2": {
+              "value": "table",
+              "voted": true
+            },
+            "3": {
+              "value": "table",
+              "voted": true
+            },
+            "4": {
+              "value": "table",
+              "voted": true
+            },
+            "5": {
+              "value": "table",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "table",
+              "evidence_type": "quote",
+              "evidence": "Estimate of Percent Increase in Revenue Due to Raising",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "runs": [
+                1,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "table",
+              "evidence_type": "quote",
+              "evidence": "we used the above steps to estimate an associated percent increase in revenue for each style; taking the median within each category gives us the results shown in Table 7.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "0.1",
+              "voted": true
+            },
+            "2": {
+              "value": "0.1",
+              "voted": true
+            },
+            "3": {
+              "value": "0.1",
+              "voted": true
+            },
+            "4": {
+              "value": "0.1",
+              "voted": true
+            },
+            "5": {
+              "value": "0.1",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "[5.4, 47.6] [0.0, 56.7]",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Table 7 shows percentages to one decimal.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "[2.3, 17.8] [0.0, 20.2]",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 17,
+              "section": "4.2.3",
+              "note": "Table 7, Overall row.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named: lp_solve API (optimization) and R (regression trees)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "2": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "3": {
+              "value": "other named: lp_solve API (optimization) with R (regression trees)",
+              "voted": true
+            },
+            "4": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "5": {
+              "value": "other named (lp_solve API; R for the regression trees)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "evidence_type": "quote",
+              "evidence": "this is implemented with the lp_solve API",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 12,
+              "section": "4.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "problem_type": {
+          "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+              "voted": true
+            },
+            "2": {
+              "value": "other: multiproduct price selection with reference-price coupling (multiple-choice-knapsack-like IP)",
+              "voted": true
+            },
+            "3": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program)",
+              "voted": true
+            },
+            "4": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program with an equality constraint on the sum of prices)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (multiproduct static price optimization; each (IPk) is a multiple-choice-knapsack-like integer program)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+              "evidence_type": "quote",
+              "evidence": "is very similar to the multiple-choice knapsack problem (MCKP)",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other: multiproduct price selection with reference-price coupling (multiple-choice-knapsack-like IP)",
+              "evidence_type": "quote",
+              "evidence": "The objective of the price optimization problem is to select a price from M for each style in order to maximize the revenue earned from these styles in their first exposure.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 9,
+              "section": "3",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program)",
+              "evidence_type": "quote",
+              "evidence": "We then formulate a price optimization model to maximize revenue from first exposure styles, using demand predictions from the regression trees as inputs.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real instance",
+              "voted": true
+            },
+            "2": {
+              "value": "real instance",
+              "voted": true
+            },
+            "3": {
+              "value": "real instance",
+              "voted": true
+            },
+            "4": {
+              "value": "real instance",
+              "voted": true
+            },
+            "5": {
+              "value": "real instance",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real instance",
+              "evidence_type": "quote",
+              "evidence": "To maintain its market position as the low-cost provider of fashion products, Rue La La provided us a minimum discount percentage off MSRP for each department, which is an upper bound on the style’s price.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 11,
+              "section": "4.1",
+              "note": "The lower bound is the legacy price p_L. The sets of competing styles are Rue La La's actual {event, subclass} combinations.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        }
+      },
+      "generator_block": null,
+      "note": "[run 1] Includes the §4.2.4 back-of-the-envelope subset analysis (styles predicted to sell out), as frozen. [run 2] Includes the §4.2.4 forecast-only back-of-the-envelope subset analysis (11.0%, 30% share). [run 3] Table 7. The §4.2.4 sell-out subset analysis is folded in, per pass 1. [run 4] The §4.2.4 forecast-only back-of-the-envelope analysis is folded in here, per the frozen record. [run 5] Table 7 is reported by legacy-price category A–E plus Overall. The §4.2.4 sell-out-subset analysis is folded in, as the frozen record does."
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+              "voted": true
+            },
+            "2": {
+              "value": "demand (and inventory-constrained sales) of first exposure styles, used as input to the price optimization",
+              "voted": true
+            },
+            "3": {
+              "value": "demand, converted to inventory-constrained sales, of each first exposure style at each candidate price and competing-price sum",
+              "voted": true
+            },
+            "4": {
+              "value": "demand (converted to inventory-constrained sales) of each first exposure style, as a function of its price and the sum of competing styles' prices",
+              "voted": true
+            },
+            "5": {
+              "value": "demand (and, via inventory constraints, sales) of new first exposure styles",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "demand of future first exposure styles (û_i); converted to inventory-constrained sales d̂_i via size curves",
+              "evidence_type": "quote",
+              "evidence": "build a regression model for each department that predicts demand of future first exposure styles",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 6,
+              "section": "2.3",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "demand (and inventory-constrained sales) of first exposure styles, used as input to the price optimization",
+              "evidence_type": "quote",
+              "evidence": "Our approach is twofold and begins with developing a demand prediction model for first exposure items; we then use this demand prediction data as input into a price optimization model to maximize revenue.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "demand, converted to inventory-constrained sales, of each first exposure style at each candidate price and competing-price sum",
+              "evidence_type": "quote",
+              "evidence": "To tackle this challenge, we use machine learning techniques to estimate historical lost sales and predict future demand of new products.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 1,
+              "section": "Abstract",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "2": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "3": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "4": {
+              "value": "objective coefficients",
+              "voted": true
+            },
+            "5": {
+              "value": "objective coefficients",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "objective coefficients",
+              "evidence_type": "quote",
+              "evidence": "in the objective with its forecast from our demand prediction model described in §2",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "objective coefficients",
+              "evidence_type": "equation",
+              "evidence": "We can write the following integer program, (IPk): :: max Σ_{i∈N} Σ_{j∈M} p_j E[D_{i,j,k} | p_j, k] x_{i,j} s.t. Σ_j x_{i,j} = 1 ∀i; Σ_i Σ_j p_j x_{i,j} = k; x_{i,j} ∈ {0,1}",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "objective_in_prediction": {
+          "value": "not affine",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "not affine",
+              "voted": true
+            },
+            "2": {
+              "value": "not affine",
+              "voted": true
+            },
+            "3": {
+              "value": "affine",
+              "voted": true
+            },
+            "4": {
+              "value": "not affine",
+              "voted": true
+            },
+            "5": {
+              "value": "not affine",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "not affine",
+              "evidence_type": "equation",
+              "evidence": "Sales for each size of a style is therefore constrained by inventory and is defined as :: d_is = min{C_is, u_is}; objective max Σ_i Σ_j p_j D̃_{i,j,k} x_{i,j} with D̃ = Σ_s min{C_is, û_i q_(t(i),s)}",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 5,
+              "section": "2",
+              "note": "Same reasoning as E1.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "affine",
+              "evidence_type": "equation",
+              "evidence": "We can write the following integer program, (IPk): :: objective linear in sales forecast D~_{i,j,k} for fixed x",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "note": "See judgment_calls on the distinction between sales and demand.",
+              "runs": [
+                3
+              ],
+              "role": "dissent"
+            }
+          ]
+        },
+        "setting": {
+          "value": "offline",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "offline",
+              "voted": true
+            },
+            "2": {
+              "value": "offline",
+              "voted": true
+            },
+            "3": {
+              "value": "offline",
+              "voted": true
+            },
+            "4": {
+              "value": "offline",
+              "voted": true
+            },
+            "5": {
+              "value": "offline",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "offline",
+              "evidence_type": "quote",
+              "evidence": "a single-price model that maximizes revenue given the current landscape is appropriate.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 4,
+              "section": "1.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "data_provenance": {
+          "value": "real",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real",
+              "voted": true
+            },
+            "2": {
+              "value": "real",
+              "voted": true
+            },
+            "3": {
+              "value": "real",
+              "voted": true
+            },
+            "4": {
+              "value": "real",
+              "voted": true
+            },
+            "5": {
+              "value": "real",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "2": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "3": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "4": {
+              "value": "stochastic",
+              "voted": true
+            },
+            "5": {
+              "value": "stochastic",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); examined §2 and §4.2: real customer sales, with no statement that sales are a fixed function of the features.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); field-experiment sales data, no determinism statement found.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "stochastic",
+              "evidence_type": "adjudication",
+              "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10); live field-experiment sales, no determinism statement found.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "none",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "none",
+              "voted": true
+            },
+            "2": {
+              "value": "none",
+              "voted": true
+            },
+            "3": {
+              "value": "none",
+              "voted": true
+            },
+            "4": {
+              "value": "none",
+              "voted": true
+            },
+            "5": {
+              "value": "none",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "the metric we used in our test is the “percent of available revenue earned,”",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "Achieved revenue normalized by the legacy-price available revenue. No optimum or oracle is involved.",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "none",
+              "evidence_type": "quote",
+              "evidence": "We define “available revenue” as the revenue that Rue La La could have earned if they had used the legacy price",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "Achieved revenue is normalized by legacy-price full-sell-through revenue. No optimal decision is involved.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "denominator": {
+          "value": "reference policy's cost",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "2": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "3": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "4": {
+              "value": "reference policy's cost",
+              "voted": true
+            },
+            "5": {
+              "value": "reference policy's cost",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "reference policy's cost",
+              "evidence_type": "quote",
+              "evidence": "as the revenue that Rue La La could have earned if they had used the legacy price",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "The denominator is p_L C_i: legacy price times full inventory. This is the legacy policy's revenue ceiling, not its attained revenue. See judgment_calls.",
+              "runs": [
+                1,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "reference policy's cost",
+              "evidence_type": "equation",
+              "evidence": "the metric we used in our test is the “percent of available revenue earned,” which we define as :: p* d_i / (p_L C_i)",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "The denominator p_L C_i is the revenue the legacy price would earn if all inventory sold ('available revenue'). It is not the legacy policy's realized revenue. See judgment_calls.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "ref_policy": {
+          "value": "other: legacy price p_L applied to full inventory C_i (available revenue)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other: legacy price p_L applied to full inventory C_i (available revenue)",
+              "voted": true
+            },
+            "2": {
+              "value": "other: legacy price applied to full inventory (available revenue p_L C_i)",
+              "voted": true
+            },
+            "3": {
+              "value": "other: legacy pricing at full sell-through (p_L C_i)",
+              "voted": true
+            },
+            "4": {
+              "value": "other: legacy pricing at full sell-through (p_L × inventory C_i)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (legacy price p_L applied to full inventory C_i: 'available revenue')",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other: legacy price p_L applied to full inventory C_i (available revenue)",
+              "evidence_type": "quote",
+              "evidence": "as the revenue that Rue La La could have earned if they had used the legacy price",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other: legacy price applied to full inventory (available revenue p_L C_i)",
+              "evidence_type": "quote",
+              "evidence": "For styles in a control group, we did not accept the model recommended price increases and kept the legacy price (pL).",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2.1",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "other: legacy pricing at full sell-through (p_L C_i)",
+              "evidence_type": "quote",
+              "evidence": "Rue La La typically applies a fixed percentage markup on cost for each of its styles and compares this to competitors’ pricing of identical styles on the day of the event;",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 4,
+              "section": "1.2",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "aggregation": {
+          "value": "mean of ratios",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "2": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "3": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "4": {
+              "value": "mean of ratios",
+              "voted": true
+            },
+            "5": {
+              "value": "mean of ratios",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "mean of ratios",
+              "evidence_type": "quote",
+              "evidence": "is simply the median of all possible differences between a response in the treatment group and a response in the control group.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "The per-style ratio p*d_i/(p_L C_i) is summarized by the Hodges–Lehmann shift, i.e. the median of pairwise treatment−control differences. This is not exactly in the vocabulary.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "metric_definition": {
+          "value": "formula",
+          "agreement": "majority",
+          "run_values": {
+            "1": {
+              "value": "words only, exact",
+              "voted": true
+            },
+            "2": {
+              "value": "formula",
+              "voted": true
+            },
+            "3": {
+              "value": "formula",
+              "voted": true
+            },
+            "4": {
+              "value": "formula",
+              "voted": true
+            },
+            "5": {
+              "value": "words only, exact",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "words only, exact",
+              "evidence_type": "quote",
+              "evidence": "the metric we used in our test is the “percent of available revenue earned,”",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "The definition p* d_i / p_L C_i follows inline. The Hodges–Lehmann estimator and the Rice (2006) confidence-interval procedure are described on the same page.",
+              "runs": [
+                1
+              ],
+              "role": "dissent"
+            },
+            {
+              "value": "formula",
+              "evidence_type": "equation",
+              "evidence": "the metric we used in our test is the “percent of available revenue earned,” which we define as :: p* d_i / (p_L C_i); reported quantity HLΔ = median over (treatment, control) pairs of the difference",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "definition_cited_source": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "reference_solution": {
+          "value": null,
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": null,
+              "voted": true
+            },
+            "2": {
+              "value": null,
+              "voted": true
+            },
+            "3": {
+              "value": null,
+              "voted": true
+            },
+            "4": {
+              "value": null,
+              "voted": true
+            },
+            "5": {
+              "value": null,
+              "voted": true
+            }
+          },
+          "evidence": []
+        },
+        "optimization_sense": {
+          "value": "maximize",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "maximize",
+              "voted": true
+            },
+            "2": {
+              "value": "maximize",
+              "voted": true
+            },
+            "3": {
+              "value": "maximize",
+              "voted": true
+            },
+            "4": {
+              "value": "maximize",
+              "voted": true
+            },
+            "5": {
+              "value": "maximize",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "maximize",
+              "evidence_type": "quote",
+              "evidence": "We then formulate a price optimization model to maximize revenue from first exposure styles, using demand predictions from the regression trees as inputs.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "summary_over_replications": {
+          "value": "single run",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "single run",
+              "voted": true
+            },
+            "2": {
+              "value": "single run",
+              "voted": true
+            },
+            "3": {
+              "value": "single run",
+              "voted": true
+            },
+            "4": {
+              "value": "single run",
+              "voted": true
+            },
+            "5": {
+              "value": "single run",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "single run",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                1,
+                2
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "single run",
+              "evidence_type": "quote",
+              "evidence": "Over the course of five months, we identified a test set of approximately 1,300 {event, subclass} combinations (i.e., sets of competing styles)",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2.1",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "Notice that the maximum percent of available revenue earned for a style in the control group is 100%",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 15,
+              "section": "4.2.1",
+              "note": "Revenue and available revenue are nonnegative.",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        }
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "no",
+              "voted": true
+            },
+            "2": {
+              "value": "no",
+              "voted": true
+            },
+            "3": {
+              "value": "no",
+              "voted": true
+            },
+            "4": {
+              "value": "no",
+              "voted": true
+            },
+            "5": {
+              "value": "no",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "no",
+              "evidence_type": "quote",
+              "evidence": "Instead, we developed and conducted a field experiment that took place from January through May of 2014 and satisfied Rue La La’s business constraints.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "note": "Real field data; there is no generator.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "no",
+              "evidence_type": "adjudication",
+              "evidence": "real field-experiment data; no data-generating process exists to specify",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 13,
+              "section": "4.2",
+              "runs": [
+                2,
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "results_reported_as": {
+          "value": "table",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "table",
+              "voted": true
+            },
+            "2": {
+              "value": "table",
+              "voted": true
+            },
+            "3": {
+              "value": "table",
+              "voted": true
+            },
+            "4": {
+              "value": "table",
+              "voted": true
+            },
+            "5": {
+              "value": "table",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "table",
+              "evidence_type": "quote",
+              "evidence": "Estimate of Additive Increase in Percent of Available",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 16,
+              "section": "4.2.3",
+              "runs": [
+                1,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "table",
+              "evidence_type": "quote",
+              "evidence": "along with a 90% and 95% confidence interval of the estimate.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 16,
+              "section": "4.2.3",
+              "note": "Table 6. Its first CI column header reads '95%' but the text identifies it as the 90% interval.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "reported_precision": {
+          "value": "0.1",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "0.1",
+              "voted": true
+            },
+            "2": {
+              "value": "0.1",
+              "voted": true
+            },
+            "3": {
+              "value": "0.1",
+              "voted": true
+            },
+            "4": {
+              "value": "0.1",
+              "voted": true
+            },
+            "5": {
+              "value": "0.1",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "[2.7, 31.7] [0.0, 37.0]",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 16,
+              "section": "4.2.3",
+              "note": "Table 6's middle column header is misprinted as '95% confidence interval'. The text says the columns are the 90% and 95% intervals.",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "The estimated increase in Category E is particularly high at 14.9%",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 16,
+              "section": "4.2.3",
+              "note": "Table 6 values are given to one decimal.",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "0.1",
+              "evidence_type": "quote",
+              "evidence": "[1.4, 6.3] [0.7, 7.0]",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 16,
+              "section": "4.2.3",
+              "note": "Table 6, Overall row.",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "other named: lp_solve API (optimization) and R (regression trees)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "2": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "3": {
+              "value": "other named: lp_solve API (optimization) with R (regression trees)",
+              "voted": true
+            },
+            "4": {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "voted": true
+            },
+            "5": {
+              "value": "other named (lp_solve API; R for the regression trees)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other named: lp_solve API (optimization) and R (regression trees)",
+              "evidence_type": "quote",
+              "evidence": "this is implemented with the lp_solve API",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 12,
+              "section": "4.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        },
+        "problem_type": {
+          "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+              "voted": true
+            },
+            "2": {
+              "value": "other: multiproduct price selection with reference-price coupling (multiple-choice-knapsack-like IP)",
+              "voted": true
+            },
+            "3": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program)",
+              "voted": true
+            },
+            "4": {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program with an equality constraint on the sum of prices)",
+              "voted": true
+            },
+            "5": {
+              "value": "other (multiproduct static price optimization; multiple-choice-knapsack-like)",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like IP with equality constraint)",
+              "evidence_type": "quote",
+              "evidence": "is very similar to the multiple-choice knapsack problem (MCKP)",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 10,
+              "section": "3.1",
+              "runs": [
+                1
+              ],
+              "role": "majority",
+              "primary": true
+            },
+            {
+              "value": "other: multiproduct price selection with reference-price coupling (multiple-choice-knapsack-like IP)",
+              "evidence_type": "quote",
+              "evidence": "The objective of the price optimization problem is to select a price from M for each style in order to maximize the revenue earned from these styles in their first exposure.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 9,
+              "section": "3",
+              "runs": [
+                2
+              ],
+              "role": "majority"
+            },
+            {
+              "value": "other: multiproduct static price optimization (multiple-choice-knapsack-like integer program)",
+              "evidence_type": "quote",
+              "evidence": "We then formulate a price optimization model to maximize revenue from first exposure styles, using demand predictions from the regression trees as inputs.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 2,
+              "section": "1",
+              "runs": [
+                3
+              ],
+              "role": "majority"
+            }
+          ]
+        },
+        "problem_origin": {
+          "value": "real instance",
+          "agreement": "unanimous",
+          "run_values": {
+            "1": {
+              "value": "real instance",
+              "voted": true
+            },
+            "2": {
+              "value": "real instance",
+              "voted": true
+            },
+            "3": {
+              "value": "real instance",
+              "voted": true
+            },
+            "4": {
+              "value": "real instance",
+              "voted": true
+            },
+            "5": {
+              "value": "real instance",
+              "voted": true
+            }
+          },
+          "evidence": [
+            {
+              "value": "real instance",
+              "evidence_type": "quote",
+              "evidence": "To maintain its market position as the low-cost provider of fashion products, Rue La La provided us a minimum discount percentage off MSRP for each department, which is an upper bound on the style’s price.",
+              "pdf_file": "SF0100_main.pdf",
+              "page": 11,
+              "section": "4.1",
+              "runs": [
+                1,
+                2,
+                3
+              ],
+              "role": "majority",
+              "primary": true
+            }
+          ]
+        }
+      },
+      "generator_block": null,
+      "note": "[run 3] Table 6. [run 5] Table 6 reports the HL additive shift by category A–E plus Overall."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "other",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "other",
+          "2": "other",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "Category",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "Category",
+            "voted": true
+          },
+          "2": {
+            "value": "Category",
+            "voted": true
+          },
+          "3": {
+            "value": "Category",
+            "voted": true
+          },
+          "4": {
+            "value": "Category",
+            "voted": true
+          },
+          "5": {
+            "value": "Category",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "Category",
+            "evidence_type": "quote",
+            "evidence": "Thus we created five categories based on the legacy price of the style",
+            "pdf_file": "SF0100_main.pdf",
+            "page": 13,
+            "section": "4.2.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S1",
+          "2": "S1",
+          "3": "S1",
+          "4": "S1",
+          "5": "S1"
+        }
+      }
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": {
+        "value": "method or hyperparameter",
+        "agreement": "majority",
+        "run_values": {
+          "1": "method or hyperparameter",
+          "3": "method or hyperparameter",
+          "4": "method or hyperparameter",
+          "5": "method or hyperparameter"
+        }
+      },
+      "parameter_quote": {
+        "value": "methods",
+        "agreement": "majority",
+        "run_values": {
+          "1": {
+            "value": "methods",
+            "voted": true
+          },
+          "3": {
+            "value": "methods",
+            "voted": true
+          },
+          "4": {
+            "value": "methods",
+            "voted": true
+          },
+          "5": {
+            "value": "methods",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "methods",
+            "evidence_type": "quote",
+            "evidence": "What would be the estimated impact of only using demand forecasting as opposed to integrating forecasting with price optimization?",
+            "pdf_file": "SF0100_main.pdf",
+            "page": 17,
+            "section": "4.2.4",
+            "runs": [
+              1
+            ],
+            "role": "majority",
+            "primary": true
+          },
+          {
+            "value": "methods",
+            "evidence_type": "quote",
+            "evidence": "Consider the setting where Rue La La has access to style-level demand forecasts identical to those described in §2 for the case when all prices are set to pL.",
+            "pdf_file": "SF0100_main.pdf",
+            "page": 17,
+            "section": "4.2.4",
+            "runs": [
+              3
+            ],
+            "role": "majority"
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "majority",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "no",
+        "agreement": "majority",
+        "run_values": {
+          "1": "no",
+          "3": "no",
+          "4": "no",
+          "5": "no"
+        }
+      },
+      "alignment": {
+        "agreement": "majority",
+        "run_sweep_ids": {
+          "1": "S3",
+          "3": "S3",
+          "4": "S3",
+          "5": "S3"
+        }
+      }
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": {
+        "value": "other",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "other",
+          "2": "other",
+          "3": "other",
+          "4": "other",
+          "5": "other"
+        }
+      },
+      "parameter_quote": {
+        "value": "Category",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": "Category",
+            "voted": true
+          },
+          "2": {
+            "value": "Category",
+            "voted": true
+          },
+          "3": {
+            "value": "Category",
+            "voted": true
+          },
+          "4": {
+            "value": "Category",
+            "voted": true
+          },
+          "5": {
+            "value": "Category",
+            "voted": true
+          }
+        },
+        "evidence": [
+          {
+            "value": "Category",
+            "evidence_type": "quote",
+            "evidence": "Thus we created five categories based on the legacy price of the style",
+            "pdf_file": "SF0100_main.pdf",
+            "page": 13,
+            "section": "4.2.1",
+            "runs": [
+              1,
+              2,
+              3
+            ],
+            "role": "majority",
+            "primary": true
+          }
+        ]
+      },
+      "authors_describe_as": {
+        "value": null,
+        "agreement": "unanimous",
+        "run_values": {
+          "1": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "2": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "3": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "4": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          },
+          "5": {
+            "value": null,
+            "voted": false,
+            "why": "parent value differs"
+          }
+        },
+        "evidence": []
+      },
+      "presented": {
+        "value": "yes",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "yes",
+          "2": "yes",
+          "3": "yes",
+          "4": "yes",
+          "5": "yes"
+        }
+      },
+      "alignment": {
+        "agreement": "unanimous",
+        "run_sweep_ids": {
+          "1": "S2",
+          "2": "S2",
+          "3": "S2",
+          "4": "S2",
+          "5": "S2"
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 1,
+      "section": "Abstract",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": null,
+      "run_pointers": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "run_links": {
+        "1": null,
+        "2": [],
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+          "start": 2168,
+          "end": 2312
+        },
+        "2": {
+          "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+          "start": 2168,
+          "end": 2312
+        },
+        "3": {
+          "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+          "start": 2168,
+          "end": 2312
+        },
+        "4": {
+          "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+          "start": 2168,
+          "end": 2312
+        },
+        "5": {
+          "quote": "Finally, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%].",
+          "start": 2168,
+          "end": 2312
+        }
+      }
+    },
+    {
+      "claim_id": "C2",
+      "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 3,
+      "section": "1",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ],
+        "d1": [
+          2
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": null,
+      "run_pointers": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "run_links": {
+        "1": null,
+        "2": [],
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+          "start": 476,
+          "end": 667
+        },
+        "2": {
+          "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+          "start": 476,
+          "end": 667
+        },
+        "3": {
+          "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+          "start": 476,
+          "end": 667
+        },
+        "4": {
+          "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+          "start": 476,
+          "end": 667
+        },
+        "5": {
+          "quote": "Furthermore, we estimate an increase in revenue of the test group by approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], significantly impacting their bottom line.",
+          "start": 476,
+          "end": 667
+        }
+      }
+    },
+    {
+      "claim_id": "C3",
+      "quote": "In the rest of this paper, we show that applying machine learning and optimization techniques to these initial pricing decisions—while maintaining Rue La La’s value proposition—can have a substantial financial impact on the company.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 4,
+      "section": "1.2",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": null,
+      "run_pointers": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "run_links": {
+        "1": null,
+        "2": [],
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "In the rest of this paper, we show that applying machine learning and optimization techniques to these initial pricing decisions—while maintaining Rue La La’s value proposition—can have a substantial financial impact on the company.",
+          "start": 5729,
+          "end": 5961
+        },
+        "2": {
+          "quote": "these initial pricing decisions—while maintaining Rue La La’s value proposition—can have a substantial financial impact on the company.",
+          "start": 5826,
+          "end": 5961
+        },
+        "3": {
+          "quote": "these initial pricing decisions—while maintaining Rue La La’s value proposition—can have a substantial financial impact on the company.",
+          "start": 5826,
+          "end": 5961
+        },
+        "4": {
+          "quote": "these initial pricing decisions—while maintaining Rue La La’s value proposition—can have a substantial financial impact on the company.",
+          "start": 5826,
+          "end": 5961
+        },
+        "5": {
+          "quote": "can have a substantial financial impact on the company.",
+          "start": 5906,
+          "end": 5961
+        }
+      },
+      "note": "[run 1] Qualitative size ('substantial') of the gain over legacy pricing. [run 3] The gap over legacy pricing is given a qualitative size ('substantial'). [run 4] Qualitative size ('substantial') of the gain over legacy pricing. [run 5] The full sentence begins 'In the rest of this paper, we show that applying machine learning and optimization techniques...'. The quote is shortened to avoid a hyphenated line break. The claim is a qualitative size of the tool's gain over legacy pricing."
+    },
+    {
+      "claim_id": "C4",
+      "quote": "In §4.2, we present the design and results of a field experiment that show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 11,
+      "section": "4",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "majority",
+        "run_values": {
+          "1": "distal",
+          "2": "proximal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": "In §4.2",
+      "links": null,
+      "run_pointers": {
+        "1": "In §4.2",
+        "2": null,
+        "3": "In §4.2",
+        "4": "In §4.2",
+        "5": "In §4.2"
+      },
+      "run_links": {
+        "1": null,
+        "2": [
+          "E1"
+        ],
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "In §4.2, we present the design and results of a field experiment that show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+          "start": 4009,
+          "end": 4282
+        },
+        "2": {
+          "quote": "In §4.2, we present the design and results of a field experiment that show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7%",
+          "start": 4009,
+          "end": 4178
+        },
+        "3": {
+          "quote": "we present the design and results of a field experiment that show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+          "start": 4018,
+          "end": 4282
+        },
+        "4": {
+          "quote": "show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7%",
+          "start": 4079,
+          "end": 4178
+        },
+        "5": {
+          "quote": "In §4.2, we present the design and results of a field experiment that show an expected increase in first exposure styles’ revenue in the test group of approximately 9.7%",
+          "start": 4009,
+          "end": 4178
+        }
+      },
+      "note": "[run 1] This is the roadmap paragraph opening §4, not text beside the results, so it is treated as distal. See judgment_calls. [run 2] Section-4 preview of the results, located in the results section. [run 3] Section 4 roadmap paragraph, not beside the results. See judgment_calls. [run 4] This is the roadmap paragraph opening §4, not text beside the results, so it is treated as distal. [run 5] This is a roadmap paragraph at the start of §4, not beside the results. See judgment_calls."
+    },
+    {
+      "claim_id": "C5",
+      "quote": "means that raising prices has actually decreased the percent of available",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 16,
+      "section": "4.2.3",
+      "claim_type": "unknown",
+      "agreement": "unsettled",
+      "type_votes": {
+        "d1": [
+          2
+        ],
+        "a": [
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "majority",
+        "run_values": {
+          "2": "proximal",
+          "3": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "further_runs_used": true,
+      "links": [],
+      "sweep_links": [],
+      "run_quotes": {
+        "2": {
+          "quote": "means that raising prices has actually decreased the percent of available",
+          "start": 4012,
+          "end": 4085
+        },
+        "3": {
+          "quote": "means that raising prices has actually decreased the percent of available",
+          "start": 4012,
+          "end": 4085
+        }
+      },
+      "note": "[run 2] Full sentence: 'For Category A, HLΔ < 0 means that raising prices has actually decreased the percent of available revenue earned.' The quote is truncated before the hyphenated line break. [run 3] The sentence reads 'For Category A, HLΔ < 0 means ...'. It is quoted partially to avoid garbled symbols and a hyphenated line break. It contrasts the lowest price point with Categories B–E."
+    },
+    {
+      "claim_id": "C6",
+      "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 16,
+      "section": "4.2.3",
+      "claim_type": "a",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ],
+        "a": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": "legacy-price category (A–E)",
+      "pointer": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S3"
+      ],
+      "run_quotes": {
+        "1": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "2": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "3": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "4": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "5": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        }
+      }
+    },
+    {
+      "claim_id": "C7",
+      "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 16,
+      "section": "4.2.3",
+      "claim_type": "d1",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d1": [
+          1,
+          2,
+          3
+        ],
+        "a": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "2": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "3": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "4": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        },
+        "5": {
+          "quote": "The estimated increase in Category E is particularly high at 14.9%, although with less data in this category relative to the other categories, the confidence interval’s width is larger.",
+          "start": 4708,
+          "end": 4893
+        }
+      },
+      "note": "[run 4] 14.9% is an additive (difference) increase in percent of available revenue earned."
+    },
+    {
+      "claim_id": "C8",
+      "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 17,
+      "section": "4.2.3",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+          "start": 3547,
+          "end": 3656
+        },
+        "2": {
+          "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+          "start": 3547,
+          "end": 3656
+        },
+        "3": {
+          "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+          "start": 3547,
+          "end": 3656
+        },
+        "4": {
+          "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+          "start": 3547,
+          "end": 3656
+        },
+        "5": {
+          "quote": "For Categories B, C, and D, we expect approximately an 11%–14% increase in revenue because of raising prices.",
+          "start": 3547,
+          "end": 3656
+        }
+      }
+    },
+    {
+      "claim_id": "C9",
+      "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 17,
+      "section": "4.2.3",
+      "claim_type": "a",
+      "agreement": "unanimous",
+      "type_votes": {
+        "a": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": "legacy-price category (A–E)",
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "run_quotes": {
+        "1": {
+          "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+          "start": 3657,
+          "end": 3762
+        },
+        "2": {
+          "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+          "start": 3657,
+          "end": 3762
+        },
+        "3": {
+          "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+          "start": 3657,
+          "end": 3762
+        },
+        "4": {
+          "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+          "start": 3657,
+          "end": 3762
+        },
+        "5": {
+          "quote": "Category E shows the largest percent increase in revenue, although the confidence interval is much wider.",
+          "start": 3657,
+          "end": 3762
+        }
+      }
+    },
+    {
+      "claim_id": "C10",
+      "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 17,
+      "section": "4.2.3",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+          "start": 3763,
+          "end": 3941
+        },
+        "2": {
+          "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+          "start": 3763,
+          "end": 3941
+        },
+        "3": {
+          "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+          "start": 3763,
+          "end": 3941
+        },
+        "4": {
+          "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+          "start": 3763,
+          "end": 3941
+        },
+        "5": {
+          "quote": "Overall, in our field experiment, we estimate a 9.7% increase in revenue with an associated 90% confidence interval of [2.3%, 17.8%] from using the model’s price recommendations.",
+          "start": 3763,
+          "end": 3941
+        }
+      }
+    },
+    {
+      "claim_id": "C11",
+      "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%].",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 18,
+      "section": "4.2.4",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%].",
+          "start": 905,
+          "end": 1078
+        },
+        "2": {
+          "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%].",
+          "start": 905,
+          "end": 1078
+        },
+        "3": {
+          "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%].",
+          "start": 905,
+          "end": 1078
+        },
+        "4": {
+          "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%]",
+          "start": 905,
+          "end": 1077
+        },
+        "5": {
+          "quote": "we estimated that raising prices on this subset of styles resulted in approximately an 11.0% increase in revenue with an associated 90% confidence interval of [2.7%, 16.7%].",
+          "start": 905,
+          "end": 1078
+        }
+      },
+      "note": "[run 3] Restricted to the subset of styles predicted to sell out."
+    },
+    {
+      "claim_id": "C12",
+      "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 18,
+      "section": "4.2.4",
+      "claim_type": "e",
+      "agreement": "unanimous",
+      "type_votes": {
+        "e": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+          "start": 1410,
+          "end": 1549
+        },
+        "2": {
+          "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+          "start": 1410,
+          "end": 1549
+        },
+        "3": {
+          "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+          "start": 1410,
+          "end": 1549
+        },
+        "4": {
+          "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+          "start": 1410,
+          "end": 1549
+        },
+        "5": {
+          "quote": "In other words, we expect that Rue La La could have achieved approximately 30% of the model’s benefit simply by using our demand forecasts.",
+          "start": 1410,
+          "end": 1549
+        }
+      },
+      "note": "[run 1] Share of the tool's revenue gain over legacy pricing that the forecast-only policy captures. [run 5] This is the share of the tool's absolute revenue gain captured by a forecast-only policy."
+    },
+    {
+      "claim_id": "C13",
+      "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 18,
+      "section": "4.2.4",
+      "claim_type": "e",
+      "agreement": "unanimous",
+      "type_votes": {
+        "e": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "proximal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "proximal",
+          "2": "proximal",
+          "3": "proximal",
+          "4": "proximal",
+          "5": "proximal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+          "start": 2563,
+          "end": 2716
+        },
+        "2": {
+          "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+          "start": 2563,
+          "end": 2716
+        },
+        "3": {
+          "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+          "start": 2563,
+          "end": 2716
+        },
+        "4": {
+          "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+          "start": 2563,
+          "end": 2716
+        },
+        "5": {
+          "quote": "it suggests that a majority of the benefit of the pricing decision support tool comes from the integration of demand forecasting with price optimization.",
+          "start": 2563,
+          "end": 2716
+        }
+      }
+    },
+    {
+      "claim_id": "C14",
+      "quote": "We conducted a field experiment to evaluate our pricing decision support tool and showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 18,
+      "section": "5",
+      "claim_type": "d2",
+      "agreement": "unanimous",
+      "type_votes": {
+        "d2": [
+          1,
+          2,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "unanimous",
+        "run_values": {
+          "1": "distal",
+          "2": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": null,
+      "run_pointers": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "run_links": {
+        "1": null,
+        "2": [],
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "We conducted a field experiment to evaluate our pricing decision support tool and showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+          "start": 3509,
+          "end": 3796
+        },
+        "2": {
+          "quote": "showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%]",
+          "start": 3591,
+          "end": 3752
+        },
+        "3": {
+          "quote": "We conducted a field experiment to evaluate our pricing decision support tool and showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+          "start": 3509,
+          "end": 3796
+        },
+        "4": {
+          "quote": "showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%], while minimally impacting aggregate sales.",
+          "start": 3591,
+          "end": 3796
+        },
+        "5": {
+          "quote": "showed an expected increase in first exposure styles’ revenue in the test group of approximately 9.7% with an associated 90% confidence interval of [2.3%, 17.8%]",
+          "start": 3591,
+          "end": 3752
+        }
+      }
+    },
+    {
+      "claim_id": "C15",
+      "quote": "Another key takeaway is that we showed how combining machine learning and optimization techniques into a pricing decision support tool has made a substantial financial impact on Rue La La’s business.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 18,
+      "section": "5",
+      "claim_type": "d1",
+      "agreement": "majority",
+      "type_votes": {
+        "d1": [
+          1,
+          3
+        ]
+      },
+      "location": {
+        "value": "distal",
+        "agreement": "majority",
+        "run_values": {
+          "1": "distal",
+          "3": "distal",
+          "4": "distal",
+          "5": "distal"
+        }
+      },
+      "interpreted": null,
+      "axis": null,
+      "pointer": null,
+      "links": null,
+      "run_pointers": {
+        "1": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "run_links": {
+        "1": null,
+        "3": [],
+        "4": null,
+        "5": null
+      },
+      "sweep_links": null,
+      "run_quotes": {
+        "1": {
+          "quote": "Another key takeaway is that we showed how combining machine learning and optimization techniques into a pricing decision support tool has made a substantial financial impact on Rue La La’s business.",
+          "start": 4707,
+          "end": 4906
+        },
+        "3": {
+          "quote": "into a pricing decision support tool has made a substantial financial impact on Rue La La’s business.",
+          "start": 4805,
+          "end": 4906
+        },
+        "4": {
+          "quote": "Another key takeaway is that we showed how combining machine learning and optimization techniques into a pricing decision support tool has made a substantial financial impact on Rue La La’s business.",
+          "start": 4707,
+          "end": 4906
+        },
+        "5": {
+          "quote": "financial impact on Rue La La’s business.",
+          "start": 4865,
+          "end": 4906
+        }
+      },
+      "note": "[run 5] The full sentence is 'Another key takeaway is that we showed how combining machine learning and optimization techniques into a pricing decision support tool has made a substantial financial impact on Rue La La’s business.' The quote is truncated because the line-break hyphenation ('com-bining', 'sub-stantial') may not match the extracted text."
+    }
+  ],
+  "single_run_claims": [
+    {
+      "quote": "the estimated percent of available revenue earned would increase to 57.1% with an associated 90% confidence interval of [51.6%, 63.7%].",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 16,
+      "section": "4.2.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "This is an illustrative reading of Category D's HLΔ = 7.1% additive shift, from a hypothetical 50% control level.",
+      "run": 1
+    },
+    {
+      "quote": "This suggests that raising prices according to the model’s recommendations increases the percent of available revenue earned for these categories.",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 16,
+      "section": "4.2.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Refers to Categories B–E. States the sign of the gap.",
+      "run": 2
+    },
+    {
+      "quote": "we expect that revenue will likely decrease",
+      "pdf_file": "SF0100_main.pdf",
+      "page": 17,
+      "section": "4.2.3",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Refers to Category A. The sentence begins 'For Cate-gory A' (hyphenated) and continues after Table 7: 'when prices are increased according to the model’s recommendations'.",
+      "run": 2
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "objective_in_prediction",
+      "readings": "(1) Affine: the IP objective Σ p_j D̃_{i,j,k} x_{i,j} is linear in the sales forecast D̃. (2) Not affine: the regression predicts demand û_i, and sales are Σ_s min{C_is, û_i q}, which is piecewise linear, like a newsvendor.",
+      "pages": "main pp. 5, 7, 10",
+      "lean": "Not affine. The predicted quantity is the regression's demand output, and the protocol's newsvendor example covers inventory-capped demand.",
+      "run": 1
+    },
+    {
+      "about": "aggregation for E1 and E2",
+      "readings": "E1 is the median over styles of per-style revenue ratios. E2 is the Hodges–Lehmann median of pairwise differences of per-style ratios. Neither median-based statistic is in the vocabulary, so the choice is between 'mean of ratios' (closest structurally) and 'unknown'.",
+      "pages": "main pp. 15, 17",
+      "lean": "mean of ratios, with notes recording that the statistic is a median.",
+      "run": 1
+    },
+    {
+      "about": "E2 denominator",
+      "readings": "p_L C_i is the revenue the legacy price would earn if all inventory sold. It could be classed as 'reference policy's cost' (legacy policy) or seen as a revenue ceiling that matches no listed value.",
+      "pages": "main p. 15",
+      "lean": "reference policy's cost, with ref_policy = other (legacy price × full inventory).",
+      "run": 1
+    },
+    {
+      "about": "Category A–E as a sweep axis",
+      "readings": "Categories are subgroups of test styles by legacy price. This could be 'problem instance or size' or 'other'.",
+      "pages": "main p. 13; Tables 6–7",
+      "lean": "other (legacy-price category). It is a partition of the observed styles, not a varied instance parameter.",
+      "run": 1
+    },
+    {
+      "about": "Location of the §4 opening 9.7% sentence",
+      "readings": "It sits inside the results section (proximal), but it is a roadmap preview that points to §4.2 (distal).",
+      "pages": "main p. 11",
+      "lean": "distal, with pointer 'In §4.2'.",
+      "run": 1
+    },
+    {
+      "about": "Excluded sell-through statements",
+      "readings": "Claims about sell-through (Wilcoxon test, Table 5; abstract 'sales does not decrease') read results through sell-through, which is not a frozen experiment's metric. They were not recorded. Directional-only statements such as Category A revenue 'will likely decrease' and 'HLΔ > 0' significance statements were also treated as rankings or significance with no size.",
+      "pages": "main pp. 1, 16, 17",
+      "lean": "Exclude.",
+      "run": 1
+    },
+    {
+      "about": "frozen metric_type regret-style",
+      "readings": "Both metrics are normalized achieved-revenue comparisons against the legacy policy with no oracle. 'Regret-style' fits as 'objective value, possibly normalized'.",
+      "pages": "main pp. 15, 17",
+      "lean": "Keep the frozen value.",
+      "run": 1
+    },
+    {
+      "about": "objective_in_prediction",
+      "readings": "(1) Affine: the IP objective Σ p_j D̃ x is linear in the sales forecast D̃. (2) Not affine: the regression trees predict demand û, and the forecast entering the objective is min{C_is, û_i q} summed over sizes, which is piecewise linear in the predicted demand (the newsvendor-like case in the protocol).",
+      "pages": "main p.5, p.7, p.10",
+      "lean": "not affine, because the learned model's output is demand and inventory truncation is applied before it enters the objective",
+      "run": 2
+    },
+    {
+      "about": "aggregation for E1 and E2",
+      "readings": "E1 is the median of per-style ratios. E2 is the Hodges-Lehmann median of pairwise differences of per-style ratios. Neither 'mean' nor 'mean of ratios' is exact.",
+      "pages": "main p.15, p.17",
+      "lean": "mean of ratios, as the nearest closed-list value (per-instance ratio, then aggregated)",
+      "run": 2
+    },
+    {
+      "about": "E2 denominator",
+      "readings": "p_L C_i is the full-sell-through legacy revenue ('available revenue'). It could be read as 'reference policy's cost', or as an instance-specific normalizer akin to an upper bound on legacy revenue.",
+      "pages": "main p.15",
+      "lean": "reference policy's cost with ref_policy = other",
+      "run": 2
+    },
+    {
+      "about": "experiment enumeration",
+      "readings": "The sell-through Wilcoxon tests (Table 5) and the supplement's demand prediction accuracy comparisons (Figures 4–6) are not in the frozen list. They are not decision metrics (sell-through) or are prediction metrics, so related abstract claims about sales not decreasing were not recorded.",
+      "pages": "main p.16; supp p.4–6",
+      "lean": "keep the frozen list",
+      "run": 2
+    },
+    {
+      "about": "§4.2.4 forecast-only claims typed as (e)",
+      "readings": "'30% of the model’s benefit' is a captured share of the tool's improvement (e). Alternatively it could be read as a d2 comparison between forecast-only and the full tool.",
+      "pages": "main p.18",
+      "lean": "e",
+      "run": 2
+    },
+    {
+      "about": "objective_in_prediction",
+      "readings": "(i) Affine: the IP objective Σ p_j D~ x is linear in the sales forecast D~ that the optimizer receives. (ii) Not affine: the model predicts demand u, and sales = min{C, u} is piecewise linear, as in a newsvendor.",
+      "pages": "main p. 7 (Figure 7), p. 10",
+      "lean": "Affine. Inventory capping happens before the forecast enters the optimizer, which only sees the sales forecast.",
+      "run": 3
+    },
+    {
+      "about": "E2 denominator",
+      "readings": "p_L C_i is the legacy policy's full-sell-through revenue. It could be 'reference policy's cost', since it is a legacy-price revenue. Alternatively no listed value fits exactly, because it is an upper bound and not the realized legacy revenue.",
+      "pages": "main p. 15",
+      "lean": "reference policy's cost, with ref_policy = other, plus a note.",
+      "run": 3
+    },
+    {
+      "about": "aggregation for E1 and E2",
+      "readings": "E1 is the median of per-style ratios. E2 is the Hodges-Lehmann median of pairwise differences of per-style ratios. Neither is literally 'mean of ratios'; 'unknown' would be the alternative.",
+      "pages": "main pp. 15, 17",
+      "lean": "mean of ratios. Both are location statistics over per-instance ratios, and the notes record the median.",
+      "run": 3
+    },
+    {
+      "about": "sweep axis for Categories A–E",
+      "readings": "This could be 'problem instance or size', since categories are subsets of instances, or 'other' (a price-point subgroup).",
+      "pages": "main p. 13",
+      "lean": "other (price-point category).",
+      "run": 3
+    },
+    {
+      "about": "location of the §4 roadmap claim (p. 11)",
+      "readings": "It sits in Section 4 'Implementation and Results', which suggests proximal. It is a roadmap paragraph pointing ahead to §4.2, away from the tables, which suggests distal.",
+      "pages": "main p. 11",
+      "lean": "Distal, with pointer 'In §4.2'.",
+      "run": 3
+    },
+    {
+      "about": "sell-through claims and Table 5",
+      "readings": "The abstract and §4.2.2 claim that sell-through does not decrease for medium- and high-price styles (Wilcoxon p-values, Table 5). Sell-through was not enumerated as an experiment in pass 1, and it is backed only by significance tests, so those sentences are not recorded. One could argue Table 5 should be its own experiment.",
+      "pages": "main pp. 1, 16",
+      "lean": "Keep the frozen list. No sell-through claims recorded.",
+      "run": 3
+    },
+    {
+      "about": "metric_type regret-style with no oracle",
+      "readings": "Both frozen metrics are revenue ratios against legacy pricing, not regrets against an optimum. The regret-style type fits under the 'objective value, possibly normalized' reading.",
+      "pages": "main pp. 15, 17",
+      "lean": "Accept the frozen value; oracle = none.",
+      "run": 3
+    },
+    {
+      "about": "Category D illustration on pp. 16–17",
+      "readings": "The worked examples (HLΔ = 7.1% raising 50% to 57.1%; $500 to $568.50) could be read as d1/d2 claims. They are explanations of how to read the tables.",
+      "pages": "main pp. 16–17",
+      "lean": "Not recorded as claims.",
+      "run": 3
+    },
+    {
+      "about": "objective_in_prediction",
+      "readings": "(i) Affine: the IP objective Σ p_j D̃_{i,j,k} x_{i,j} is linear in the sales forecast D̃ that the optimization consumes. (ii) Not affine: the learned regression trees predict demand û_i, and sales = Σ_s min(C_is, û_i q) is piecewise linear in it. This is the newsvendor case in the protocol.",
+      "pages": "main p.7, p.10; supp p.4",
+      "lean": "not affine: the learned model's output is demand, and the inventory truncation is applied before the objective.",
+      "run": 4
+    },
+    {
+      "about": "E2 denominator",
+      "readings": "p_L C_i is legacy price × full inventory: the maximum revenue at the legacy price, not the legacy policy's attained revenue. It could be 'reference policy's cost' (ref_policy = legacy pricing), or none of the vocabulary values fits exactly.",
+      "pages": "main p.15",
+      "lean": "reference policy's cost with ref_policy noted as legacy price at full sell-through.",
+      "run": 4
+    },
+    {
+      "about": "aggregation for E1 and E2",
+      "readings": "E1 is the median of per-style ratios. E2 is a Hodges–Lehmann median of pairwise differences of per-style ratios. Neither is a mean. The options are 'mean of ratios' (closest per-instance-ratio family) or 'unknown'.",
+      "pages": "main p.15, p.17",
+      "lean": "mean of ratios, with the median recorded in notes.",
+      "run": 4
+    },
+    {
+      "about": "category sweep axis",
+      "readings": "Categories A–E partition styles by legacy price. They could be read as 'problem instance or size' or as 'other' (a subgroup analysis).",
+      "pages": "main p.13",
+      "lean": "other (price-point category).",
+      "run": 4
+    },
+    {
+      "about": "9.7% headline claims typed d2 vs c",
+      "readings": "The metric itself is a revenue ratio of the tool versus legacy pricing, so 9.7% is both a level of the metric (c) and the gap between two methods stated as a ratio (d2).",
+      "pages": "main p.1, 3, 11, 17, 18",
+      "lean": "d2: the sentence states the improvement over the legacy method.",
+      "run": 4
+    },
+    {
+      "about": "Frozen enumeration",
+      "readings": "The frozen list does not cover the sell-through Wilcoxon tests (Table 5), the LP Bound timing (Table 2), or the supplement's prediction-accuracy comparison (Figs 4–6). None of these is a decision-quality metric for the revenue objective, so the omission seems reasonable.",
+      "pages": "main p.11, 16; supp pp.4–6",
+      "lean": "keep the frozen list.",
+      "run": 4
+    },
+    {
+      "about": "objective_in_prediction",
+      "readings": "Reading 1, affine: the optimization objective Σ p_j D̃_{i,j,k} x_{i,j} is linear in the sales forecast D̃. Reading 2, not affine: the learned model predicts demand û, and sales = Σ_s min{C_is, û q}, which is piecewise linear like a newsvendor.",
+      "pages": "main pp. 5, 7–8, 10",
+      "lean": "not affine, because the regression trees' output is demand and the inventory min sits between demand and revenue.",
+      "run": 5
+    },
+    {
+      "about": "E2 denominator",
+      "readings": "The denominator p_L C_i is the legacy price times full inventory. It could be 'reference policy's cost', i.e. the legacy policy's maximum attainable revenue. It is not the legacy policy's realized revenue and not a realized optimum, so 'per-instance realized cost' does not fit.",
+      "pages": "main p. 15",
+      "lean": "reference policy's cost with ref_policy = other, flagged as an upper-bound normalizer.",
+      "run": 5
+    },
+    {
+      "about": "aggregation for E1/E2",
+      "readings": "E1 is the median of per-style revenue ratios. E2 is the Hodges–Lehmann shift of per-style ratios. Neither is literally a mean of ratios; 'unknown' is the alternative.",
+      "pages": "main pp. 15, 17",
+      "lean": "mean of ratios with notes, since the closed list has no 'median' value and both aggregate per-style ratios.",
+      "run": 5
+    },
+    {
+      "about": "frozen metric_type",
+      "readings": "Both metrics are revenue improvements of a policy over the legacy baseline, not regrets against an oracle. 'regret-style' is acceptable as an objective-value metric under the protocol's definition.",
+      "pages": "main pp. 15, 17",
+      "lean": "keep the frozen value.",
+      "run": 5
+    },
+    {
+      "about": "location of the §4 roadmap claim (p. 11)",
+      "readings": "It sits inside section 4 (results), which supports proximal. It is a roadmap paragraph pointing forward 'In §4.2', away from the results, which supports distal.",
+      "pages": "main p. 11",
+      "lean": "distal with pointer.",
+      "run": 5
+    },
+    {
+      "about": "sell-through claims not recorded",
+      "readings": "The abstract and §4.2.2 make claims about sell-through (Table 5 Wilcoxon tests), e.g. 'sales does not decrease ... for medium and high price point products'. Sell-through is not a frozen metric. The pass-1 enumeration may arguably have omitted it as a separate experiment, but it is neither regret-style nor solution-distance.",
+      "pages": "main pp. 1, 16",
+      "lean": "not recorded as claims.",
+      "run": 5
+    }
+  ],
+  "alignment": {
+    "further_runs": "used; unsettled slots are unknown",
+    "unsettled": [
+      "claim passage p.16 @4012: claim_type"
+    ],
+    "log": [],
+    "run_files": [
+      "pass2_run1.json",
+      "pass2_run2.json",
+      "pass2_run3.json",
+      "pass2_run4.json",
+      "pass2_run5.json"
+    ]
+  }
+}

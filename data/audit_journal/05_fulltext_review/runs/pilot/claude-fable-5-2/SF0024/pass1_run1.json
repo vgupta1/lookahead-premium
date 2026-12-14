@@ -1,0 +1,136 @@
+{
+  "row_id": "SF0024",
+  "pdf_files": [
+    "SF0024_main.pdf"
+  ],
+  "header": {
+    "appendix_start_page": null,
+    "separate_supplement": false,
+    "artifact_urls": [
+      {
+        "value": null,
+        "artifact_kind": null,
+        "evidence_type": "absence",
+        "evidence": "Read all 14 pages of SF0024_main.pdf in full (title page, Sections 1-6, Acknowledgements, References), using the rendered pages because the text layer drops digits and punctuation. Looked for 'http', 'www', 'ftp', 'github', 'available', 'code', 'software', 'repository', 'download': 0 hits for any URL or any code/data availability statement. The only address printed is the author's e-mail on page 1. The Acknowledgements (page 14) thank Andre Chabot of Boulton-Tremblay Inc. for providing some economic data series, with no URL.",
+        "pdf_file": "SF0024_main.pdf",
+        "page": null,
+        "section": null,
+        "note": "No artifact URL is stated anywhere in the paper; this single object is the absence record for an otherwise empty list."
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "sections": [
+        "3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ],
+      "figures_tables": [
+        "Figure 3",
+        "Table 1",
+        "Figure 4"
+      ],
+      "problem_name": {
+        "value": "portfolio selection (portfolio management: monthly choice of portfolio weights over 35 stocks plus a cash asset, with proportional transaction costs)",
+        "evidence_type": "quote",
+        "evidence": "Experiments were performed on portfolio selection with",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 1,
+        "section": "Abstract",
+        "note": "The quote is cut just before '35 Canadian stocks.' because the PDF text layer drops digits, punctuation and fi/ff ligatures; the fragment was chosen to be verbatim in both the rendered page and the text layer. The paper also calls the task 'Portfolio Management' (Section 3 title, p. 5) and 'managing a portfolio of 35 Canadian stocks, as well as allocate funds between those stocks and a cash asset' (Section 5.1, p. 10)."
+      },
+      "dataset_name": {
+        "value": "Monthly data on 35 major Toronto Stock Exchange companies (mostly TSE35 Index constituents), December 1984 to February 1995 (123 months), plus short-term interest rates for the cash asset; real data, no formal dataset name",
+        "evidence_type": "quote",
+        "evidence": "companies of the Toronto Stock Exchange",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 10,
+        "section": "5.1",
+        "note": "The paper gives no formal dataset name, only a description, so a quote of that description is used rather than 'absence'. As read from the rendered page the passage is: 'The 35 companies are major companies of the Toronto Stock Exchange (most of them in the TSE35 Index). The data is monthly and spans 10 years, from December 1984 to February 1995 (123 months).' The quote is a short fragment because the text layer drops digits and punctuation and splits 'major'. There are 5 input features (2 macro-economic, 3 micro-economic); some economic series were provided by Boulton-Tremblay Inc. (Acknowledgements, p. 14)."
+      },
+      "metric_name": {
+        "value": "excess return (yearly % return of the trading policy in excess of the buy-and-hold benchmark)",
+        "evidence_type": "quote",
+        "evidence": "The excess return is",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Full sentence as read from the rendered page: 'The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.' The quote stops before 'defined' because the text layer drops the 'fi' ligature. The name is also used in the Figure 3 caption (p. 12), the Table 1 headers (p. 12) and the Figure 4 caption (p. 13)."
+      },
+      "metric_type": {
+        "value": "regret-style",
+        "evidence_type": "quote",
+        "evidence": "between the overall return obtained by a network and that of the",
+        "pdf_file": "SF0024_main.pdf",
+        "page": 11,
+        "section": "5.1",
+        "note": "Fragment of the defining sentence ('The excess return is defined as the difference between the overall return obtained by a network and that of the buy-and-hold benchmark.'). The metric is an achieved objective value (portfolio return net of transaction losses) measured relative to a benchmark policy, not a distance between decisions. The underlying return is defined in Section 3 (p. 5): the yearly percent return is (e^{CP/T} - 1) x 100%, with C the log overall return of eq. 4/16, P = 12 and T the number of months."
+      },
+      "note": "This is the paper's only experiment. The first series (network trained with MSE to predict 3-month returns, with the hand-tuned hard-decision trader) and the second series (network and soft trader trained jointly on the financial criterion) are two methods compared on the same task, data and metric. Figure attribution: the prose on p. 12 says 'This problem can be visualized in Figures 3 and 4. The scatter plots were obtained by ...', but only Figure 3 contains scatter plots (excess return vs MSE for the MSE-trained network, panels for training and test sets). Figure 4 (p. 13) shows excess return versus training epochs for both training criteria on training and test sets. Both report the excess-return metric and are attributed to E1 from their panels. Table 1 gives average excess return and standard deviation over 10 runs on training sets and test sets."
+    }
+  ],
+  "non_experiment_exhibits": [],
+  "judgment_calls": [
+    {
+      "about": "Absolute return versus excess return: one experiment or two",
+      "readings": "Reading A (one experiment): Table 1 and Figures 3-4 report excess return. The absolute yearly returns appear only in one prose sentence on p. 13 (benchmark 6.8%, MSE-trained 9.7%, financially trained 14.2%), immediately restated as 2.9% and 7.4% in excess of the benchmark. The two differ only by subtracting a constant, so this is one metric stated two ways. Reading B (two experiments): overall yearly return and return-minus-benchmark are differently defined metrics reported for the same runs, so by the split rule they would be E1 (excess return) and E2 (absolute return), each listing the other in shares_runs_with.",
+      "pages": "11 (definition of excess return), 12 (Table 1), 13 (prose with absolute returns)",
+      "lean": "Reading A. Every exhibit uses excess return, and the absolute figures are a one-sentence restatement that differs by a constant offset (the 6.8% benchmark return)."
+    },
+    {
+      "about": "Whether Figure 3 (scatter of MSE vs excess return) belongs to E1 or is a non-experiment exhibit",
+      "readings": "Reading A: Figure 3 is part of E1. It reports the decision-quality metric (excess return, training and test) for the MSE-trained network with the hard trader, and its setup is stated (10 runs x 200 epochs = 2000 points, same data and task). Reading B: its purpose is to argue that MSE is the wrong criterion (poor correlation between MSE and financial performance), so it could be treated as a metric_validation-style exhibit rather than a results exhibit.",
+      "pages": "12",
+      "lean": "Reading A. The setup is stated, and the figure questions the training criterion (MSE), not the paper's reported decision metric. It is the first appearance of E1's results."
+    },
+    {
+      "about": "Whether Figure 4 (excess return vs training epochs) is a results exhibit or a training curve",
+      "readings": "Reading A: it plots the decision-quality metric (excess return on training and test sets) for both methods, so it presents E1's results. Reading B: it is a training/convergence curve, which by itself never constitutes an experiment.",
+      "pages": "13",
+      "lean": "Reading A for attribution. It does not create an experiment by itself in any case, and it reports the same metric, task and data as Table 1, so it is listed under E1."
+    },
+    {
+      "about": "Four rolling train/validation/test windows and training-set vs test-set reporting",
+      "readings": "Reading A: the four windows (training on the first 33/51/69/87 months, then 18 months validation and 18 months test) are splits of the same dataset, and training-set and test-set excess returns are the same metric on different splits, so this is one experiment. Reading B: each window, or each of train and test reporting, is a separate data source.",
+      "pages": "11, 12",
+      "lean": "Reading A. The paper aggregates the four test windows into a single 6-year test period (March 1989 - February 1995) and reports one number per method."
+    }
+  ],
+  "notes": "The PDF text layer is badly damaged: digits, most punctuation, hyphens and fi/ff ligatures are missing (e.g. 'nancial' for 'financial', 'dened' for 'defined'). All evidence quotes are therefore short fragments chosen to be verbatim in both the rendered page and the damaged text layer; fuller context read from the rendered pages is given in the per-field notes. PDF page numbers coincide with printed page numbers (14 pages, no appendix, no supplement). Naming hazard: the training objective is the 'financial criterion' C (log of overall return net of transaction losses, eq. 4/16, Section 3), while the reported metric is 'excess return' over the buy-and-hold benchmark; p. 12 equates them loosely ('maximize the financial criterion defined in section 3 (overall excess return)'). The paper also mentions MSE (a prediction metric) in Figure 3; it is not a decision-quality metric and creates no experiment. Section 5.2's prose refers to 'Figures 3 and 4' as scatter plots, but only Figure 3 is one.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "db783c73ac14",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01U3SVAVpX7vhhG8n1ka4HC5",
+    "custom_id": "SF0024_p1_r1_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 3731,
+      "cache_creation_input_tokens": 31060,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 31060
+      },
+      "output_tokens": 11029,
+      "output_tokens_details": {
+        "thinking_tokens": 7541
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "header.artifact_urls[0]: artifact_kind None not in ['code repository', 'data', 'journal supplement', 'other']"
+    ],
+    "fragments_checked": 4,
+    "fragments_failed": 0
+  }
+}

@@ -1,0 +1,2259 @@
+{
+  "row_id": "SEED-JAIR",
+  "pass1_record": "frozen_pass1.json",
+  "pdf_files": [
+    "Mandi2024_JAIRSurveyBenchmark.pdf"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the edge cost vector c of the shortest-path LP (40 edge costs), predicted from a 5-dimensional feature vector",
+          "evidence_type": "quote",
+          "evidence": "In this problem, the prediction task is to predict the cost vector c from the feature vector z.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "The objective is to minimize the cost of the path with respect to the (predicted) cost vector",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Formulation of the optimization problem)"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "can be formulated as an LP problem in the following form :: min_x c^T x  s.t. A x = b, x >= 0   (Eq. 42a-42c)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Formulation of the optimization problem)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "Furthermore, for each setting, a different training set of of size 1000 is used.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)",
+          "note": "The doubled 'of of' is verbatim. The same paragraph gives a fixed test set of size 10,000; there is no online or sequential element."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "which are generated synthetically. The feature vectors are sampled from a multivariate Gaussian distribution with zero mean and unit variance",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "is a multiplicative noise term sampled randomly from the uniform distribution",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)",
+          "note": "The noise half-width is fixed at 0.5 in every arm of this experiment (same paragraph); it is not swept through zero, so this is not 'mixed arms'."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); c_i is the test instance's ground-truth (realized) cost vector and x*(c_i) its optimal solution",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)",
+          "note": "Section 2.2 (PDF p. 6) defines regret against the 'full-information optimal objective value'. The test c_i here include the multiplicative noise, so the comparison optimum is the realized one, not the conditional-mean one."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); each instance's regret is divided by that instance's own optimal value c_i^T x*(c_i) before averaging",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ per-instance regret / per-instance optimal value ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "The objective is to minimize the cost of the path with respect to the (predicted) cost vector",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Formulation of the optimization problem)"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "The boxplots show the distributions of relative regrets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 47,
+          "section": "5.2.1 (Figure 5 caption)",
+          "note": "PDF p. 46 says 10 trials (seeds 0 to 9) are run per technique; the boxplots are over those trials."
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "The cost vectors are then generated according to the following formula :: c_ij = [ ((1/sqrt(p)) (B z_i)_j + 3)^Deg + 1 ] * xi_i^j, with xi uniform on [1 - 0.5, 1 + 0.5]   (Eq. 43)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)",
+          "note": "For even Deg (2, 4, 6, 8) every cost is at least 0.5, so the optimal path cost is strictly positive. For Deg = 1 a cost is negative only if the linear term falls below -4. The paper does not state the distribution of B and does not discuss sign. See judgment_calls."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G shortest path",
+          "evidence_type": "quote",
+          "evidence": "The feature and cost vectors are generated according to the data generation process defined by Elmachtoub and Grigas (2022).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)"
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "The generator in https://github.com/paulgrigas/SmartPredictThenOptimize is used to generate the dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (footnote 1)",
+          "note": "The paper says it runs the original authors' generator code. Whether Deg in {1, 2, 4, 6, 8}, half-width 0.5 and N = 1000 are settings of the source paper cannot be told from this paper; either way it is the same generator."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the distribution of the matrix B)",
+          "evidence_type": "quote",
+          "evidence": "is generated, which represents the true underlying model.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 39,
+          "section": "5.1.1 (Synthetic data generation process)",
+          "note": "Feature distribution, Eq. (43), Deg values, noise half-width, p = 5, |E| = 40 and train/test sizes are given. How B is drawn is not stated; the paper defers to the cited generator code."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "The comparative evaluation for the synthetic shortest path problem is shown in Figure 5 with the aid of box plots.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 47,
+          "section": "5.2.1"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment. The paper's only tables are Table 1 (techniques), Table 2 (test problems) and Table 3 (hyperparameter ranges); results appear only as boxplots (Figure 5, Figure A1).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "It is a shortest path problem on a 5 × 5 grid, with the objective of going from the southwest corner of the grid to the northeast corner where the edges can go either north or east.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 38,
+          "section": "5.1.1"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "with the objective of going from the southwest corner of the grid to the northeast corner where the edges can go either north or east. This grid consists of 25 nodes and 40 edges.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 38,
+          "section": "5.1.1",
+          "note": "A stylized 5 x 5 grid with fixed source and sink, not an application instance."
+        }
+      }
+    },
+    {
+      "experiment_id": "E2",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the vector c of asset prices / returns in the portfolio objective",
+          "evidence_type": "quote",
+          "evidence": "in which asset prices are predicted by a model based on empirical data",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2",
+          "note": "The paper calls c 'asset prices' here and 'the return vector' on PDF p. 41; both refer to the same objective vector."
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "It is assumed that the covariance matrix of the asset returns does not depend on the features.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Synthetic data generation process)",
+          "note": "Only c in the objective (44a) is predicted; the covariance matrix and risk bound in constraint (44b) are fixed and known."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "The problem is formulated in the following form :: max_x c^T x  s.t. x^T Sigma x <= gamma, 1^T x <= 1, x >= 0   (Eq. 44a-44d)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Formulation of the optimization problem)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The hyperparameter of each model for each experiment is selected based on performance on the validation dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Experimental setup and procedures)",
+          "note": "Static train / validation / test protocol. Sample sizes for the portfolio problem are not stated in the paper."
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Synthetic input-target pairs (z, c) are randomly generated, according to a random function with a specified degree of nonlinearity",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Synthetic data generation process)"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "equation",
+          "evidence": "Then the observed return vectors :: c_ij := r_bar_i + L f + 0.01 * theta * xi, with f ~ N(0, I_4), xi ~ N(0, I_d), and noise magnitude theta = 1",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Synthetic data generation process)",
+          "note": "The noise magnitude is fixed at 1 in all arms."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "quote",
+          "evidence": "In such cases, a salient notion of task loss is the regret, defined as the difference between the full-information optimal objective value and the objective value realized by the prescriptive decision.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 6,
+          "section": "2.2 (Decision-focused learning)",
+          "note": "The paper gives no separate formula for 'absolute regret'. PDF p. 48 introduces it as Eq. (50) without its denominator, and the numerator of Eq. (50) uses the realized test cost c_i."
+        },
+        "denominator": {
+          "value": "none",
+          "evidence_type": "quote",
+          "evidence": "In such cases, relative regret turns infinite as the denominator is zero in Eq. (50). Hence, for this problem set, the absolute regret instead of relative regret is reported in Figure 6.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Portfolio optimization problem)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Hence, for this problem set, the absolute regret instead of relative regret is reported in Figure 6.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Portfolio optimization problem)",
+          "note": "Not written out. Read as Eq. (50) with the per-instance denominator removed, i.e. the test-set mean of per-instance regrets. PDF p. 49 also says 'average test regret'. See judgment_calls; 'unknown' is the alternative."
+        },
+        "metric_definition": {
+          "value": "partial",
+          "evidence_type": "quote",
+          "evidence": "In such cases, relative regret turns infinite as the denominator is zero in Eq. (50). Hence, for this problem set, the absolute regret instead of relative regret is reported in Figure 6.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Portfolio optimization problem)",
+          "note": "Absence for the missing part: read Sections 5.2 and 5.2.1 and the captions of Figures 6 and A2 in full for 'absolute regret'. The term appears three times (PDF p. 48 prose and caption, p. 61 caption) and never with a formula or a stated aggregation over test instances. Regret itself is defined in Eq. (3), PDF p. 6."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "the objective is to choose a portfolio of assets having highest return subject to a constraint on the total risk of the portfolio",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Formulation of the optimization problem)"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "The boxplots show the distributions of absolute regrets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Figure 6 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "In this problem, in some problem instances, all the return values are negative, which makes a portfolio with zero return to be the optimal portfolio.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Portfolio optimization problem)",
+          "note": "The zero portfolio is feasible, so the optimal value never goes negative, but it can be exactly zero while the individual returns change sign. That is the paper's stated reason for dropping the denominator. See judgment_calls."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "E&G portfolio",
+          "evidence_type": "quote",
+          "evidence": "This experiment is also adopted from the work of Elmachtoub and Grigas (2022).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2"
+        },
+        "generator_change": {
+          "value": "unclear",
+          "evidence_type": "quote",
+          "evidence": "This experiment is also adopted from the work of Elmachtoub and Grigas (2022).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2",
+          "note": "The paper re-describes the generator in its own notation with internal inconsistencies (the mean is written with two different symbols, the covariance formula uses a different symbol from the noise magnitude, L is given as n x 4) and, unlike E1, does not say the original code was used. No change is announced. See judgment_calls."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: number of assets d, feature dimension p, training/validation/test sizes; the symbols in the covariance and observed-return formulas are inconsistent)",
+          "evidence_type": "quote",
+          "evidence": "Given a number of assets d and input features of size p",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Synthetic data generation process)",
+          "note": "Section 5.1.2 and Table 2 read in full: d and p are used as symbols but never given values, and no sample sizes are stated for this problem."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "Hence, for this problem set, the absolute regret instead of relative regret is reported in Figure 6.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 48,
+          "section": "5.2.1 (Portfolio optimization problem)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; results appear only as boxplots (Figure 6, Figure A2).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "portfolio",
+          "evidence_type": "quote",
+          "evidence": "the objective is to choose a portfolio of assets having highest return subject to a constraint on the total risk of the portfolio",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "are constant, and randomly generated for each setting.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 40,
+          "section": "5.1.2 (Synthetic data generation process)",
+          "note": "The words just before the quote name the covariance matrix and the risk bound, i.e. the constraint parameters of (44b). The quote is cut to avoid Greek symbols."
+        }
+      }
+    },
+    {
+      "experiment_id": "E3",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the cost of each pixel (node) of the terrain-map grid, predicted from the image by a CNN",
+          "evidence_type": "quote",
+          "evidence": "The prediction task is to predict the cost associated with each pixel.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3 (Predictive model)"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "Note that this is a node-weighted shortest path problem, where each node (pixel) in the grid is assigned a cost value",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3 (Formulation of the optimization problem)"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "quote",
+          "evidence": "Moreover, all the optimization problems have linear objective functions.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 38,
+          "section": "5.1",
+          "note": "No display formula is given for this problem; the path cost is the sum of the predicted node costs on the path."
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The hyperparameter of each model for each experiment is selected based on performance on the validation dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Experimental setup and procedures)"
+        },
+        "data_provenance": {
+          "value": "semi-synthetic",
+          "evidence_type": "quote",
+          "evidence": "Each instance in this problem is an image of a terrain map using the Warcraft II tileset (Guyomarch, 2017).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3",
+          "note": "An external image benchmark: game-tileset maps as base data with terrain costs assigned by the benchmark's designers. 'synthetic' and 'real' are both arguable. See judgment_calls."
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "has a fixed underlying cost, which is unknown and to be predicted.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3",
+          "note": "The same section adds: 'The actual cost ranges from 0.8 to 9.2 and is dependent on visible characteristics of the pixel.' Section 5.1.3 read in full: no noise is added to the benchmark's costs."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); c_i is the test instance's ground-truth cost vector",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)",
+          "note": "With deterministic costs the realized optimum and the conditional-mean optimum coincide."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); each instance's regret is divided by its own optimal value before averaging",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ per-instance regret / per-instance optimal value ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "The objective is to identify the minimum cost path from the top-left pixel to the bottom-right pixel.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "The boxplots show the distributions of relative regrets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 49,
+          "section": "5.2.1 (Figure 7 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "The actual cost ranges from 0.8 to 9.2 and is dependent on visible characteristics of the pixel.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3 (Predictive model)",
+          "note": "All node costs are strictly positive, so every path cost is positive."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: Warcraft II terrain-map shortest-path dataset (adopted from Pogančić et al., 2020; tileset cited as Guyomarch, 2017)",
+          "evidence_type": "quote",
+          "evidence": "Each instance in this problem is an image of a terrain map using the Warcraft II tileset (Guyomarch, 2017).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3",
+          "note": "The preceding sentence on the same page attributes the experiment to the 2020 blackbox-differentiation paper; it is not quoted because of the accented author name."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "This experiment was adopted from the work of",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3",
+          "note": "Quote cut before the accented author name. Sections 5.1.3 and 5.2.1 read in full: no modification of the benchmark's images or costs is described."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the terrain-type-to-cost mapping, how the maps are produced, and the numbers of training/validation/test images)",
+          "evidence_type": "quote",
+          "evidence": "The actual cost ranges from 0.8 to 9.2 and is dependent on visible characteristics of the pixel.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3 (Predictive model)",
+          "note": "The data are a fixed external benchmark; the paper gives only the cost range and that costs are fixed per pixel."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "The boxplots of comparative evaluations are summarized in Figure 7.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 50,
+          "section": "5.2.1 (Warcraft shortest path problem)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; results appear only as boxplots (Figure 7, Figure A3).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "shortest path",
+          "evidence_type": "quote",
+          "evidence": "The objective is to identify the minimum cost path from the top-left pixel to the bottom-right pixel.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "The objective is to identify the minimum cost path from the top-left pixel to the bottom-right pixel. From one pixel, one can go in eight neighboring pixels",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.3",
+          "note": "The constraint structure is a stylized d x d grid graph with 8-neighbour moves and fixed corner endpoints. It comes with a published benchmark dataset, so 'benchmark instance' is arguable. See judgment_calls."
+        }
+      }
+    },
+    {
+      "experiment_id": "E4",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "next-day energy prices for the 48 half-hour slots",
+          "evidence_type": "quote",
+          "evidence": "So, the prediction task is to predict the energy prices of the next day.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.4"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "The prediction task is to predict the energy prices one day in advance.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.4 (Data description)",
+          "note": "Prices enter only the objective (46a); the constraints (46b)-(46f) contain task and machine data only."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "can be expressed by the following ILP :: min over x_jit of sum_j sum_i sum_t x_jit * ( sum_{t <= t' < t + zeta_j} phi_j * c_t' )   (Eq. 46a), linear in the prices c for fixed x",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.4 (Formulation of the optimization problem)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The hyperparameter of each model for each experiment is selected based on performance on the validation dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Experimental setup and procedures)",
+          "note": "Day-ahead scheduling evaluated on a static test split; each day is one independent instance."
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "This dataset consists of historical energy price data at 30-minute intervals starting from midnight on the 1st of November, 2011 until the 31st of December, 2013.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.4 (Data description)"
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Section 5.1.4 read in full: historical prices with weather and forecast features; no statement that prices are a fixed function of the features and no modification of the targets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); c_i is the realized price vector of test day i",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); each instance's regret is divided by its own optimal value before averaging",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ per-instance regret / per-instance optimal value ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)",
+          "note": "Eq. (50) is written with the bare cost vector; for this problem the objective also carries the fixed power-usage weights of Eq. (46a). The paper does not restate the formula for scheduling."
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "minimize",
+          "evidence_type": "quote",
+          "evidence": "with the objective of minimizing energy cost",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.4"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "This boxplot shows the distributions of relative regrets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 50,
+          "section": "5.2.1 (Figure 8 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "unknown",
+          "evidence_type": "insufficient_information",
+          "evidence": "Sections 5.1.4 and 5.2.1 read in full: the paper does not say whether the historical prices are always positive or whether the optimal schedule cost can be zero or negative.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null,
+          "note": "Searched 'negative' in Section 5: the only hits concern the portfolio returns (PDF p. 48) and Warcraft's non-negative pixel costs (PDF p. 49)."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "Real historical price data. Section 5.1.4 read in full: no data-generating process for the prices is described, and none would be expected.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "The boxplot of comparative evaluations for the first instance is presented in Figure 8.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 50,
+          "section": "5.2.1 (Energy-cost aware scheduling)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; regret appears only as boxplots (Figure 8, Figure A4) and learning curves (Figure A8).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "scheduling",
+          "evidence_type": "quote",
+          "evidence": "Tasks must be assigned to a given number of machines, where each task has a duration, an earliest start, a latest end, a resource requirement and a power usage.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.4"
+        },
+        "problem_origin": {
+          "value": "benchmark instance",
+          "evidence_type": "quote",
+          "evidence": "This experiment setup was adopted from the work of Mandi et al. (2020). This is a resource-constrained day-ahead job scheduling problem",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 41,
+          "section": "5.1.4",
+          "note": "The sentence goes on to cite Simonis et al. (1999), listed in the references as 'CSPLib problem 059: Energy-cost aware scheduling'. The paper never states outright where task durations, windows, resource usages and machine capacities come from; it says only that there are three instances with 3 machines and 10, 15, 20 tasks (PDF p. 50). See judgment_calls."
+        }
+      }
+    },
+    {
+      "experiment_id": "E5",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the value of each of the 48 knapsack items",
+          "evidence_type": "quote",
+          "evidence": "Hence, the prediction task is to predict the value of each item.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.5"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "In this case, the weights of all items and the knapsack capacity are known. What is unknown are the values of each item.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.5"
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "So, a general knapsack optimization problem can be formulated as follows :: max_x c^T x  s.t. w^T x <= Capacity, x in {0,1}   (Eq. 47a-47c)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Formulation of the optimization problem)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The hyperparameter of each model for each experiment is selected based on performance on the validation dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Experimental setup and procedures)"
+        },
+        "data_provenance": {
+          "value": "semi-synthetic",
+          "evidence_type": "quote",
+          "evidence": "In order to introduce correlation between the item weights and the item values, the energy price vector is multiplied with the weight vector and then a randomness is incorporated by adding Gaussian noise",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Data description)",
+          "note": "Real SEMO features and prices; the item values (targets) are manufactured from the prices, synthetic weights and added noise."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "quote",
+          "evidence": "In order to introduce correlation between the item weights and the item values, the energy price vector is multiplied with the weight vector and then a randomness is incorporated by adding Gaussian noise",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Data description)",
+          "note": "This is the passage where the paper modifies the SEMO targets: real prices are scaled by weights and Gaussian noise N(0, 25) is added."
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); c_i is the realized item-value vector of test instance i",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)",
+          "note": "Eq. (50) is written for minimization; for this maximization problem the numerator's sign must be flipped, which the paper does not say. See judgment_calls."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); each instance's regret is divided by its own optimal value before averaging",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ per-instance regret / per-instance optimal value ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "quote",
+          "evidence": "The objective of the knapsack problem is to choose a maximal value subset from a given set of items, subject to a capacity constraint.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.5"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "This boxplot shows the distributions of relative regrets",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 51,
+          "section": "5.2.1 (Figure 9 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "equation",
+          "evidence": "So, a general knapsack optimization problem can be formulated as follows :: max_x c^T x  s.t. w^T x <= Capacity, x in {0,1}; the empty selection is feasible, so the optimal value is never negative",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Formulation of the optimization problem)",
+          "note": "Derived from the formulation; the paper does not discuss the sign of item values (individual values could be negative after the added noise)."
+        }
+      },
+      "generator_block": {
+        "generator": {
+          "value": "other named generator: SEMO-based knapsack construction of Mandi et al. (2020) (weights sampled from {3, 5, 7}; item value = energy price x weight + Gaussian noise)",
+          "evidence_type": "quote",
+          "evidence": "The weights are generated synthetically as done by Mandi et al. (2020).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Data description)",
+          "note": "Mandi is first author of both papers, but the construction is cited to the earlier paper, so 'other named generator' is used rather than 'authors' own'. See judgment_calls."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "quote",
+          "evidence": "This problem setup was also adopted from the work of Mandi et al. (2020).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.5",
+          "note": "The paper says the weights are generated 'as done by' the cited paper and announces no change."
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "partially (missing: the sampling probabilities over {3, 5, 7}; whether 25 in N(0, 25) is a variance or a standard deviation; the train/validation/test split)",
+          "evidence_type": "quote",
+          "evidence": "is assigned to each of the 48 half-hour slots, by sampling from the set {3, 5, 7}.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Data description)",
+          "note": "The base prices and features are real, so the conditional mean of the item values is not specified in any case."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "The boxplot corresponding to capacity value 60 is presented in Figure 9.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 51,
+          "section": "5.2.1 (Knapsack problem)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; results appear only as boxplots (Figure 9, Figure A5).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "knapsack (incl. multi-dimensional)",
+          "evidence_type": "quote",
+          "evidence": "The objective of the knapsack problem is to choose a maximal value subset from a given set of items, subject to a capacity constraint.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 42,
+          "section": "5.1.5"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "The sum of the weights of each instance is 240. 60, 120, and 180 are the three values of capacity with which the experiments are performed.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.5 (Data description)",
+          "note": "Weights are sampled from {3, 5, 7} and capacities are set at fixed fractions of the total weight."
+        }
+      }
+    },
+    {
+      "experiment_id": "E6",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the likelihood that each edge (citation) between two articles exists, used as the edge weight of the matching",
+          "evidence_type": "quote",
+          "evidence": "The DFL approaches consider the likelihood of the existence of each edge as the edge weights and then determine which edges should be present while ensuring all the constraints are satisfied.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.6 (Optimization problem formulation)"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "quote",
+          "evidence": "The DFL approaches consider the likelihood of the existence of each edge as the edge weights and then determine which edges should be present while ensuring all the constraints are satisfied.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.6 (Optimization problem formulation)",
+          "note": "The predicted weights appear only in objective (48a); the matching and diversity constraints (48b)-(48f) use known field-of-study indicators."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "the matching can be performed by solving the following ILP, which ensures the diversity constraints :: max_x sum_{i,j} c_ij x_ij   (Eq. 48a), subject to (48b)-(48f)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.6 (Optimization problem formulation)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "The hyperparameter of each model for each experiment is selected based on performance on the validation dataset.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Experimental setup and procedures)"
+        },
+        "data_provenance": {
+          "value": "real",
+          "evidence_type": "quote",
+          "evidence": "The graph topologies are taken from the CORA citation network",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.6",
+          "note": "Features are the real bag-of-words vectors of the two articles; targets are the real citation edges. Nothing is manufactured."
+        },
+        "y_given_x": {
+          "value": "stochastic",
+          "evidence_type": "adjudication",
+          "evidence": "real data presumed stochastic (protocol §1.4, 2026-12-10). Section 5.1.6 read in full: citation edges and bag-of-words features taken from CORA; no statement that edges are a fixed function of the features and no modification of the targets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "look-ahead",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); c_i is the test instance's ground-truth cost vector",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)",
+          "note": "Here the ground truth is the observed presence or absence of each citation edge (PDF p. 44), i.e. the realized outcome. Eq. (50) is written for minimization while this is a maximization problem; the sign convention is not stated."
+        },
+        "denominator": {
+          "value": "per-instance realized cost",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50); each instance's regret is divided by its own optimal value before averaging",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean of ratios",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ per-instance regret / per-instance optimal value ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "metric_definition": {
+          "value": "formula",
+          "evidence_type": "equation",
+          "evidence": "The relative regret is defined as follows :: (1/N_test) * sum_{i=1..N_test} [ c_i^T (x*(c_hat_i) - x*(c_i)) / (c_i^T x*(c_i)) ]   (Eq. 50)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 46,
+          "section": "5.2 (Evaluation metric)"
+        },
+        "definition_cited_source": null,
+        "reference_solution": null,
+        "optimization_sense": {
+          "value": "maximize",
+          "evidence_type": "equation",
+          "evidence": "the matching can be performed by solving the following ILP, which ensures the diversity constraints :: max_x sum_{i,j} c_ij x_ij   (Eq. 48a)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.6 (Optimization problem formulation)"
+        },
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "This boxplot shows the distributions of relative regrets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 52,
+          "section": "5.2.1 (Figure 10 caption)"
+        },
+        "optimal_value_can_change_sign": {
+          "value": "no",
+          "evidence_type": "quote",
+          "evidence": "in the prediction-focused approach the model is trained by directly predicting the presence or absence of each edge.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.6 (Predictive model)",
+          "note": "The true edge weights are presence/absence indicators, so the optimal matching value is never negative. The paper does not say whether it can be zero for an instance."
+        }
+      },
+      "generator_block": null,
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "no",
+          "evidence_type": "absence",
+          "evidence": "Real citation data. Section 5.1.6 read in full: no data-generating process for the edges is described.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "is presented in Figure 10. The boxplots of the other two instances can be found in Figure A6 in the Appendix.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 51,
+          "section": "5.2.1 (Diverse bipartite matching)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; regret appears only as boxplots (Figure 10, Figure A6) and validation learning curves (Figure A9).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "matching or assignment",
+          "evidence_type": "quote",
+          "evidence": "In this problem, two disjoint sets of nodes are provided and the objective is to match between the nodes of the two sets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 43,
+          "section": "5.1.6"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "The network is divided into 27 disjoint topologies, each of which forms a distinct optimization problem instance containing 100 nodes.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.6 (Data description)",
+          "note": "Node sets and field-of-study indicators come from the real CORA network, but the bipartite split into two sets of 50 and the diversity thresholds (10%, 25%, 50%) are constructed by the experimenters. See judgment_calls."
+        }
+      }
+    },
+    {
+      "experiment_id": "E7",
+      "scope_and_data": {
+        "predicted_quantity": {
+          "value": "the score vector c fed to the top-k selection LP, predicted from the feature vector so that the LP solution reproduces the ground-truth subset",
+          "evidence_type": "quote",
+          "evidence": "in which the object is to learn a mapping from feature vectors to binary vectors which represent subset selections.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.7"
+        },
+        "prediction_role": {
+          "value": "objective coefficients",
+          "evidence_type": "equation",
+          "evidence": "This can be formulated as an LP problem in the following form :: argmax_x c^T x  s.t. 1^T x = k, 0 <= x <= 1   (Eq. 49a-49c)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Optimization problem formulation)",
+          "note": "The linear model outputs c, which enters only the LP objective. Ground-truth c is not observed; training uses ground-truth solutions."
+        },
+        "objective_in_prediction": {
+          "value": "affine",
+          "evidence_type": "equation",
+          "evidence": "This can be formulated as an LP problem in the following form :: argmax_x c^T x  s.t. 1^T x = k, 0 <= x <= 1   (Eq. 49a-49c)",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Optimization problem formulation)"
+        },
+        "setting": {
+          "value": "offline",
+          "evidence_type": "quote",
+          "evidence": "Three datasets are generated, each of 1000 training samples, in which the selection problem takes size",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)"
+        },
+        "data_provenance": {
+          "value": "synthetic",
+          "evidence_type": "quote",
+          "evidence": "Three datasets are generated, each of 1000 training samples, in which the selection problem takes size",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)"
+        },
+        "y_given_x": {
+          "value": "deterministic",
+          "evidence_type": "quote",
+          "evidence": "For each z, its corresponding target data is a binary vector containing unit values corresponding to the top-k values of z, and zero values elsewhere.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)"
+        }
+      },
+      "metric": {
+        "oracle": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Solution-distance metric: oracle set to 'not applicable' (protocol §A2).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        },
+        "denominator": {
+          "value": "not applicable",
+          "evidence_type": "adjudication",
+          "evidence": "Solution-distance metric: denominator set to 'not applicable' (protocol §A2).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        },
+        "ref_policy": null,
+        "aggregation": {
+          "value": "mean",
+          "evidence_type": "quote",
+          "evidence": "Figure 11 shows the average mismatch rates over the size",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 52,
+          "section": "5.2.1 (Learning subset selections)",
+          "note": "Each instance's mismatch rate is the fraction of ground-truth-selected items missing from the predicted subset; these are averaged over instances. Since k is constant within a dataset, mean of ratios and ratio of sums coincide."
+        },
+        "metric_definition": null,
+        "definition_cited_source": null,
+        "reference_solution": {
+          "value": "the ground-truth subset selection x (the top-k indicator vector of the features), which is the optimal solution of LP (49)",
+          "evidence_type": "quote",
+          "evidence": "Here, the ground-truth data are optimal solutions of (49) representing subset selections.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 52,
+          "section": "5.2.1 (Learning subset selections)"
+        },
+        "optimization_sense": null,
+        "summary_over_replications": {
+          "value": "distribution plot",
+          "evidence_type": "quote",
+          "evidence": "For each assessed technique, a distribution of results is shown, corresponding to 10 different randomly generated training datsets.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 52,
+          "section": "5.2.1 (Learning subset selections)",
+          "note": "'datsets' is the paper's spelling. Unlike the other experiments, the replication is over training datasets, not network seeds."
+        },
+        "optimal_value_can_change_sign": null
+      },
+      "generator_block": {
+        "generator": {
+          "value": "authors' own",
+          "evidence_type": "quote",
+          "evidence": "Let U(0, 1) be a uniform random distribution; then a collection of feature vectors z are generated by",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)",
+          "note": "No source is cited for the data-generating mechanism. Amos et al. (2019) is cited only for the usefulness of the top-k LP in multilabel classification."
+        },
+        "generator_change": {
+          "value": "unchanged",
+          "evidence_type": "absence",
+          "evidence": "Section 5.1.7 read in full: no source generator is named for these data, so there is nothing to have been changed.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        },
+        "inspired_by": null
+      },
+      "correction_feasibility": {
+        "generator_specified": {
+          "value": "fully",
+          "evidence_type": "quote",
+          "evidence": "For each z, its corresponding target data is a binary vector containing unit values corresponding to the top-k values of z, and zero values elsewhere.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)",
+          "note": "Features uniform on (0,1) in n dimensions, n in {25, 50, 100}, k = n/5, 1000 training samples. The evaluation-set size is not stated, but that is not a generator parameter."
+        },
+        "results_reported_as": {
+          "value": "plot only",
+          "evidence_type": "quote",
+          "evidence": "This boxplot shows the distributions of mismatch rates.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 53,
+          "section": "5.2.1 (Figure 11 caption)"
+        },
+        "reported_precision": {
+          "value": null,
+          "evidence_type": "absence",
+          "evidence": "No results table exists for this experiment; results appear only as boxplots (Figure 11, Figure A7).",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": null,
+          "section": null
+        }
+      },
+      "extras": {
+        "library": {
+          "value": "predopt-benchmarks",
+          "evidence_type": "quote",
+          "evidence": "The code and data used in the benchmarking are accessible through https://github.com/PredOpt/predopt-benchmarks.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 3,
+          "section": "1. Introduction"
+        },
+        "problem_type": {
+          "value": "top-k or subset selection",
+          "evidence_type": "quote",
+          "evidence": "This experiment is a structured prediction task, in which the object is to learn a mapping from feature vectors to binary vectors which represent subset selections.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 44,
+          "section": "5.1.7"
+        },
+        "problem_origin": {
+          "value": "generated",
+          "evidence_type": "quote",
+          "evidence": "The subset size k is chosen to be one fifth of n, in each case.",
+          "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+          "page": 45,
+          "section": "5.1.7 (Data Description)"
+        }
+      },
+      "note": "Solution-distance metric: only reference_solution, aggregation and summary_over_replications are filled; oracle and denominator are 'not applicable'; the remaining metric fields are null by protocol §A2."
+    }
+  ],
+  "sweeps": [
+    {
+      "sweep_id": "S1",
+      "experiment_id": "E1",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "Deg",
+        "evidence_type": "quote",
+        "evidence": "The experimental evaluation involves five values of the parameter Deg, which are 1, 2, 4, 6 and 8",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 39,
+        "section": "5.1.1 (Synthetic data generation process)"
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "The Deg parameter specifies the extent of model misspecification, because a linear model is used as a predictive model in the experiment.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 39,
+        "section": "5.1.1 (Synthetic data generation process)",
+        "note": "The next sentence says a higher Deg makes 'the true relation between the features and objective parameters' deviate more from linear. The authors describe Deg as changing the feature-to-cost relation, not the noise."
+      },
+      "presented": "yes",
+      "note": "Figure 5 shows Deg 1 and 8; Figure A1 shows all five values."
+    },
+    {
+      "sweep_id": "S2",
+      "experiment_id": "E1",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The comparative evaluation for the synthetic shortest path problem is shown in Figure 5 with the aid of box plots.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 47,
+        "section": "5.2.1"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Eleven techniques (PF, SPO, DBB, I-MLE, FY, HSD, QPTL, Listwise, Pairwise, Pairwise(diff), MAP)."
+    },
+    {
+      "sweep_id": "S3",
+      "experiment_id": "E2",
+      "axis": "DGP parameter",
+      "parameter_quote": {
+        "value": "Deg",
+        "evidence_type": "quote",
+        "evidence": "Four values of the parameter Deg—1, 4, 8, 16 have been used in the experimal evaluation.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 40,
+        "section": "5.1.2 (Synthetic data generation process)",
+        "note": "'experimal' is the paper's spelling."
+      },
+      "authors_describe_as": {
+        "value": "conditional mean",
+        "evidence_type": "quote",
+        "evidence": "Synthetic input-target pairs (z, c) are randomly generated, according to a random function with a specified degree of nonlinearity",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 40,
+        "section": "5.1.2 (Synthetic data generation process)",
+        "note": "Deg appears in Eq. (45), which the paper introduces as the 'conditional mean' of the asset returns."
+      },
+      "presented": "yes",
+      "note": "Figure 6 shows Deg 1 and 16; Figure A2 shows all four values."
+    },
+    {
+      "sweep_id": "S4",
+      "experiment_id": "E2",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "It is evident in Figure 6 that DBB, I-MLE, FY and QPTL perform miserably as they generate regret even higher than the PF approach.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 49,
+        "section": "5.2.1 (Portfolio optimization problem)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Ten techniques; HSD is not applicable because of the quadratic constraint (PDF p. 48)."
+    },
+    {
+      "sweep_id": "S5",
+      "experiment_id": "E3",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "d",
+        "evidence_type": "quote",
+        "evidence": "The dataset contains four values of d: 12, 18, 24, 30.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 50,
+        "section": "5.2.1 (Warcraft shortest path problem)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 7 shows image sizes 12 and 30; Figure A3 shows all four."
+    },
+    {
+      "sweep_id": "S6",
+      "experiment_id": "E3",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The boxplots of comparative evaluations are summarized in Figure 7.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 50,
+        "section": "5.2.1 (Warcraft shortest path problem)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Nine techniques; HSD and QPTL could not be run (PDF p. 50)."
+    },
+    {
+      "sweep_id": "S7",
+      "experiment_id": "E4",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "Instance",
+        "evidence_type": "quote",
+        "evidence": "There are three instances of this scheduling problem. All the instances have 3 machines. The first, second, and third instances contain 10, 15, and 20 tasks, respectively.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 50,
+        "section": "5.2.1 (Energy-cost aware scheduling)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Figure 8 shows Instance 1; Figure A4 shows all three."
+    },
+    {
+      "sweep_id": "S8",
+      "experiment_id": "E4",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The boxplot of comparative evaluations for the first instance is presented in Figure 8.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 50,
+        "section": "5.2.1 (Energy-cost aware scheduling)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S9",
+      "experiment_id": "E5",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "capacity",
+        "evidence_type": "quote",
+        "evidence": "60, 120, and 180 are the three values of capacity with which the experiments are performed.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 43,
+        "section": "5.1.5 (Data description)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Capacity is a constraint parameter of the optimization problem, not of the data-generating process. Figure 9 shows capacity 60; Figure A5 shows all three."
+    },
+    {
+      "sweep_id": "S10",
+      "experiment_id": "E5",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "The boxplot corresponding to capacity value 60 is presented in Figure 9.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 51,
+        "section": "5.2.1 (Knapsack problem)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S11",
+      "experiment_id": "E6",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "ρ1, ρ2",
+        "evidence_type": "quote",
+        "evidence": "Three instantiations of the diverse bipartite matching problem are formed by changing the values of",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 51,
+        "section": "5.2.1 (Diverse bipartite matching)",
+        "note": "Quote cut before the Greek symbols; the sentence continues with the two diversity thresholds, set to (10%, 10%), (25%, 25%), (50%, 50%)."
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "The thresholds are constraint parameters of the optimization problem. Figure 10 shows 50%; Figure A6 shows all three."
+    },
+    {
+      "sweep_id": "S12",
+      "experiment_id": "E6",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "is presented in Figure 10. The boxplots of the other two instances can be found in Figure A6 in the Appendix.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 51,
+        "section": "5.2.1 (Diverse bipartite matching)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes"
+    },
+    {
+      "sweep_id": "S13",
+      "experiment_id": "E7",
+      "axis": "problem instance or size",
+      "parameter_quote": {
+        "value": "n",
+        "evidence_type": "quote",
+        "evidence": "Subset selection problems of three dimensions: n = 25, n = 50, and n = 100 are considered for evaluation.",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 52,
+        "section": "5.2.1 (Learning subset selections)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "k = n/5 moves with n. Figure 11 shows n = 25; Figure A7 shows all three."
+    },
+    {
+      "sweep_id": "S14",
+      "experiment_id": "E7",
+      "axis": "method or hyperparameter",
+      "parameter_quote": {
+        "value": "methods",
+        "evidence_type": "quote",
+        "evidence": "Figure 11 shows the average mismatch rates over the size n = 25 instances that were achieved by each DFL technique listed in Table 1",
+        "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+        "page": 52,
+        "section": "5.2.1 (Learning subset selections)"
+      },
+      "authors_describe_as": null,
+      "presented": "yes",
+      "note": "Six techniques: DBB, IMLE, DPO, HSD, QPTL, ENT."
+    }
+  ],
+  "claims": [
+    {
+      "quote": "SPO has slightly higher regret than the PF approach.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Regime: Deg 1."
+    },
+    {
+      "quote": "All the other DFL techniques have considerably higher regrets compared to PF.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null,
+      "note": "Regime: Deg 1."
+    },
+    {
+      "quote": "In contrast, the relative regret worsens for the PF approach, as the value of Deg parameter is increased.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "Deg (degree of the polynomial in the cost generator)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ]
+    },
+    {
+      "quote": "For Deg 8, PF is not the best as the predictive model is misspecified.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "Deg (degree of the polynomial in the cost generator)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "Read together with the preceding sentences (PF lowest at Deg 1): which method is best changes along Deg. Borderline with a single-setup ranking; see judgment_calls."
+    },
+    {
+      "quote": "For Deg 6, the best one FY, although its test regret is not very different from SPO, I-MLE and QPTL.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "For Deg 4, I-MLE has the lowest regret, closely followed by FY and SPO.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "It performs better than the PF approach only for Deg 6 and 8.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 48,
+      "section": "5.2.1 (Shortest path problem on a 5 × 5 grid)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "Deg (degree of the polynomial in the cost generator)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "'It' is HSD."
+    },
+    {
+      "quote": "Apparently, the PF approach performs very well in this problem; but SPO manages to outperform PF slightly in all cases except for Deg 1.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 49,
+      "section": "5.2.1 (Portfolio optimization problem)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "Sized gap ('slightly') between SPO and PF. The same sentence is also recorded as (a) and (c)."
+    },
+    {
+      "quote": "Apparently, the PF approach performs very well in this problem; but SPO manages to outperform PF slightly in all cases except for Deg 1.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 49,
+      "section": "5.2.1 (Portfolio optimization problem)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "Deg (degree of nonlinearity in the return generator)",
+      "links": [
+        "E2"
+      ],
+      "sweep_links": [
+        "S3"
+      ],
+      "note": "The SPO-versus-PF ordering is stated to hold at every Deg except 1."
+    },
+    {
+      "quote": "Apparently, the PF approach performs very well in this problem; but SPO manages to outperform PF slightly in all cases except for Deg 1.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 49,
+      "section": "5.2.1 (Portfolio optimization problem)",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "'performs very well' reads PF's absolute-regret level as near-optimal. No number is stated. See judgment_calls on the interpreted flag."
+    },
+    {
+      "quote": "It is evident in Figure 6 that DBB, I-MLE, FY and QPTL perform miserably as they generate regret even higher than the PF approach.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 49,
+      "section": "5.2.1 (Portfolio optimization problem)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "First, note that the PF approach, which is trained by minimizing MSE loss between the predicted cost and the true cost, performs significantly worse than the DFL techniques.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 50,
+      "section": "5.2.1 (Warcraft shortest path problem)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "In fact, the performance of the PF approach deteriorates as the image size increases.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 50,
+      "section": "5.2.1 (Warcraft shortest path problem)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "image size d",
+      "links": [
+        "E3"
+      ],
+      "sweep_links": [
+        "S5"
+      ]
+    },
+    {
+      "quote": "In fact, for sizes 12, 18, and 24, there are not many variations between SPO, Listwise, and MAP.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 50,
+      "section": "5.2.1 (Warcraft shortest path problem)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "FY and Pairwise perform slightly worse than the other DFL techniques.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 50,
+      "section": "5.2.1 (Warcraft shortest path problem)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E3"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "On the other hand, FY, SPO, I-MLE, Pairwise(diff) and MAP come out as the best performing ones closely followed by DBB.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 51,
+      "section": "5.2.1 (Energy-cost aware scheduling)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "Secondly, Listwise and Pairwise ranking performances are significantly worse than the PF approaches.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 51,
+      "section": "5.2.1 (Energy-cost aware scheduling)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "However, MAP, LTR losses, and FY perform poorly especially for high capacity values.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 51,
+      "section": "5.2.1 (Knapsack problem)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "knapsack capacity",
+      "links": [
+        "E5"
+      ],
+      "sweep_links": [
+        "S9"
+      ]
+    },
+    {
+      "quote": "Firstly note that relative regrets of all the techniques are very high (higher than",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 51,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "The sentence crosses the page break: the quote ends at the bottom of PDF p. 51 and continues on p. 52 with '80%) for all three instances.' Marked interpreted because the level is called 'very high'; see judgment_calls."
+    },
+    {
+      "quote": "I-MLE performs considerably better than all the other DFL techniques.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Regime: both diversity thresholds at 10%. The quote starts after the Greek symbols that open the sentence."
+    },
+    {
+      "quote": "QPTL, I-MLE and HSD are the top there techniques, with significantly lower regret than the rest.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Regime: both thresholds at 25%. 'there' is the paper's spelling."
+    },
+    {
+      "quote": "In the first two instances, other than I-MLE and QPTL, other DFL techniques do not significantly better than the PF approach.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "The missing verb is the paper's."
+    },
+    {
+      "quote": "DFL techniques such as SPO, FY, Listwise, Pairwise and MAP perform considerably better than the PF approach only in the third instances.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Sized gap ('considerably better') at the 50% thresholds. Also recorded as (a)."
+    },
+    {
+      "quote": "DFL techniques such as SPO, FY, Listwise, Pairwise and MAP perform considerably better than the PF approach only in the third instances.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Diverse bipartite matching)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "diversity thresholds ρ1, ρ2 (the three instantiations)",
+      "links": [
+        "E6"
+      ],
+      "sweep_links": [
+        "S11"
+      ],
+      "note": "The advantage is said to appear only at the third threshold setting."
+    },
+    {
+      "quote": "Figure A7 shows that most of the assessed techniques perform similarly",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Learning subset selections)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E7"
+      ],
+      "sweep_links": null,
+      "note": "Mismatch-rate metric. The sentence continues that DBB is worst regardless of the problem's dimension; that part is a ranking with no size and is not recorded separately."
+    },
+    {
+      "quote": "QPTL and IMLE each show a marginal advantage over the other techniques, but DPO and ENT are also competitive.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Learning subset selections)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E7"
+      ],
+      "sweep_links": null
+    },
+    {
+      "quote": "Across all techniques, variation in performance over the randomly generated datasets tends to diminish as problem size increases.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 52,
+      "section": "5.2.1 (Learning subset selections)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "problem size n",
+      "links": [
+        "E7"
+      ],
+      "sweep_links": [
+        "S13"
+      ],
+      "note": "The trend concerns the spread of the mismatch rate across training datasets, not its level."
+    },
+    {
+      "quote": "QPTL outperforms other techniques by a substantial margin in the bipartite matching problem.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 54,
+      "section": "5.2.3 Discussion, item (iii)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "Section 5.2.3 is treated as proximal (it sits inside the results section); see judgment_calls. If distal, the pointer is 'in the bipartite matching problem'."
+    },
+    {
+      "quote": "However, QPTL performs poorly compared to others in the scheduling problem, which is an ILP.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 54,
+      "section": "5.2.3 Discussion, item (iii)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E4"
+      ],
+      "sweep_links": null,
+      "note": "If treated as distal, the pointer is 'in the scheduling problem'."
+    },
+    {
+      "quote": "it exhibits higher regret specifically in the knapsack problem for Capacity=180 and in the bipartite matching problem when",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (iv)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "knapsack capacity; matching diversity thresholds ρ1, ρ2",
+      "links": [
+        "E5",
+        "E6"
+      ],
+      "sweep_links": [
+        "S9",
+        "S11"
+      ],
+      "note": "'it' is MAP. The quote is cut before the Greek symbols; the sentence ends with the thresholds being 25%. Borderline: MAP's regret is said to be higher at specific values of two sweeps. See judgment_calls."
+    },
+    {
+      "quote": "It results in low regret in the portfolio optimization problem; where some DFL techniques perform poorly.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (iv)",
+      "claim_type": "c",
+      "interpreted": "yes",
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E2"
+      ],
+      "sweep_links": null,
+      "note": "'It' is MAP. A qualitative level ('low regret') with no number; the interpreted flag is a judgment call."
+    },
+    {
+      "quote": "Among the LTR losses, Listwise and Pairwise often exhibit high variances, especially in the scheduling and the knapsack problems.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (v)",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "variance of relative regret on the scheduling and knapsack problems versus the other test problems",
+      "links": [
+        "E4",
+        "E5"
+      ],
+      "sweep_links": null,
+      "note": "A cross-problem comparison of the spread of the metric, not of its level. Borderline; see judgment_calls."
+    },
+    {
+      "quote": "Its performance is comparable to or slightly worse than MAP for most problems other than the synthetic shortest path problem with high values of Deg",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (v)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "'Its' is Pairwise(diff). 'most problems' is not enumerated; linked to all six regret-based experiments. Also recorded as (a)."
+    },
+    {
+      "quote": "Its performance is comparable to or slightly worse than MAP for most problems other than the synthetic shortest path problem with high values of Deg",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (v)",
+      "claim_type": "a",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": "Deg (degree of the polynomial in the shortest-path cost generator)",
+      "links": [
+        "E1"
+      ],
+      "sweep_links": [
+        "S1"
+      ],
+      "note": "Pairwise(diff)'s gap to MAP is said to change at high Deg, which the sentence goes on to gloss as the predictive model being completely misspecified."
+    },
+    {
+      "quote": "MAP tends to have regret as low as SPO in most test problems.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 55,
+      "section": "5.2.3 Discussion, item (vii)",
+      "claim_type": "d1",
+      "interpreted": null,
+      "location": "proximal",
+      "pointer": null,
+      "axis": null,
+      "links": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "sweep_links": null,
+      "note": "'most test problems' is not enumerated; linked to all six regret-based experiments."
+    },
+    {
+      "quote": "Empirical results presented in this article suggest that the performance of some DFL methods may be suboptimal when dealing with combinatorial optimization problems that contain non-linear constraints.",
+      "pdf_file": "Mandi2024_JAIRSurveyBenchmark.pdf",
+      "page": 57,
+      "section": "6. Future Research Directions (Theoretical guarantees)",
+      "claim_type": "b",
+      "interpreted": null,
+      "location": "distal",
+      "pointer": "combinatorial optimization problems that contain non-linear constraints",
+      "axis": "problems with non-linear constraints (the portfolio problem) versus the other test problems",
+      "links": [],
+      "sweep_links": null,
+      "note": "The only benchmark problem with a non-linear constraint is the portfolio problem. Typed (b) as a cross-problem reading; (c) is the alternative. See judgment_calls."
+    }
+  ],
+  "judgment_calls": [
+    {
+      "about": "Location of claims in Section 5.2.3 'Discussion'",
+      "readings": "Proximal: it is a subsection of Section 5.2 'Experimental Results and Analysis' and pass 1 lists 5.2.3 among the sections of E1-E6. Distal: it is titled 'Discussion', summarizes across problems, and refers to experiments by problem name.",
+      "pages": "PDF pp. 54-55",
+      "lean": "Proximal, with explicit links. If ruled distal, drop the links; the problem names in each quote serve as pointers (noted on the two item (iii) claims)."
+    },
+    {
+      "about": "E3 data_provenance (Warcraft terrain maps)",
+      "readings": "Semi-synthetic: an external image benchmark built from an existing game tileset, with costs assigned by the benchmark designers. Synthetic: neither images nor costs are real-world observations. Real: a fixed public dataset not generated by these authors from a parametric process.",
+      "pages": "PDF p. 41",
+      "lean": "Semi-synthetic; the generator block is filled accordingly ('other named generator', unchanged). y_given_x is deterministic on any reading, backed by the 'fixed underlying cost' quote."
+    },
+    {
+      "about": "E2 absolute regret: definition and aggregation",
+      "readings": "The paper never writes a formula for absolute regret. Reading 1: Eq. (50) with the per-instance denominator removed, i.e. the test-set mean of per-instance look-ahead regret (denominator none, aggregation mean). Reading 2: aggregation unknown (could be a sum).",
+      "pages": "PDF pp. 46, 48, 49, 61",
+      "lean": "Reading 1; metric_definition is recorded as 'partial'. p. 49's 'average test regret' is consistent but could refer to averaging over trials."
+    },
+    {
+      "about": "E2 generator_change",
+      "readings": "Unchanged or parameters only: the paper says the experiment is 'adopted from' Elmachtoub and Grigas (2022) and announces no modification. Unclear: the generator is re-described in the paper's own notation with symbol inconsistencies, and, unlike E1, there is no statement that the original generator code was used.",
+      "pages": "PDF p. 40",
+      "lean": "Unclear, following the protocol rule for re-described generators. The printed formulas show no deliberate change."
+    },
+    {
+      "about": "E2 optimal_value_can_change_sign",
+      "readings": "No: the zero portfolio is feasible, so the optimal value is never negative. Yes: returns change sign and the optimum is exactly zero in some instances, which is why the paper abandons relative regret.",
+      "pages": "PDF p. 48",
+      "lean": "No (literal reading), with the zero-optimum fact in the note."
+    },
+    {
+      "about": "E1 optimal_value_can_change_sign at Deg = 1",
+      "readings": "No: by Eq. (43) costs are strictly positive for even Deg and negative at Deg 1 only in an extreme tail of the linear term. Unknown: the paper does not give the distribution of B and never discusses sign.",
+      "pages": "PDF p. 39",
+      "lean": "No, from Eq. (43)."
+    },
+    {
+      "about": "Eq. (50) applied to maximization problems (E5 knapsack, E6 matching)",
+      "readings": "As written, the numerator of Eq. (50) is non-positive for a maximization problem. Reading 1: the sign is flipped in practice and the metric is the same per-instance relative regret. Reading 2: the metric for these problems is not fully defined.",
+      "pages": "PDF pp. 43, 44, 46",
+      "lean": "Reading 1; metric_definition is kept as 'formula' with the sign issue noted on E5 and E6."
+    },
+    {
+      "about": "problem_origin for E3, E4 and E6",
+      "readings": "E3: generated (stylized grid) vs benchmark instance (a published dataset). E4: benchmark instance (the paper cites the CSPLib energy-cost aware scheduling problem and an earlier paper's setup) vs unclear (the source of the task and machine parameters is never stated outright). E6: generated (bipartite split and arbitrary thresholds) vs real instance (node sets and field-of-study indicators from CORA).",
+      "pages": "PDF pp. 41, 43, 44, 50, 51",
+      "lean": "E3 generated; E4 benchmark instance; E6 generated."
+    },
+    {
+      "about": "E5 generator label",
+      "readings": "Other named generator: the paper cites Mandi et al. (2020) for the construction ('as done by'). Authors' own: the cited paper shares its first author with this one.",
+      "pages": "PDF pp. 42-43",
+      "lean": "Other named generator, unchanged."
+    },
+    {
+      "about": "Regime-specific 'which method is best' statements",
+      "readings": "Statements such as 'For Deg 8, PF is not the best', 'only for Deg 6 and 8', 'only in the third instances', 'especially for high capacity values', and MAP's 'higher regret specifically in ... Capacity=180' can be read as (a) behaviour along a sweep, or as rankings within one fixed setup (not claims).",
+      "pages": "PDF pp. 48, 51, 52, 55",
+      "lean": "Recorded as (a) when the sentence conditions on sweep values. Plain per-setting rankings with no size (e.g. 'For Deg 2, both PF and SPO have lowest regret') are not recorded."
+    },
+    {
+      "about": "'interpreted' flag on qualitative levels",
+      "readings": "'very high (higher than 80%)', 'performs very well' and 'results in low regret' could be interpreted (an evaluative reading of the level as far from or near optimal) or merely stated.",
+      "pages": "PDF pp. 49, 51-52, 55",
+      "lean": "Interpreted = yes for all three, since each attaches an evaluative reading. The 80% statement is the only one with a number."
+    },
+    {
+      "about": "Type of the Section 6 claim and of Discussion item (v)",
+      "readings": "The Section 6 sentence ('may be suboptimal ... non-linear constraints') could be (b) (methods do worse on the non-linearly-constrained problem than elsewhere) or (c) (a level read as suboptimal). Item (v)'s 'high variances, especially in the scheduling and the knapsack problems' could be (b) (cross-problem comparison of spread) or not a claim, since it concerns variance rather than level.",
+      "pages": "PDF pp. 55, 57",
+      "lean": "(b) for both."
+    },
+    {
+      "about": "Statements not recorded as claims",
+      "readings": "Discussion item (i) (SPO 'consistently robust across the test problems') and item (ii) (four methods 'perform worse than the PF approach for the portfolio optimization problem') read results across or within problems but state no size, trend along a sweep, or level.",
+      "pages": "PDF p. 54",
+      "lean": "Not recorded: rankings or consistency statements without a size. Item (ii)'s content is captured by the p. 49 'perform miserably' claim and the Section 6 distal claim."
+    }
+  ],
+  "notes": "The frozen enumeration was used as is; I have no objection to it. All results are boxplots; the paper has no results table, so reported_precision is null throughout. Relative regret (Eq. 50, PDF p. 46) is a per-instance ratio averaged over the test set; E2 reports absolute regret because the per-instance optimum can be zero. E7 is a solution-distance metric, so only reference_solution, aggregation and summary_over_replications are filled, with the remaining metric fields null. Not recorded as sweeps: Figure 12 (per-epoch training time on E4, no decision-quality metric) and Figures A8/A9 (regret against training step). Hyperparameter grids (Table 3) are tuning only and are not recorded. Quotes were cut to avoid hatted symbols, Greek letters and compounds hyphenated across line breaks; cuts are flagged in notes. Sample sizes are stated only for E1 (1000 train, 10,000 test) and E7 (1000 train). Appendix C refers to an 'Online Appendix' with tuned hyperparameters that is not part of the PDF.",
+  "_run": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "effort": "high",
+    "prompt_hash": "bd5f204ce92d",
+    "pipeline_version": "5974676",
+    "batch_id": "msgbatch_01KKUWFQmG9NEUtZWVRraCJF",
+    "custom_id": "SEED-JAIR_p2_r2_a1",
+    "run_date": "2026-12-13",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 15473,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 205187,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 84655,
+      "output_tokens_details": {
+        "thinking_tokens": 43413
+      },
+      "service_tier": "batch",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "structure_errors": [
+      "E7.metric.metric_definition: null but not nullable",
+      "E7.metric.optimization_sense: null but not nullable",
+      "E7.metric.optimal_value_can_change_sign: null but not nullable"
+    ],
+    "fragments_checked": 178,
+    "fragments_failed": 0
+  }
+}
