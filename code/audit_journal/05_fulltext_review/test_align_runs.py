@@ -425,6 +425,21 @@ def test_links_voted_entry_by_entry():
     assert A.vote_entries({1: ["a", "b"], 2: ["b", "c"], 3: ["c", "a", "d"]}, 3) == ["a", "b", "c"]
 
 
+def test_quote_with_dropped_ligatures_verifies():
+    """The API's text layer can lose ligature glyphs (SW0072: 'specifc', 'fnal'); the model then
+    quotes what it read. Such a quote verifies, at its position in the normalized page text."""
+    from quotecheck import check_fragment, drop_f_ligatures
+    page = "An efficient first\nstep. Whether the agent can reach a specific destination, in the final\noffline run."
+    ok, off, variant = check_fragment("the agent can reach a specifc destination, in the fnal ofine run", page)
+    assert ok and variant == "ligatures_dropped"
+    assert off == normalize(page).index("the agent can reach")
+    assert check_fragment("reach a specific destination", page)[2] == "exact"
+    assert not check_fragment("reach a terrific destination", page)[0]
+    text, starts = drop_f_ligatures("office file")
+    assert text == "ofce fe" and starts == [0, 1, 4, 5, 6, 7, 10, 11]
+    assert drop_f_ligatures("ofine")[0] == drop_f_ligatures("offline")[0] == "ofne"
+
+
 def test_unverified_claim_quote_is_dropped():
     p1, p2, loc = load("EG")
     runs = three(p2)
