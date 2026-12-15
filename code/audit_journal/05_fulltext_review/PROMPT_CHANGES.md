@@ -1,6 +1,6 @@
 # Prompt changes pending for the full run
 
-*Started 2026-12-14; status at the end of that day: P1, P2, P9–P14 ruled; P3–P8 proposed; P15
+*Started 2026-12-14; status at the end of that day: P1, P2, P9–P14 ruled; P18 ruled in part; P3–P8, P16, P17 proposed; P15
 rejected.* Changes to `pass1_prompt.md` and `pass2_prompt.md` that the model pilot
 (`data/audit_journal/05_fulltext_review/runs/pilot/`) showed are needed. **None is applied yet.**
 They are applied together, once, after VG's adjudication of the pilot, because a changed prompt
@@ -16,8 +16,8 @@ Each entry names the evidence from the pilot and every file that must change wit
 |---|---|---|
 | P1 | `aggregation`: define every value; five-value vocabulary; `unknown` only for a ratio whose order is unstated | ruled 2026-12-14 (the addition too) |
 | P2 | `prediction_role`: add a value for predictions that are neither objective coefficients nor constraint parameters | ruled 2026-12-14 |
-| P3 | Sweep `axis`: say where training epochs and input variants go | proposed |
-| P4 | `problem_origin`: separate "generated" from "benchmark instance" | proposed |
+| P3 | Sweep `axis`: four placement rules, so `other` becomes rare | ruled 2026-12-14 |
+| P4 | `problem_origin`: separate "generated" from "benchmark instance" | ruled 2026-12-14 (as proposed) |
 | P5 | Solution-distance metrics: leave the unused metric fields empty | proposed |
 | P6 | Claim types: boundary examples for (a) against (d1) and (d2) against (c) | proposed |
 | P7 | `results_reported_as`: add "prose only" | proposed (the validator already accepts it) |
@@ -29,6 +29,9 @@ Each entry names the evidence from the pilot and every file that must change wit
 | P13 | `generator`: use the listed value when the paper cites a listed generator | ruled 2026-12-14 |
 | P14 | Sweeps: one `methods` sweep per experiment | ruled 2026-12-14 (VG: fine if it changes little) |
 | P15 | Judgment calls and notes: only those that could change a recorded value | **rejected by VG 2026-12-14**: not worth losing the information |
+| P16 | `objective_in_prediction`: affine in the learned model's output, before any fixed transformation | proposed (VG asked for it, 2026-12-14) |
+| P17 | `prediction_role`: a learned layer whose output a solver layer projects | proposed (VG asked for it, 2026-12-14) |
+| P18 | `generator`: three Kallus-paper setups added; common data sources get named values | ruled in part 2026-12-14 (VG); the mechanism and three further generators proposed |
 
 ## P1. `aggregation` — ruled by VG, 2026-12-14
 
@@ -66,7 +69,8 @@ routes such metrics to review (J4, ruled 2026-12-11).
 
 **Files.** `pass2_prompt.md` (vocabulary and definitions); `validate_pass2.py` (`VOCAB`, and
 `canonical_value` maps the old values `mean`, `sum`, `cumulative`, `population expectations` so
-saved runs still compare); `classify_claims.py` (`AGGREGATIONS`) and `test_classify_claims.py`;
+saved runs still compare); `classify_claims.py` (`AGGREGATIONS`) and `test_classify_claims.py`
+(**applied 2026-12-14, session A**: five values plus `translate_aggregation` for the old ones);
 `notes/journal_extraction_protocol.md` §4; the three hand pass-2 records in `pilot/`.
 
 ## P2. `prediction_role` — ruled by VG, 2026-12-14
@@ -85,18 +89,38 @@ sequential problem. Inclusion treats it as out of scope, like `constraint parame
 `notes/journal_extraction_protocol.md` §1.4; the inclusion rule when the classification step
 is written.
 
-## P3. Sweep `axis` — proposed
+## P3. Sweep `axis` — ruled by VG, 2026-12-14
 
 **Evidence.** Opus splits on 14 of 165 sweeps, all between "method or hyperparameter" and
 "other": training epochs, and an input variant ("40% of edges observed" against the full graph,
 SF0292).
 
-**Change.** State that training epochs and other settings of the training procedure are
+**Change (as first proposed).** State that training epochs and other settings of the training procedure are
 "method or hyperparameter". Give a rule for variants of what the learner observes: propose
 "other (text)", decided on review as now, since it is neither the learning method nor a
 parameter of the data-generating process as the protocol defines it.
 
-## P4. `problem_origin` — proposed
+**Ruling (VG, 2026-12-14, session A).** The pilot's `other` sweeps (23 on Opus, 26 on Fable) fall
+into four kinds; the prompt's axis definition gains one rule for each:
+1. Settings of the training or inference procedure — epochs, iterations, the base model, a
+   method's tuning level such as a conformal α, the number of rollouts — are **method or
+   hyperparameter**.
+2. The number of rounds or the horizon of an online problem is **training-set size**.
+3. What the learner observes (which features; a partial or the full input, as in SF0292) is a
+   **DGP parameter**: it changes the joint law of (X, Y) the learner faces, and so the premium.
+4. A slice of the data (a product category, SF0100; a site, SW0260; a time period, SW0225) is a
+   **DGP parameter**: the optimization problem is unchanged and the population the data come from
+   changes. (Claude first proposed "problem instance or size"; VG asked, and the instances showed
+   no change to the optimization problem.)
+
+Also state in the prompt (VG): **"problem instance or size" covers every sweep that changes the
+optimization problem** — its size, its constraint set, or the instance — whether or not the DGP
+changes with it. A change of problem size usually changes the DGP too, because Y must have the
+dimension of the new problem; such a sweep is still recorded as "problem instance or size", and so
+is one that changes only the constraint set. `premium_can_change` is yes for both axes, so the
+choice affects only the sweep-level table by axis and whether `authors_describe_as` is asked.
+
+## P4. `problem_origin` — ruled by VG, 2026-12-14: accepted as proposed
 
 **Evidence.** Fable splits on 20 of 67 slots, mostly "generated" against "benchmark instance",
 where the data come from a benchmark's generator; the models' voted values differ on 20 of 56.
@@ -229,3 +253,81 @@ is about half of all output tokens, so the saving is of the order of 10% of outp
 
 **Change.** "Record a judgment call only when the other reading would change a value you
 recorded; at most five per record. Write a note only where rule 6 requires one."
+
+## P16. `objective_in_prediction`: affine in what — proposed
+
+**Evidence (session A, 2026-12-14).** SF0100 (multiproduct price optimization) decides whether the
+paper is counted. Revenue is linear in the forecast sales D̃, and D̃ = Σ min{inventory, predicted
+demand û}. Opus (2 of 3 calls, the outvoted call agreeing with Fable) records "not affine",
+reading the prediction as û; Fable (unanimous) records "affine", reading it as D̃. Both models
+note the other reading. The dissent check (`classify_run.py`, comparison §6) flags it from
+inside either extraction.
+
+**Change.** "Affine means affine in the learned model's output, before any fixed transformation
+the paper applies to it (a minimum with inventory, a rounding, a projection). If the output passes
+through such a transformation before it enters the objective, record `not affine`." The
+newsvendor example the prompt already gives is the same case. Under this rule SF0100 is not
+affine and is excluded.
+
+**Files.** `pass2_prompt.md` (definition and a worked example); `notes/journal_extraction_protocol.md`
+§1.4 (the affine examples).
+
+## P17. `prediction_role`: a learned layer feeding a solver layer — proposed
+
+**Evidence (session A, 2026-12-14).** SF0289 E3 (partial graph matching): a network outputs a
+matrix of matching scores, which a LinSAT layer projects onto a partial matching; the metric is
+solution-distance. Opus (3 of 3) records `none` ("the learned model replaces the solver"), so the
+experiment fails Gate A; Fable (5 of 5) records `objective coefficients`, `affine`, so it is
+included. No headline count moves (a solution-distance-only paper is outside the count), but
+end-to-end layers of this kind will recur.
+
+**Change.** "If the learned model's output is the input to an optimization or projection layer
+(LinSAT, a differentiable solver, a projection onto the feasible set), the output is the
+prediction: record its role in that problem (objective coefficients when it weights the
+objective). Record `none` only when no optimization problem takes the output as a parameter (the
+network emits the decision directly)."
+
+**Files.** `pass2_prompt.md`; `notes/journal_extraction_protocol.md` §1.4 (`prediction_role` gloss).
+
+## P18. `generator` list and named data sources — ruled in part
+
+**Evidence (session B, 2026-12-14).** A scan of the 296 non-test papers with cached text
+(`data/audit_journal/05_fulltext_review/generator_scan/`, README there): every paper's data
+sources labeled by hand, from a digest of its data sentences and from every sentence that pairs a
+data cue with a citation, with recall checks by source name, by formula fingerprint and by a
+sweep for "<Name> dataset/benchmark/instances". Shared synthetic generators are few: the E&G
+shortest-path family (E&G and PyEPO) is used in 23 papers, any listed generator in 24. The other
+shared sources are mostly real or semi-synthetic data (counts in `generator_candidates.csv`).
+The PyEPO version in the corpus (SF0270) has no portfolio generator; no non-test paper uses
+PyEPO portfolio.
+
+**Change, ruled by VG.**
+1. `generator` gains three values: Hu, Kallus & Mao (2022) stochastic shortest path (3 papers);
+   Bertsimas & Kallus (2020) shipment planning (2); Kallus & Mao (2023) CVaR portfolio (2). No
+   premium code exists for any of the three yet.
+2. Data sources shared across papers get named values, so experiments on the same data can be
+   grouped. Candidates with at least two papers: Warcraft maps (15); ICON / SEM-O energy prices,
+   with the knapsack and scheduling instances built on them (16); Quandl / Nasdaq S&P 500
+   stocks (9); PJM grid data, including Donti et al.'s power scheduling (9); CORA bipartite
+   matching, Wilder et al. and Ferber et al.'s diverse variant (6); Hong Kong port-state-control
+   inspection records (6); Shah et al. (2022) LODL domains (5); Amos & Kolter (2017) sudoku (4);
+   Kallus & Mao (2023) Uber Movement travel times (2); Paulus et al. (2021) knapsack data (2);
+   Fama-French factors (2); MNIST (11); CIFAR (5); MovieLens (4); BeerAdvocate (4); SPair-71k /
+   Pascal VOC keypoints (4); UCI repository (4).
+
+**Proposed, not ruled.**
+- *Mechanism.* A new pass-2 field `data_source` with the closed list above plus "other named data
+  source (name and citation)", "authors' own" and "unknown", filled by the rule of P13 (use the
+  listed value when the paper names or cites the source). `dataset_name` keeps the paper's own
+  quoted name. The alternative is no prompt change: map the free-text `dataset_name` to the
+  list in code after the run, as `known_benchmarks.csv` does (ruling 10). The field is preferred
+  because P13 showed the models name the same source differently.
+- *Three more generators,* each used by 2–3 papers, no premium code: Donti et al. (2017)
+  inventory (3); Bertsimas & Van Parys (2022) newsvendor with temperature and weekday features
+  (2); Demirović et al. artificial knapsack (2). Promote, or leave as "other named generator".
+- *PyEPO portfolio:* keep on the list (no cost) or drop (no non-test paper uses it).
+
+**Files.** `pass2_prompt.md` (the `generator` row, a `data_source` row); `validate_pass2.py`
+(both vocabularies); `notes/journal_extraction_protocol.md` §5 (list, facts for the new
+generators) and §1 (field table); `classify_run.py` if the experiment-level shares are to be
+reported by data source.
