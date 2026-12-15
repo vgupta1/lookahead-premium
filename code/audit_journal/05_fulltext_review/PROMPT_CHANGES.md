@@ -1,6 +1,6 @@
 # Prompt changes pending for the full run
 
-*Started 2026-12-14; status at the end of that day: P1, P2, P9–P14 ruled; P18 ruled in part; P3–P8, P16, P17 proposed; P15
+*Started 2026-12-14; status at the end of that day: P1–P14, P18 ruled; P16, P17 proposed; P15
 rejected.* Changes to `pass1_prompt.md` and `pass2_prompt.md` that the model pilot
 (`data/audit_journal/05_fulltext_review/runs/pilot/`) showed are needed. **None is applied yet.**
 They are applied together, once, after VG's adjudication of the pilot, because a changed prompt
@@ -18,10 +18,10 @@ Each entry names the evidence from the pilot and every file that must change wit
 | P2 | `prediction_role`: add a value for predictions that are neither objective coefficients nor constraint parameters | ruled 2026-12-14 |
 | P3 | Sweep `axis`: four placement rules, so `other` becomes rare | ruled 2026-12-14 |
 | P4 | `problem_origin`: separate "generated" from "benchmark instance" | ruled 2026-12-14 (as proposed) |
-| P5 | Solution-distance metrics: leave the unused metric fields empty | proposed |
-| P6 | Claim types: boundary examples for (a) against (d1) and (d2) against (c) | proposed |
-| P7 | `results_reported_as`: add "prose only" | proposed (the validator already accepts it) |
-| P8 | Write the bare vocabulary label, without the gloss | proposed |
+| P5 | Solution-distance metrics: say which unused metric fields are empty | ruled 2026-12-14 (amended) |
+| P6 | Claim types: boundary rules for (c) against (d1)/(d2), (a) against (d1), (a) against (b) | ruled 2026-12-14 |
+| P7 | `results_reported_as`: add "prose only" | ruled 2026-12-14 (as proposed) |
+| P8 | Write the bare vocabulary label, without the gloss | ruled 2026-12-14 (as proposed) |
 | P9 | `denominator`: a denominator with an added constant or an absolute value is recorded as the underlying quantity | ruled 2026-12-14 |
 | P10 | Figure and table labels without panel letters | ruled 2026-12-14 (the alignment code already ignores panels) |
 | P11 | Feasibility and violation rates are not decision-quality metrics, so they make no experiment | ruled 2026-12-14 |
@@ -31,7 +31,7 @@ Each entry names the evidence from the pilot and every file that must change wit
 | P15 | Judgment calls and notes: only those that could change a recorded value | **rejected by VG 2026-12-14**: not worth losing the information |
 | P16 | `objective_in_prediction`: affine in the learned model's output, before any fixed transformation | proposed (VG asked for it, 2026-12-14) |
 | P17 | `prediction_role`: a learned layer whose output a solver layer projects | proposed (VG asked for it, 2026-12-14) |
-| P18 | `generator`: three Kallus-paper setups added; common data sources get named values | ruled in part 2026-12-14 (VG); the mechanism and three further generators proposed |
+| P18 | `generator`: six setups added; new `data_source` field naming shared data sources | ruled 2026-12-14 (VG) |
 
 ## P1. `aggregation` — ruled by VG, 2026-12-14
 
@@ -130,30 +130,59 @@ The field feeds only the descriptive cross-tab.
 instance from a library or competition; "generated" when the paper or a generator draws the
 constraint parameters, even when the generator belongs to a benchmark library.
 
-## P5. Solution-distance metrics — proposed
+## P5. Solution-distance metrics — ruled by VG, 2026-12-14 (amended)
 
 **Evidence.** `optimization_sense`, `optimal_value_can_change_sign` and `metric_definition`
 split mostly between a value and empty on solution-distance metrics, where the prompt says
 only three fields are needed.
 
-**Change.** Say outright: for a solution-distance metric set these three fields to null.
+**Change (as first proposed).** Say outright: for a solution-distance metric set these three fields to null.
 
-## P6. Claim types — proposed
+**Ruling (VG, 2026-12-14, session A, Claude's amended proposal).** For a solution-distance metric,
+`optimization_sense` and `optimal_value_can_change_sign` are null (neither means anything for a
+distance between decisions); `metric_definition` is **filled**, as for any metric, so that the
+§8 finding on how well papers define their metrics covers every metric. Pilot instability on
+these fields is mostly on solution-distance experiments (Opus: 10 of 13 `optimization_sense`
+splits, 9 of 11 `metric_definition`; Fable: 6 of 6 and 6 of 10). No classification reads them.
+
+## P6. Claim types — ruled by VG, 2026-12-14
 
 **Evidence.** Real type splits on 13 of 239 claims (Opus) and 14 of 246 (Fable): (a) against
 (d1) on Opus, (d2) against (c) on Fable.
 
-**Change.** One boundary example for each pair. Wording to draft after the adjudication, which
+**Change (as first proposed).** One boundary example for each pair. Wording to draft after the adjudication, which
 will show which reading is right.
 
-## P7. `results_reported_as` — proposed
+**Ruling (VG, 2026-12-14, session A).** The decisive case was SW0260 (raw portfolio returns: no
+oracle, no denominator): "LDR disappointingly performs as if it were oblivious to the side
+information" and "LDR indeed performs as poorly as the model that disregards the side
+information" — (c) on Opus (2 of 3 calls), (d1) on Fable. **VG: the read is (d1).** As (c) the
+sentences are contaminated on shift and scale; as (d1) they are clean, so the ruling moves
+SW0260 to clean on Opus (headline 5/5 → 4/5 there). Three rules go into the prompt, with these
+examples:
+1. **(c) against (d1)/(d2).** A level is read as meaningful by itself (c) only when it is judged
+   without another method as the reference: as small or large, near optimal, difficult, or as
+   room left for improvement. A sentence that measures one method against another method or a
+   baseline is a gap — (d1) or (d2) — even when it uses words of judgment ("disappointingly",
+   "fail miserably"). "LDR performs as poorly as the model that ignores the side information" is
+   (d1). A comparison with the oracle ("near optimal") stays (c): the oracle is not a method.
+2. **(a) against (d1).** If the sentence says how a gap or a ranking changes as a parameter varies
+   ("except when deg = 1", "with larger τ"), record (a) along that sweep; if it also states the
+   size of a gap, record (d1) as well (one record per type, ruling 9). A gap stated in one regime,
+   or the same in every regime, is (d1) alone. Example: "when n ∈ {100, 1,000}, random forests
+   almost always performs worst, except when n = 1,000 and deg ∈ {6, 8}" is (a).
+3. **(a) against (b).** Ruling 9 restated with an example: "comparable to or slightly worse than
+   MAP for most problems other than the synthetic shortest path problem with high values of Deg"
+   makes two claims, across problems (b) and along Deg (a), and gets one record for each.
+
+## P7. `results_reported_as` — ruled by VG, 2026-12-14: accepted as proposed
 
 **Evidence.** Both models invented "prose only" for experiments whose results appear in no
 table or plot. The validator accepts it since 2026-12-14.
 
 **Change.** Add "prose only" to the prompt's list.
 
-## P8. Bare labels — proposed
+## P8. Bare labels — ruled by VG, 2026-12-14: accepted as proposed
 
 **Evidence.** Runs copy a label with the gloss the prompt prints after it (`problem_origin`:
 227 times on Fable). `canonical_value` now compares these correctly, so this is tidiness.
@@ -161,7 +190,7 @@ table or plot. The validator accepts it since 2026-12-14.
 **Change.** One sentence: "For a closed-vocabulary field write the label alone, without the
 explanation that follows it in the tables."
 
-## P9. `denominator` with an added constant or an absolute value — proposed; question for VG
+## P9. `denominator` with an added constant or an absolute value — ruled by VG, 2026-12-14
 
 **Evidence.** Raised by VG on 2026-12-14 for `aggregation`: denominators such as 1 + cost or
 |cost| occur (the absolute value perhaps often). The `denominator` vocabulary has the same gap.
@@ -180,7 +209,7 @@ absolute value does not prevent that. No new field.
 sum` (or `indicators`). Use `unknown` only when the metric is a ratio and the paper does not say
 whether instances are aggregated before or after dividing."
 
-## P10. Figure and table labels — proposed
+## P10. Figure and table labels — ruled by VG, 2026-12-14
 
 **Evidence.** One model writes "Figure 3" where the other writes "Figure 3b"; the matcher then
 found no shared label. Within Fable's own runs this left 5 of SW0017's experiments unfrozen.
@@ -189,7 +218,7 @@ the records uniform as well.
 
 **Change.** "Give a figure's or table's label without panel letters: `Figure 3`, not `Figure 3b`."
 
-## P11. Which metrics make an experiment — needs VG's ruling
+## P11. Which metrics make an experiment — ruled by VG, 2026-12-14
 
 **Evidence.** SW0072 (driving) reports trajectory error together with an overlap rate and an
 offroad rate. Fable lists each rate as its own experiment (6 experiments, the rates typed
@@ -205,7 +234,7 @@ It creates no experiment and is not recorded as a sibling metric. The prompt (pa
 experiments") and the protocol (§1.1) say so; the e-companion's description of the procedure
 must say so too.
 
-## P12. `data_provenance` for benchmark datasets — needs VG's ruling
+## P12. `data_provenance` for benchmark datasets — ruled by VG, 2026-12-14
 
 **Evidence.** Warcraft is "real" in the hand records and on Fable, "semi-synthetic" on Opus
 (PyEPO and the JAIR survey both); the models differ on 4 of 56 experiments. The definition
@@ -226,7 +255,7 @@ examples to the prompt.
 **Files.** `pass2_prompt.md`; `notes/journal_extraction_protocol.md` §1.4 and §6 (done
 2026-12-14); the classification step (`f_star_status`).
 
-## P13. `generator` — proposed
+## P13. `generator` — ruled by VG, 2026-12-14
 
 **Evidence.** A paper that says it uses Elmachtoub and Grigas's generator is recorded as
 "other named generator: Elmachtoub…" by one model and "E&G shortest path" by the other (2
@@ -235,7 +264,7 @@ experiments).
 **Change.** "When the paper names a generator on the list, or cites its paper, use the listed
 value."
 
-## P14. Sweeps over methods — proposed
+## P14. Sweeps over methods — ruled by VG, 2026-12-14
 
 **Evidence.** 30 sweeps (Opus) and 44 (Fable) were recorded by a single run and dropped, against
 165 and 169 kept. They are mostly method or hyperparameter variations listed at different
@@ -245,7 +274,7 @@ any of them, so they affect stability and cost, not the headline.
 **Change.** "Record the comparison among methods as one `methods` sweep per experiment. Record a
 hyperparameter as its own sweep only when a figure or table is devoted to it."
 
-## P15. Judgment calls and notes — proposed (cost)
+## P15. Judgment calls and notes — rejected by VG, 2026-12-14
 
 **Evidence.** 731 judgment calls (Opus) and 1,044 (Fable) across 116 records each; judgment
 calls, paper notes and field notes are 19% (Opus) and 31% (Fable) of the JSON returned. Thinking
@@ -289,7 +318,7 @@ network emits the decision directly)."
 
 **Files.** `pass2_prompt.md`; `notes/journal_extraction_protocol.md` §1.4 (`prediction_role` gloss).
 
-## P18. `generator` list and named data sources — ruled in part
+## P18. `generator` list and named data sources — ruled
 
 **Evidence (session B, 2026-12-14).** A scan of the 296 non-test papers with cached text
 (`data/audit_journal/05_fulltext_review/generator_scan/`, README there): every paper's data
@@ -315,17 +344,25 @@ PyEPO portfolio.
    Fama-French factors (2); MNIST (11); CIFAR (5); MovieLens (4); BeerAdvocate (4); SPair-71k /
    Pascal VOC keypoints (4); UCI repository (4).
 
-**Proposed, not ruled.**
-- *Mechanism.* A new pass-2 field `data_source` with the closed list above plus "other named data
-  source (name and citation)", "authors' own" and "unknown", filled by the rule of P13 (use the
-  listed value when the paper names or cites the source). `dataset_name` keeps the paper's own
-  quoted name. The alternative is no prompt change: map the free-text `dataset_name` to the
-  list in code after the run, as `known_benchmarks.csv` does (ruling 10). The field is preferred
-  because P13 showed the models name the same source differently.
-- *Three more generators,* each used by 2–3 papers, no premium code: Donti et al. (2017)
-  inventory (3); Bertsimas & Van Parys (2022) newsvendor with temperature and weekday features
-  (2); Demirović et al. artificial knapsack (2). Promote, or leave as "other named generator".
-- *PyEPO portfolio:* keep on the list (no cost) or drop (no non-test paper uses it).
+**Further rulings (VG, 2026-12-14, later the same day).**
+3. *Mechanism:* a new pass-2 field `data_source` with the closed list in item 2, filled by the rule
+   of P13 (use the listed value when the paper names or cites the source). `dataset_name` keeps
+   the paper's own quoted name. The list keeps a slot for anything else: **"other named data
+   source" (name and citation)**, plus "authors' own" and "unknown". (`generator` already has
+   "other named generator"; it stays.)
+4. *Three more generators promoted:* Donti et al. (2017) inventory (3 papers); Bertsimas & Van
+   Parys (2022) newsvendor with temperature and weekday features (2); Demirović et al. artificial
+   knapsack (2). No premium code for any of them yet.
+5. *PyEPO portfolio stays on the list,* although no non-test paper uses it.
+
+**Resulting `generator` list:** E&G shortest path; E&G portfolio; PyEPO shortest path; PyEPO
+knapsack; PyEPO TSP; PyEPO portfolio; Hu, Kallus & Mao (2022) shortest path; Bertsimas & Kallus
+(2020) shipment planning; Kallus & Mao (2023) CVaR portfolio; Donti et al. (2017) inventory;
+Bertsimas & Van Parys (2022) newsvendor; Demirović et al. artificial knapsack; other named
+generator (name and citation); authors' own; unknown.
+
+**Resulting `data_source` list:** the seventeen sources in item 2; other named data source (name
+and citation); authors' own; unknown.
 
 **Files.** `pass2_prompt.md` (the `generator` row, a `data_source` row); `validate_pass2.py`
 (both vocabularies); `notes/journal_extraction_protocol.md` §5 (list, facts for the new
