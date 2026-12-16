@@ -1,6 +1,6 @@
 # Prompt changes pending for the full run
 
-*Started 2026-12-14; status at the end of that day: P1–P14, P18 ruled; P16, P17 proposed; P15
+*Started 2026-12-14; status 2026-12-15: P1–P14 and P16–P20 ruled; P15
 rejected.* Changes to `pass1_prompt.md` and `pass2_prompt.md` that the model pilot
 (`data/audit_journal/05_fulltext_review/runs/pilot/`) showed are needed. **None is applied yet.**
 They are applied together, once, after VG's adjudication of the pilot, because a changed prompt
@@ -29,9 +29,11 @@ Each entry names the evidence from the pilot and every file that must change wit
 | P13 | `generator`: use the listed value when the paper cites a listed generator | ruled 2026-12-14 |
 | P14 | Sweeps: one `methods` sweep per experiment | ruled 2026-12-14 (VG: fine if it changes little) |
 | P15 | Judgment calls and notes: only those that could change a recorded value | **rejected by VG 2026-12-14**: not worth losing the information |
-| P16 | `objective_in_prediction`: affine in the learned model's output, before any fixed transformation | proposed (VG asked for it, 2026-12-14) |
-| P17 | `prediction_role`: a learned layer whose output a solver layer projects | proposed (VG asked for it, 2026-12-14) |
+| P16 | Scope fields recast around the uncertain quantity: renamed fields, affinity in the uncertain quantity, new `decision_set` and `model_output` | ruled 2026-12-15 (replaces the first proposal) |
+| P17 | `uncertain_quantity_role` decided from how decisions are scored, not from the model's architecture | ruled 2026-12-15 (rewritten) |
 | P18 | `generator`: six setups added; new `data_source` field naming shared data sources | ruled 2026-12-14 (VG) |
+| P19 | New pass-2 field `decision_affects_outcomes`: does the decision change the distribution of the outcome (pricing, assortment)? Reported, not a gate | ruled 2026-12-15 (VG) |
+| P20 | New pass-2 field `metric_matches_objective`; a metric that evaluates something other than the problem's objective excludes the experiment | ruled 2026-12-15 (VG) |
 
 ## P1. `aggregation` — ruled by VG, 2026-12-14
 
@@ -283,7 +285,11 @@ is about half of all output tokens, so the saving is of the order of 10% of outp
 **Change.** "Record a judgment call only when the other reading would change a value you
 recorded; at most five per record. Write a note only where rule 6 requires one."
 
-## P16. `objective_in_prediction`: affine in what — proposed
+## P16. Scope fields recast around the uncertain quantity — ruled by VG, 2026-12-15
+
+*The first proposal (below, kept for the record) was "affine in the learned model's output,
+before any fixed transformation". VG rejected it on 2026-12-15: it tests the learner's
+architecture, not the decision problem. The ruling follows the first proposal.*
 
 **Evidence (session A, 2026-12-14).** SF0100 (multiproduct price optimization) decides whether the
 paper is counted. Revenue is linear in the forecast sales D̃, and D̃ = Σ min{inventory, predicted
@@ -301,7 +307,66 @@ affine and is excluded.
 **Files.** `pass2_prompt.md` (definition and a worked example); `notes/journal_extraction_protocol.md`
 §1.4 (the affine examples).
 
-## P17. `prediction_role`: a learned layer feeding a solver layer — proposed
+**Ruling (VG, 2026-12-15, session A).**
+
+*The test is on the decision problem.* Let the **uncertain quantity** Y be what is unknown when the
+decision is made, revealed afterwards (perhaps only implicitly: the paper evaluates each decision
+against it as if revealed), and determines the cost. Quantities known at decision time
+(inventory, capacities, the context) are fixed and join X. We are free to choose Y: for SF0100,
+Y = sales = min(demand, inventory) with X̄ = [X, inventory], and the paper's min(D̂(X), I) is one
+predictor of Y. What the analysis needs is f*(X) = E[Y | X] for that Y. An experiment passes this
+part of scope when the uncertain quantity does not enter the constraints and **either** the
+objective is affine in a finite-dimensional uncertain quantity **or** the decision set is finite
+(with finitely many decisions, Y_k = c(k, D) makes any cost linear; RegLA = RegTM + LAP holds once
+f* is defined for that Y; VG excluded the newsvendor with a continuous order quantity in mind).
+Exogeneity in the potential-outcomes sense is enough (P19).
+
+*Facts in the prompt, inclusion in code.* The fields are renamed so that each name says what the
+definition says (VG: "rename"):
+
+| Was | Now | Values |
+|---|---|---|
+| `predicted_quantity` | `uncertain_quantity` | free text, quoted: what is unknown at decision time and determines the cost |
+| *(new)* | `model_output` | free text, quoted: what the network outputs (VG: record it) |
+| `prediction_role` | `uncertain_quantity_role` | objective only / constraints / both / none (the network outputs the decision itself) / other (P2) |
+| `objective_in_prediction` | `objective_affine_in_uncertain` | affine / not affine / unclear |
+| *(new)* | `decision_set` | finite / not finite / unclear |
+
+Scope in code: `uncertain_quantity_role` = objective only, and (`objective_affine_in_uncertain` =
+affine or `decision_set` = finite). With P19 (`decision_affects_outcomes`) and P20
+(`metric_matches_objective`) the A1 table gains five fields in all.
+
+*Prompt text (A1), as reviewed with VG.* A paragraph defining the uncertain quantity before the
+table uses it; then the affinity definition with these examples. Affine: an LP or ILP with
+predicted cost coefficients; a mean-variance portfolio with predicted returns and a known
+covariance (the risk term involves only the decision); revenue linear in sales, with sales =
+min(demand, inventory) and the inventory known; a risk or similarity matrix computed from returns
+after the decision, against which each decision is evaluated (SF0286: for each fixed decision,
+w^T Q w is linear in Q). Not affine: a newsvendor or inventory problem with predicted demand;
+two-stage recourse. `decision_set`: finite for a path, assignment, subset, schedule, choice among
+candidate prices, any bounded integer program, and for a paper that trains on a relaxation but
+evaluates integer decisions; not finite when any decision variable is continuous.
+
+*Dropped after discussion.* The old example "a predicted covariance matrix" suggested a covariance
+is revealed after the decision; it is replaced by the SF0286 example. A synthetic paper evaluating
+with the true covariance (a true-model regret by construction) is not written into the prompt: VG
+expects it not to occur, and the `oracle` field already records it.
+
+*Consequences.* SF0100 is in scope (affine in sales; also a finite price grid). The renamed fields
+need a map from the old names in `classify_run.py`, so the pilot records still classify and
+compare. A finite-decision experiment with a nonlinear cost and `oracle = true-model` is counted in
+the run review: such a paper's "true model" usually plugs in E[D | X], not E[Y | X].
+
+**Files (ruling).** `pass2_prompt.md` (A1); `validate_pass2.py` (field names, vocabularies);
+`align_runs.py` (field lists); `classify_run.py` (inclusion rule, name map); hand records;
+`notes/journal_extraction_protocol.md` §1.4 (field table, gate wording) and the e-companion.
+
+## P17. `uncertain_quantity_role` from the scored cost — ruled by VG, 2026-12-15
+
+*The first proposal (below, kept for the record) centred on "a learned layer feeding a solver
+layer". VG rejected that framing on 2026-12-15: the field concerns where the uncertain quantity
+enters the cost the decisions are scored by, and the model's architecture should not appear in it.
+The ruling follows the first proposal.*
 
 **Evidence (session A, 2026-12-14).** SF0289 E3 (partial graph matching): a network outputs a
 matrix of matching scores, which a LinSAT layer projects onto a partial matching; the metric is
@@ -318,6 +383,21 @@ network emits the decision directly)."
 
 **Files.** `pass2_prompt.md`; `notes/journal_extraction_protocol.md` §1.4 (`prediction_role` gloss).
 
+
+**Ruling (VG, 2026-12-15, session A).** The row's definition in A1 becomes:
+
+> `uncertain_quantity_role`: where the uncertain quantity enters the problem whose cost the
+> decisions are scored by: the objective only, the constraints, both, or `none` when the cost
+> depends on nothing unknown at decision time (the problem is fully known and the model serves as
+> a solver or heuristic). Decide from how decisions are scored, not from the model's
+> architecture: an optimization or projection layer inside the model does not change the answer.
+
+SF0289 E3 (partial graph matching, scored by F1 against the annotated correspondence; LinSAT and a
+Hungarian step inside the model) becomes objective only on both models; its TSP experiments E1–E2
+(learning to solve fully known instances) stay `none`. Nothing in the pilot's count moves (E3's
+metric is solution-distance, and Gate B may apply: the annotated correspondence is close to a
+fixed function of the images). Gate A ("the prediction is not a parameter of the problem") is
+restated as "no uncertain quantity" in the protocol and the comparison doc.
 ## P18. `generator` list and named data sources — ruled
 
 **Evidence (session B, 2026-12-14).** A scan of the 296 non-test papers with cached text
@@ -368,3 +448,40 @@ and citation); authors' own; unknown.
 (both vocabularies); `notes/journal_extraction_protocol.md` §5 (list, facts for the new
 generators) and §1 (field table); `classify_run.py` if the experiment-level shares are to be
 reported by data source.
+
+
+## P19. `decision_affects_outcomes` — ruled by VG, 2026-12-15
+
+**Issue (raised by VG, discussing P16).** The analysis needs (X, Y) exogenous: their distribution
+must not depend on the decision. No gate checks this. "Offline" removes sequential settings, where
+a decision changes future states, but a one-shot pricing or assortment problem passes every gate
+although the price changes demand (SF0100 is such a case).
+
+**Ruling.** Exogenous in the potential-outcomes sense is enough: with Y the vector of outcomes at
+every candidate decision (sales at every candidate price), the decision only selects a coordinate
+and the analysis goes through. **No new gate.** A new pass-2 field records the case so it can be
+counted: `decision_affects_outcomes` = no / yes / unclear, with a quote ("yes" when the paper's
+decision changes the distribution of the outcome it observes, as a price changes demand). §8
+reports how many included experiments have "yes". A look-ahead metric on such an experiment
+needs the outcome at decisions that were not taken, which real data do not reveal; the run review
+should note how such papers compute their oracle.
+
+**Files.** `pass2_prompt.md` (new field, with a pricing example); `validate_pass2.py` (`VOCAB`,
+`BLOCKS`); `align_runs.py` if the field needs a block of its own; `classify_run.py` (the count);
+`notes/journal_extraction_protocol.md` §1.4 (field table) and §8.
+
+## P20. `metric_matches_objective` — ruled by VG, 2026-12-15
+
+**Issue (raised by VG, discussing P16).** A paper can solve a problem with one objective and report
+a metric of another: a portfolio chosen with a variance penalty but reported only by cumulative
+return. The reported number then says nothing about decision quality for the problem solved.
+
+**Ruling.** A misaligned metric excludes the experiment. A new pass-2 field records the fact:
+`metric_matches_objective` = yes / no / unclear, with the objective and the metric quoted. `yes`
+when the metric evaluates the decision under the objective of the problem the paper solves (its
+cost, its regret, or a normalization of either); `no` when it evaluates something else. Inclusion
+in code: a new exclusion reason, "metric does not match the objective", after Gate B in the fixed
+order; counted with the other exclusions. `unclear` makes inclusion unknown (a silent unknown).
+
+**Files.** `pass2_prompt.md` (A1 table and definition); `validate_pass2.py`; `classify_run.py` (the
+gate and its order); hand records; `notes/journal_extraction_protocol.md` §1.4 (gate list) and §8.

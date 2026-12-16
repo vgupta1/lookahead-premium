@@ -58,10 +58,17 @@ PREPORT_DENOMINATORS = (
     "not stated", "none", "unknown",
 )
 
+# P1 (PROMPT_CHANGES.md, ruled by VG 2026-12-14): five values recording the
+# order of operations -- whether a ratio is taken, and whether instances are
+# aggregated before or after it.
 AGGREGATIONS = (
-    "ratio of sums", "mean of ratios", "mean", "sum", "cumulative",
-    "indicators", "population expectations", "unknown",
+    "ratio of sums", "mean of ratios", "mean or sum", "indicators", "unknown",
 )
+
+# Pre-P1 values, which the pilot records (and any record made before the
+# revised prompt) carry; mapped by ``translate_aggregation``. Kept permanently,
+# because the pilot's classification is compared with the rerun's.
+PREP1_AGGREGATIONS = ("mean", "sum", "cumulative", "population expectations")
 
 CLAIM_TYPES = ("a", "b", "c", "d1", "d2", "e", "f")
 
@@ -101,6 +108,30 @@ def translate_denominator(denominator: str, oracle: str) -> str:
         la, tm = coupled[d]
         return {"look-ahead": la, "true-model": tm}.get(oracle, "unknown")
     raise ValueError(f"unrecognized denominator value: {denominator!r}")
+
+
+def translate_aggregation(aggregation: str, denominator: str) -> str:
+    """Map a pre-P1 aggregation value onto the P1 vocabulary.
+
+    `mean`, `sum` and `cumulative` -> `mean or sum` (P1: they differ by the
+    constant n; the online setting is recorded in `setting`).
+    `population expectations` -> `ratio of sums` when the metric divides by
+    something, `mean or sum` when it does not (P1's own rule); unknown when
+    the denominator is unknown, since then whether a ratio is taken is unknown.
+    ``denominator`` is the post-port value. A P1 value passes through unchanged.
+    """
+    a = aggregation
+    if a in AGGREGATIONS:
+        return a
+    if a in ("mean", "sum", "cumulative"):
+        return "mean or sum"
+    if a == "population expectations":
+        if denominator == "none":
+            return "mean or sum"
+        if denominator == "unknown":
+            return "unknown"
+        return "ratio of sums"   # includes `not stated`: normalized by something
+    raise ValueError(f"unrecognized aggregation value: {aggregation!r}")
 
 
 # ------------------------------------------------- three-valued helpers
@@ -178,6 +209,7 @@ class Classification:
     counts_in_headline: False for bare levels (type c, interpreted = no; J2);
             None when type c lacks the interpreted flag.
     denominator_translated_from: set when the pre-port vocabulary was mapped.
+    aggregation_translated_from: set when a pre-P1 aggregation was mapped.
     """
     modes: dict
     sign_flag: Optional[bool]
@@ -185,6 +217,7 @@ class Classification:
     review_reason: Optional[str] = None
     counts_in_headline: Optional[bool] = True
     denominator_translated_from: Optional[str] = None
+    aggregation_translated_from: Optional[str] = None
 
     @property
     def potentially_contaminated(self) -> Optional[bool]:
@@ -222,7 +255,7 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
         raise ValueError(f"unknown claim type {claim_type!r}")
     if oracle not in ORACLES:
         raise ValueError(f"unknown oracle {oracle!r}")
-    if aggregation not in AGGREGATIONS:
+    if aggregation not in AGGREGATIONS + PREP1_AGGREGATIONS:
         raise ValueError(f"unknown aggregation {aggregation!r}")
 
     translated_from = None
@@ -231,6 +264,12 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
         denominator = translate_denominator(denominator, oracle)
     if denominator not in DENOMINATORS:
         raise ValueError(f"unknown denominator {denominator!r}")
+    agg_translated_from = None
+    if translate and aggregation not in AGGREGATIONS:
+        agg_translated_from = aggregation
+        aggregation = translate_aggregation(aggregation, denominator)
+    if aggregation not in AGGREGATIONS:
+        raise ValueError(f"pre-P1 aggregation {aggregation!r} needs translate=True")
 
     p = properties(oracle, denominator, aggregation,
                    optimal_value_can_change_sign)
@@ -242,6 +281,7 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
     if aggregation == "indicators":
         r = _review("indicators-J4", sign_flag=p["sign_risk"], headline=headline)
         r.denominator_translated_from = translated_from
+        r.aggregation_translated_from = agg_translated_from
         return r
 
     # (e) is defined by its denominator; (f) by its aggregation. A mismatch is
@@ -251,10 +291,12 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
             and denominator not in _UNKNOWN_FIELD:
         r = _review("e-denominator-mismatch", sign_flag=p["sign_risk"])
         r.denominator_translated_from = translated_from
+        r.aggregation_translated_from = agg_translated_from
         return r
     if claim_type == "f" and p["exp_of_ratios"] is False:
         r = _review("f-aggregation-mismatch", sign_flag=p["sign_risk"])
         r.denominator_translated_from = translated_from
+        r.aggregation_translated_from = agg_translated_from
         return r
 
     dv = True if claim_type == "b" else dgp_varies
@@ -293,6 +335,7 @@ def classify(claim_type: str, *, oracle: str, denominator: str,
         sign_flag=p["sign_risk"],
         counts_in_headline=headline,
         denominator_translated_from=translated_from,
+        aggregation_translated_from=agg_translated_from,
     )
 
 

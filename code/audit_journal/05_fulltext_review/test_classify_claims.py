@@ -8,7 +8,7 @@
    invariant (to 1e-9) when the cell says the metric is clean.
 2. The tab:Claims cross-check (§5) as unit tests.
 3. Vocabulary completeness: every combination of the closed lists classifies
-   without error, pre-port vocabulary included.
+   without error, pre-port denominators and pre-P1 aggregations included.
 
 Run: python3 test_classify_claims.py   (also pytest-compatible)
 """
@@ -210,7 +210,7 @@ def test_shift_transformation():
     # (c): the level is driven toward zero.
     assert moved(R1.reg_la(PI_ALT) / R1.evy(), S.reg_la(PI_ALT) / S.evy())
     check_cell({"shift", "scale"}, "c", oracle="none", denominator="none",
-               aggregation="mean", interpreted="yes")   # raw cost level: F5 shift, J1 scale
+               aggregation="mean or sum", interpreted="yes")   # raw cost level: F5 shift, J1 scale
 
 
 def test_scale_transformation():
@@ -223,7 +223,7 @@ def test_scale_transformation():
     check_cell({"premium", "scale"}, "b", oracle="look-ahead",
                denominator="none", aggregation="ratio of sums")
     c = cc.classify("c", oracle="none", denominator="none",
-                    aggregation="mean", interpreted="yes")
+                    aggregation="mean or sum", interpreted="yes")
     assert c.modes["scale"] is True and c.modes["shift"] is True   # J1 + F5
 
 
@@ -346,13 +346,42 @@ def test_preport_translation():
     c = cc.classify("c", oracle="none", denominator="raw",
                     aggregation="mean", interpreted="yes")
     assert c.modes["scale"] is True        # raw -> none (J5)
+    assert c.aggregation_translated_from == "mean"   # pre-P1 -> mean or sum
     # The old coupled value is undefined for a cost-reporting paper.
     c = cc.classify("c", oracle="none", denominator="oracle's cost",
-                    aggregation="mean", interpreted="yes")
+                    aggregation="mean or sum", interpreted="yes")
     assert c.denominator_translated_from == "oracle's cost"
     assert c.modes["premium"] is None      # the old value is undefined here, so
                                            # the denominator, and the mode, are unknown
     assert c.modes["shift"] is True        # via cost_in_num even with D unknown
+
+
+def test_prep1_aggregation_translation():
+    """P1 (ruled 2026-12-14): old aggregation values map onto the five."""
+    tr = cc.translate_aggregation
+    for old in ("mean", "sum", "cumulative"):
+        assert tr(old, "look-ahead oracle cost") == "mean or sum"
+    assert tr("population expectations", "none") == "mean or sum"
+    assert tr("population expectations", "look-ahead oracle cost") == "ratio of sums"
+    assert tr("population expectations", "not stated") == "ratio of sums"
+    assert tr("population expectations", "unknown") == "unknown"
+    for new in cc.AGGREGATIONS:
+        assert tr(new, "none") == new
+    # A population-expectation ratio classifies like a ratio of sums.
+    a = cc.classify("d1", oracle="look-ahead", denominator="look-ahead oracle cost",
+                    aggregation="population expectations")
+    b = cc.classify("d1", oracle="look-ahead", denominator="look-ahead oracle cost",
+                    aggregation="ratio of sums")
+    assert a.modes == b.modes
+    assert a.aggregation_translated_from == "population expectations"
+    # Without translation an old value is refused, never silently used.
+    try:
+        cc.classify("b", oracle="look-ahead", denominator="none",
+                    aggregation="mean", translate=False)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("pre-P1 value accepted with translate=False")
 
 
 # -------------------------------------------- 3. vocabulary completeness
@@ -361,8 +390,9 @@ def test_vocabulary_completeness():
     denoms = list(cc.DENOMINATORS) + [d for d in cc.PREPORT_DENOMINATORS
                                       if d not in cc.DENOMINATORS]
     n = 0
+    aggs = list(cc.AGGREGATIONS) + list(cc.PREP1_AGGREGATIONS)
     for ct, o, d, a in itertools.product(cc.CLAIM_TYPES, cc.ORACLES,
-                                         denoms, cc.AGGREGATIONS):
+                                         denoms, aggs):
         for dv in (True, False, None):
             c = cc.classify(ct, oracle=o, denominator=d, aggregation=a,
                             dgp_varies=dv,
@@ -372,7 +402,7 @@ def test_vocabulary_completeness():
             assert c.status in ("classified", "review")
             n += 1
     assert n == len(cc.CLAIM_TYPES) * len(cc.ORACLES) * len(denoms) \
-               * len(cc.AGGREGATIONS) * 3
+               * len(aggs) * 3
 
 
 if __name__ == "__main__":
